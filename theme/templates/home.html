@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block main %}
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Bioelectromagnetics course</p>
+        <h1 id="hero-title">Understand life<br class="hero-break"> <em>through physics.</em></h1>
+        <p class="hero-lead">{{ description }}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#curriculum">Explore the curriculum <span aria-hidden="true">↘</span></a>
+          <a class="text-action" href="{{ url('laboratories/') }}">View lab plans <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      {% set hero = images.get('home-hero') %}
+      {% if hero %}
+      <figure class="image-slot hero-slot licensed-slot">
+        <img src="{{ hero.src }}" alt="{{ hero.alt_text }}" fetchpriority="high">
+        <figcaption class="slot-caption"><span>Eukaryotic cell cutaway</span><a href="{{ url('credits/') }}#home-hero">Image credit</a></figcaption>
+      </figure>
+      {% else %}
+      <figure class="image-slot hero-slot" aria-label="Planned image: scientific cutaway of a eukaryotic cell">
+        <div class="hero-geometry" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <figcaption class="slot-caption"><span>Eukaryotic cell cutaway</span><small>Image pending</small></figcaption>
+      </figure>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="container home-section" id="curriculum" aria-labelledby="course-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">Learn</p><h2 id="course-title">Explore the course</h2></div>
+      <p class="section-meta">{{ chapters | length }} chapters <span aria-hidden="true">·</span> {{ planned_count }} planned lessons</p>
+    </div>
+    <div class="chapter-grid">
+      {% for chapter in chapters %}
+      <a class="chapter-card" href="{{ url(chapter.route) }}">
+        {% set art = images.get('chapter-%02d' | format(chapter.number)) %}
+        {% if art %}<div class="image-slot chapter-art licensed-slot"><img src="{{ art.src }}" alt="{{ art.alt_text }}" loading="lazy"></div>
+        {% else %}<div class="image-slot chapter-art art-{{ chapter.number }}" aria-hidden="true"><span>Image pending</span></div>{% endif %}
+        <div class="card-copy">
+          <p class="eyebrow">Chapter {{ '%02d' | format(chapter.number) }}</p>
+          <h3>{{ chapter.title }}</h3>
+          <p>{{ chapter.description }}</p>
+          <div class="card-meta">
+            <span>{{ chapter.planned_count }} planned{% if chapter.published_count %} · {{ chapter.published_count }} available{% endif %}{% if not chapter.published_count %} lessons{% endif %}</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <section class="reading-progress" aria-labelledby="progress-title">
+      <div><h3 id="progress-title">Reading progress</h3>
+        {% if published %}<p data-progress-summary>Progress is stored on this device.</p>
+        {% else %}<p>Tracking begins when the first lesson is published.</p>{% endif %}
+      </div>
+      {% if published %}<div class="progress-actions"><a data-continue href="{{ url(published[0].route) }}">Continue reading</a><button type="button" data-progress-reset hidden>Reset progress</button></div>{% endif %}
+    </section>
+  </section>
+
+  <section class="atlas-strip">
+    <div class="container home-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Atlas</p><h2>Biological atlas</h2></div>
+        <a class="text-action" href="{{ url('atlas/') }}">View atlas plans <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="atlas-grid">
+      {% for title, anchor, type, style in atlas %}
+        <a class="atlas-card" href="{{ url('atlas/') }}#{{ anchor }}">
+          {% set art = images.get('atlas-' ~ anchor) %}
+          {% if art %}<div class="image-slot atlas-art licensed-slot"><img src="{{ art.src }}" alt="{{ art.alt_text }}" loading="lazy"></div>
+          {% else %}<div class="image-slot atlas-art {{ style }}" aria-hidden="true"><span>Image pending</span></div>{% endif %}
+          <div><h3>{{ title }}</h3><span>{{ type }} · Forthcoming</span></div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="container home-section resource-section" aria-labelledby="resource-title">
+    <div class="section-heading"><h2 id="resource-title">Course resources</h2></div>
+    <ul class="resource-list">
+      {% for label, route, summary in resources %}
+      <li><a href="{{ url(route) }}"><div><strong>{{ label }}</strong><p>{{ summary }} <span>· Forthcoming</span></p></div><span aria-hidden="true">→</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+{% endblock %}

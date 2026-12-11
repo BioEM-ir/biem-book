@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img">
+  <title>Normalized harmonic wave over one wavelength</title>
+  <rect x="1" y="1" width="638" height="218" rx="12" fill="#eaf3f5"/>
+  <path d="M75 26v152h490M75 102h490" stroke="#688691" stroke-width="1.5" fill="none"/>
+  <path d="M75 43 C115 43 154 68 197 102 S277 161 320 161 S402 136 443 102 S525 43 565 43" fill="none" stroke="#087e8b" stroke-width="4"/>
+  <g fill="#163447" font-family="system-ui, sans-serif" font-size="15">
+    <text x="15" y="49">+1</text><text x="26" y="107">0</text><text x="15" y="165">−1</text>
+    <text x="72" y="200">0</text><text x="302" y="200">λ / 2</text><text x="561" y="200">λ</text>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+.wave-widget {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  font: .9rem/1.5 var(--sans);
+  margin-block: 1rem;
+}
+.wave-display, .wave-controls, .assessment {
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--soft);
+}
+.wave-display canvas { display: block; width: 100%; height: clamp(165px, 28vw, 325px); }
+.wave-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; margin-block: .6rem 0; }
+.wave-metrics > div { background: var(--surface); padding: .45rem; border-radius: 5px; }
+.wave-metrics dt { font-size: .73rem; color: var(--muted); line-height: 1.22; }
+.wave-metrics dd { margin: .25rem 0 0; font-weight: 720; font-variant-numeric: tabular-nums; color: var(--heading); }
+.wave-controls label { display: flex; justify-content: space-between; gap: .25rem; font-weight: 650; color: var(--heading); }
+.wave-controls output { font-variant-numeric: tabular-nums; color: var(--accent); }
+.wave-controls input { display: block; width: 100%; margin: .5rem 0 .7rem; accent-color: var(--teal); }
+.wave-controls button, .assessment button {
+  min-height: 40px; padding: .35rem .65rem; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--surface); color: var(--heading); font: 660 .84rem var(--sans);
+}
+.wave-controls button:hover, .assessment button:hover { border-color: var(--teal); }
+.myst-content .wave-controls p { font: .77rem/1.45 var(--sans); color: var(--muted); margin-block: .6rem 0; }
+.assessment { margin-block: 1rem; font: .94rem/1.55 var(--sans); }
+.assessment fieldset { border: 0; padding: 0; margin: 0 0 .75rem; min-width: 0; }
+.assessment legend { font-weight: 670; }
+.assessment label { display: block; padding-block: .32rem; cursor: pointer; }
+.assessment label input { accent-color: var(--teal); }
+.assessment [data-feedback] { font-weight: 650; color: var(--accent); }
+.assessment details { margin: .5rem 0 0; background: var(--surface); }
+@media (max-width: 750px) { [data-mode="lab"] .wave-widget { grid-template-columns: minmax(0, 1fr); } }
+@media print { .wave-controls, .assessment button { display: none; } }

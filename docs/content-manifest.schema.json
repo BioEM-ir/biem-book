@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "lessons"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lesson_id", "source", "source_sha256", "book_file", "status", "review", "assets"],
+        "additionalProperties": false,
+        "properties": {
+          "lesson_id": {"type": "string", "pattern": "^[1-9][0-9]*\\.[1-9][0-9]*$"},
+          "source": {"type": "string", "minLength": 1},
+          "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "book_file": {"type": "string", "pattern": "^chapters/"},
+          "status": {"enum": ["inventory", "migration", "review", "approved", "published"]},
+          "review": {"type": "string"},
+          "assets": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

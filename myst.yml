@@ -1,0 +1,56 @@
+version: 1
+project:
+  title: BioEM Academy
+  description: An interactive academic journey through electromagnetics, biology and living systems.
+  github: https://github.com/BioEM-ir/biem-book
+  bibliography:
+    - references.bib
+  toc:
+    - file: index.md
+    - file: chapters/01-electromagnetics/index.md
+      children:
+        - file: chapters/01-electromagnetics/what-is-a-field.md
+        - file: chapters/01-electromagnetics/what-is-a-wave.md
+        - file: chapters/01-electromagnetics/wave-properties.md
+        - file: chapters/01-electromagnetics/electromagnetic-and-acoustic-waves.md
+        - file: chapters/01-electromagnetics/what-is-a-spectrum.md
+        - file: chapters/01-electromagnetics/epsilon-and-mu.md
+        - file: chapters/01-electromagnetics/wave-generation.md
+        - file: chapters/01-electromagnetics/what-is-an-antenna.md
+        - file: chapters/01-electromagnetics/what-is-a-waveguide.md
+    - file: chapters/02-biology/index.md
+      children:
+        - file: chapters/02-biology/cell-biology.md
+        - file: chapters/02-biology/molecular-foundations.md
+        - file: chapters/02-biology/mitochondria.md
+        - file: chapters/02-biology/membranes-pumps-channels.md
+        - file: chapters/02-biology/cells-to-organs.md
+        - file: chapters/02-biology/magnetic-field-effects.md
+    - file: chapters/03-bioelectromagnetics/index.md
+      children:
+        - file: chapters/03-bioelectromagnetics/fields-and-living-systems.md
+        - file: chapters/03-bioelectromagnetics/therapeutic-applications.md
+        - file: chapters/03-bioelectromagnetics/imaging-and-diagnostics.md
+        - file: chapters/03-bioelectromagnetics/agriculture-and-plants.md
+        - file: chapters/03-bioelectromagnetics/future-directions.md
+    - file: chapters/04-wave-interactions/index.md
+      children:
+        - file: chapters/04-wave-interactions/biological-media.md
+        - file: chapters/04-wave-interactions/electromagnetic-properties.md
+        - file: chapters/04-wave-interactions/propagation-and-attenuation.md
+        - file: chapters/04-wave-interactions/membrane-and-action-potentials.md
+        - file: chapters/04-wave-interactions/cells-and-bacteria.md
+        - file: chapters/04-wave-interactions/bioelectric-signals.md
+        - file: chapters/04-wave-interactions/organs.md
+    - file: atlas/index.md
+    - file: laboratories/index.md
+    - file: notebooks/index.md
+    - file: assessments/index.md
+    - file: glossary/index.md
+    - file: research/index.md
+    - file: credits.md
+    - file: development-demo.md
+site:
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react@1.4.1/book-theme.zip
+  options:
+    folders: true
