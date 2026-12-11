@@ -69,7 +69,12 @@
   font: .77rem/1.4 var(--sans);
 }
 .wave-lesson .src-cite img { width: 16px; height: 16px; margin: 0; }
-.wave-lesson .table-wrap { border: 1px solid var(--line); border-radius: 9px; }
+.wave-lesson .table-wrap {
+  max-inline-size: 100%;
+  contain: inline-size layout paint;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
 
 .wave-lesson :is(.lab,.exam,.progress-card,.resource,.question) {
   min-width: 0;

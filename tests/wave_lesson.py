@@ -106,8 +106,11 @@ def verify(browser, origin, base):
         assert not errors, errors
         page.close()
 
-    phone = browser.new_page(viewport={"width": 390, "height": 844})
+    phone = browser.new_page(viewport={"width": 320, "height": 844})
     root, errors = check_page(phone, f"{origin}{base}/fa/{WAVE_ROUTE}", "fa")
+    for mode in ("focus", "lab", "lecture", "standard"):
+        phone.locator("[data-mode-select]").select_option(mode)
+        assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), mode
     phone.locator(".language-switch").click()
     expect(phone).to_have_url(f"{origin}{base}/{WAVE_ROUTE}#eq-1-2-1")
     assert not errors, errors
