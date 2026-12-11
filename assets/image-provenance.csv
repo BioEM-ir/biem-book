@@ -18,3 +18,4 @@
 "supplement-tractography","","","","","","unresolved","Brain tractography visualization.","Atlas: brain tractography"
 "supplement-tissue-field","","","","","","unresolved","Numerically calculated tissue electric-field distribution.","Atlas: finite-element tissue electric-field distribution"
 "development-demo-wave","assets/wave-snapshot.svg","","BioEM Academy","","Original schematic credited in the caption","original_phase_1","One spatial cycle of a cosine wave from positive amplitude through a trough and back.",""
+"brand-bioem-ir","theme/static/mark.svg","https://bioem.ir/","BioEM.ir","","BioEM.ir brand artwork.","owner_approved","BioEM.ir emblem with a teal wave, navy ring and golden sun.","Emblem cropped from the existing BioEM.ir wordmark supplied in the project workspace."

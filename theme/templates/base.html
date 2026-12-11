@@ -15,7 +15,7 @@
     } catch { document.documentElement.dataset.theme = 'light'; }
   </script>
   {% for url in styles %}<link rel="stylesheet" href="{{ url }}">{% endfor %}
-  <link rel="icon" href="{{ url('_bioem/mark.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url('_bioem/mark.svg') }}?v=bioem-ir" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url('_bioem/site.css') }}">
   <script type="module" src="{{ url('_bioem/site.mjs') }}"></script>
   {% for source, is_module in page.scripts %}<script {% if is_module %}type="module"{% else %}defer{% endif %} src="{{ source }}"></script>{% endfor %}
