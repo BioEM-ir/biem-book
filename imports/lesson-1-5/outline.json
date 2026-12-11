@@ -1,0 +1,162 @@
+[
+  [
+    "wave-heading-1",
+    "Lesson 1.5 — What is a spectrum?",
+    2
+  ],
+  [
+    "wave-heading-2",
+    "Learning objectives",
+    2
+  ],
+  [
+    "wave-heading-3",
+    "1. Physical intuition — What is a spectrum?",
+    2
+  ],
+  [
+    "wave-heading-4",
+    "Why is this important?",
+    3
+  ],
+  [
+    "wave-heading-5",
+    "2. Fourier series — Periodic signals",
+    2
+  ],
+  [
+    "wave-heading-6",
+    "2.1 Orthogonality: the mathematical foundation",
+    3
+  ],
+  [
+    "wave-heading-7",
+    "2.2 Example: square wave",
+    3
+  ],
+  [
+    "wave-heading-8",
+    "3. Fourier transform — From discrete lines to continuous spectra",
+    2
+  ],
+  [
+    "wave-heading-9",
+    "3.1 Rectangular pulse and Gaussian pulse",
+    3
+  ],
+  [
+    "wave-heading-10",
+    "3.2 Important transform properties",
+    3
+  ],
+  [
+    "wave-heading-11",
+    "4. Amplitude, energy and power spectra",
+    2
+  ],
+  [
+    "wave-heading-12",
+    "5. Sampling, aliasing and discrete Fourier transforms",
+    2
+  ],
+  [
+    "wave-heading-13",
+    "5.1 Sampling theorem",
+    3
+  ],
+  [
+    "wave-heading-14",
+    "5.2 Discrete Fourier transform (DFT)",
+    3
+  ],
+  [
+    "wave-heading-15",
+    "6. Spectral leakage, windowing and resolution",
+    2
+  ],
+  [
+    "wave-heading-16",
+    "7. Time-frequency analysis — When does a frequency occur?",
+    2
+  ],
+  [
+    "wave-heading-17",
+    "8. Optical spectra — Frequency, wavelength and wavenumber",
+    2
+  ],
+  [
+    "wave-heading-18",
+    "8.1 Absorption spectra and spectroscopy",
+    3
+  ],
+  [
+    "wave-heading-19",
+    "8.2 Fourier-domain OCT",
+    3
+  ],
+  [
+    "wave-heading-20",
+    "9. Biological spectra — From physical signals to interpretation",
+    2
+  ],
+  [
+    "wave-heading-21",
+    "9.1 EEG and ECG",
+    3
+  ],
+  [
+    "wave-heading-22",
+    "9.2 Ultrasound and photonic measurements",
+    3
+  ],
+  [
+    "wave-heading-23",
+    "10. Computational laboratory — Synthetic EEG and spectral estimation",
+    2
+  ],
+  [
+    "wave-heading-24",
+    "11. Knowledge assessment",
+    2
+  ],
+  [
+    "wave-heading-25",
+    "12. Advanced mathematical homework",
+    2
+  ],
+  [
+    "wave-heading-26",
+    "Problem 1 — Fourier coefficients",
+    3
+  ],
+  [
+    "wave-heading-27",
+    "Problem 2 — Sampling and aliasing",
+    3
+  ],
+  [
+    "wave-heading-28",
+    "Problem 3 — Pulse spectrum",
+    3
+  ],
+  [
+    "wave-heading-29",
+    "Problem 4 — Power spectral density",
+    3
+  ],
+  [
+    "wave-heading-30",
+    "Problem 5 — Optical spectral density",
+    3
+  ],
+  [
+    "wave-heading-31",
+    "13. Academic study collection and completion checklist",
+    2
+  ],
+  [
+    "wave-heading-32",
+    "Next lesson — 1.6 Material parameters: ε and μ",
+    2
+  ]
+]

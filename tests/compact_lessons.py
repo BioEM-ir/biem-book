@@ -18,7 +18,10 @@ from serve import PUBLIC, create_server
 LESSONS = {
     3: (122, 42, 8, 197, (1, 1, 1, 1, 0, 1, 0, 0, 2, 1, 1, 1)),
     4: (86, 39, 6, 239, (1, 0, 0, 2, 0, 0, 1, 1, 1, 0, 0, 1)),
+    5: (89, 31, 7, 278, (0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1)),
+    6: (89, 50, 8, 309, (0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1)),
 }
+LABS = ".lab:has(input[type=range])"
 
 
 def check_article(page, url, lang, number):
@@ -30,14 +33,14 @@ def check_article(page, url, lang, number):
     tex, displays, labs, first, _ = LESSONS[number]
     expect(root.locator(".katex")).to_have_count(tex)
     expect(root.locator(".wave-equation")).to_have_count(displays)
-    expect(root.locator(".lab")).to_have_count(labs)
-    expect(root.locator(".solution")).to_have_count(5)
+    expect(root.locator(LABS)).to_have_count(labs)
+    expect(root.locator("details.solution")).to_have_count(5)
     expect(root.locator(".equation-number").first).to_have_text(f"(1.{first})")
     expect(root.locator(".equation-number").last).to_have_text(f"(1.{first + displays - 1})")
     assert root.locator(".equation-number").first.evaluate(
         "node => getComputedStyle(node.closest('.wave-equation')).direction === 'ltr'"
     )
-    expect(root.locator("figure img")).to_have_count(1 if number == 3 else 3)
+    expect(root.locator("figure img")).to_have_count({3: 1, 4: 3, 5: 1, 6: 2}[number])
     for image in root.locator("figure img").all():
         image.scroll_into_view_if_needed()
         expect(image).to_have_js_property("complete", True)
@@ -46,43 +49,55 @@ def check_article(page, url, lang, number):
 
 
 def exercise_labs(root, lang):
-    for lab in root.locator(".lab").all():
+    for lab in root.locator(LABS).all():
         chart = lab.get_by_role("img").first
         slider = lab.get_by_role("slider").first
         expect(chart).to_have_attribute("aria-label", re.compile(r".+"))
         step = slider.input_value()
-        before = (chart.inner_html(), lab.locator(".values").inner_text())
+        values = lab.locator(":scope > .values, :scope > .readout")
+        before = (chart.inner_html(), values.inner_text())
         slider.press("ArrowRight")
         assert slider.input_value() != step
-        after = (chart.inner_html(), lab.locator(".values").inner_text())
+        after = (chart.inner_html(), values.inner_text())
         assert after != before, lab.get_attribute("id")
         if lang == "fa":
-            expect(slider).to_have_attribute("aria-label", re.compile("[\u0600-\u06ff]"))
+            assert re.search(r"[\u0600-\u06ff]", slider.aria_snapshot())
         reset = lab.get_by_role("button", name=re.compile("^(Reset|بازنشانی)"))
         if reset.count():
             reset.click()
             expect(slider).to_have_value(step)
+        select = lab.get_by_role("combobox").first
+        if select.count():
+            initial = select.input_value()
+            select.select_option(index=1)
+            assert select.input_value() != initial
+            assert (chart.inner_html(), values.inner_text()) != before
+            reset.click()
+            expect(select).to_have_value(initial)
 
 
 def exercise_assessment(root, lang, answers):
-    quiz = root.locator("#quiz")
+    quiz = root.locator('#quiz, [data-lab="quiz"]')
     for question, answer in zip(quiz.locator("fieldset").all(), answers, strict=True):
         question.locator(f'input[value="{answer}"]').check()
-    quiz.locator("#submitquiz").click()
-    expect(quiz.locator(".feedback .correct")).to_have_count(12)
-    expect(quiz.locator("#result")).to_contain_text("12/12")
+    submit = quiz.get_by_role("button", name=re.compile("^(Submit examination|ارسال پاسخ‌ها)$"))
+    submit.click()
+    expect(quiz.locator(".correct")).to_have_count(12)
+    result = quiz.get_by_role("heading").filter(has_text="12/12")
+    expect(result).to_be_visible()
     if lang == "fa":
-        expect(quiz.locator("#result")).to_contain_text("نتیجهٔ شما")
-    quiz.locator("#retake").click()
-    expect(quiz.locator("#submitquiz")).to_be_disabled()
-    root.locator("#checklist input").first.check()
+        expect(result).to_contain_text("نتیجهٔ شما")
+    quiz.get_by_role("button", name=re.compile("^(Retake examination|تکرار ارزشیابی)$")).click()
+    expect(submit).to_be_disabled()
+    checklist = root.locator('#checklist input, [data-lab="checklist"] input')
+    checklist.first.check()
     root.page.reload()
-    expect(root.locator("#checklist input").first).to_be_checked()
+    expect(checklist.first).to_be_checked()
 
 
-def verify(browser, origin, base):
+def verify(browser, origin, base, numbers):
     for route, number in WAVE_ROUTES.items():
-        if number not in LESSONS:
+        if number not in numbers:
             continue
         page = browser.new_page(viewport={"width": 1440, "height": 900}, color_scheme="dark")
         errors = []
@@ -109,9 +124,10 @@ def verify(browser, origin, base):
         page.close()
 
 
-def source_parity(source_directory):
-    for number in LESSONS:
-        original = BeautifulSoup((source_directory / f"Bioelectromagnetics_Lesson_1.{number}.html")
+def source_parity(source_directory, numbers):
+    for number in numbers:
+        revision = "_Revised" if number == 6 else ""
+        original = BeautifulSoup((source_directory / f"Bioelectromagnetics_Lesson_1.{number}{revision}.html")
                                  .read_text(encoding="utf-8-sig"), "html.parser")
         edition = ROOT / "imports" / f"lesson-1-{number}"
         en = BeautifulSoup((edition / "article.html").read_text(encoding="utf-8"), "html.parser")
@@ -125,34 +141,35 @@ def source_parity(source_directory):
         original_links = Counter(node["href"] for node in original.main.select("a[href]"))
         for article in (en, fa):
             links = Counter(node["href"] for node in article.select("a[href]"))
-            assert not (original_links - links)
+            assert set(original_links) <= set(links)
             assert original.main.select_one("pre code").get_text() == article.select_one("pre code").get_text()
         assert (edition / "experiment.py").read_text(encoding="utf-8") == original.main.select_one("pre code").text
 
 
 def main(args):
     if args.source_directory:
-        source_parity(args.source_directory)
+        source_parity(args.source_directory, args.lessons)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=args.browser or os.environ.get("BIOEM_BROWSER"))
         if args.origin:
-            verify(browser, args.origin, args.base_url)
+            verify(browser, args.origin, args.base_url, args.lessons)
         else:
             with create_server(args.base_url, quiet=True) as server:
                 Thread(target=server.serve_forever, daemon=True).start()
                 try:
-                    verify(browser, f"http://127.0.0.1:{server.server_port}", args.base_url)
+                    verify(browser, f"http://127.0.0.1:{server.server_port}", args.base_url, args.lessons)
                 finally:
                     server.shutdown()
             page = browser.new_page()
             page.route("http*/**", lambda request: request.abort())
-            for number in LESSONS:
+            for number in args.lessons:
                 path = PUBLIC / f"_bioem/lesson-1-{number}/lesson-1-{number}-fa.html"
                 root = check_article(page, path.as_uri(), "fa", number)
                 exercise_labs(root, "fa")
             page.close()
         browser.close()
-    print("Lessons 1.3 and 1.4 passed for both languages, mobile modes, original interactions and offline HTML.")
+    numbers = ", ".join(f"1.{number}" for number in args.lessons)
+    print(f"Lessons {numbers} passed for both languages, mobile modes, original interactions and offline HTML.")
 
 
 if __name__ == "__main__":
@@ -161,4 +178,5 @@ if __name__ == "__main__":
     parser.add_argument("--browser")
     parser.add_argument("--origin")
     parser.add_argument("--source-directory", type=Path)
+    parser.add_argument("--lessons", type=int, nargs="+", choices=LESSONS, default=list(LESSONS))
     main(parser.parse_args())

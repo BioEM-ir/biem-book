@@ -1,0 +1,407 @@
+<div class="wave-lesson compact-lesson" data-lesson="5"><details class="equation-index"><summary>Equation references</summary><ul><li>1. Physical intuition — What is a spectrum?  <a dir="ltr" href="#eq-1-5-1">(1.278)</a></li><li>2. Fourier series — Periodic signals  <a dir="ltr" href="#eq-1-5-2">(1.279)</a> <a dir="ltr" href="#eq-1-5-3">(1.280)</a> <a dir="ltr" href="#eq-1-5-4">(1.281)</a> <a dir="ltr" href="#eq-1-5-5">(1.282)</a> <a dir="ltr" href="#eq-1-5-6">(1.283)</a></li><li>3. Fourier transform — From discrete lines to continuous spectra  <a dir="ltr" href="#eq-1-5-7">(1.284)</a> <a dir="ltr" href="#eq-1-5-8">(1.285)</a> <a dir="ltr" href="#eq-1-5-9">(1.286)</a> <a dir="ltr" href="#eq-1-5-10">(1.287)</a> <a dir="ltr" href="#eq-1-5-11">(1.288)</a> <a dir="ltr" href="#eq-1-5-12">(1.289)</a></li><li>4. Amplitude, energy and power spectra  <a dir="ltr" href="#eq-1-5-13">(1.290)</a> <a dir="ltr" href="#eq-1-5-14">(1.291)</a> <a dir="ltr" href="#eq-1-5-15">(1.292)</a></li><li>5. Sampling, aliasing and discrete Fourier transforms  <a dir="ltr" href="#eq-1-5-16">(1.293)</a> <a dir="ltr" href="#eq-1-5-17">(1.294)</a> <a dir="ltr" href="#eq-1-5-18">(1.295)</a> <a dir="ltr" href="#eq-1-5-19">(1.296)</a></li><li>6. Spectral leakage, windowing and resolution  <a dir="ltr" href="#eq-1-5-20">(1.297)</a> <a dir="ltr" href="#eq-1-5-21">(1.298)</a></li><li>7. Time-frequency analysis — When does a frequency occur?  <a dir="ltr" href="#eq-1-5-22">(1.299)</a></li><li>8. Optical spectra — Frequency, wavelength and wavenumber  <a dir="ltr" href="#eq-1-5-23">(1.300)</a> <a dir="ltr" href="#eq-1-5-24">(1.301)</a> <a dir="ltr" href="#eq-1-5-25">(1.302)</a> <a dir="ltr" href="#eq-1-5-26">(1.303)</a></li><li>12. Advanced mathematical homework  <a dir="ltr" href="#eq-1-5-27">(1.304)</a> <a dir="ltr" href="#eq-1-5-28">(1.305)</a> <a dir="ltr" href="#eq-1-5-29">(1.306)</a> <a dir="ltr" href="#eq-1-5-30">(1.307)</a> <a dir="ltr" href="#eq-1-5-31">(1.308)</a></li></ul></details><p class="course-name">Bioelectromagnetics — Interactive academic course</p>
+<p>Chapter 1 — Introduction to electromagnetics · Lesson 5 of 9</p>
+<h2 id="wave-heading-1">Lesson 1.5 — What is a spectrum?</h2>
+<p>طیف چیست؟</p>
+<div class="progress"><i style="width:55.56%"></i></div>
+<div data-authored-widget="" data-lab="intro"></div>
+<p>Undergraduate to graduate level · Suggested study time: 4–5 hours</p>
+<p>In the previous lessons, we studied fields, waves, frequency, phase, polarization, and electromagnetic and acoustic propagation.</p>
+<p>Until now, many of our examples consisted of a single sinusoidal wave. However, most physical and biological signals contain multiple frequencies.</p>
+<p>A neural signal, heartbeat, femtosecond laser pulse, optical microcomb, ultrasound echo and molecular absorption spectrum can all be investigated using spectral analysis.</p>
+<p>Today we will learn how to extract information that is hidden in the time-domain or spatial-domain representation of a physical quantity.</p>
+<h2 id="wave-heading-2">Learning objectives</h2>
+<ul>
+<li>Explain the physical meaning of a spectrum.</li>
+<li>Derive Fourier series and understand Fourier transforms.</li>
+<li>Interpret amplitude, phase, energy and power spectral density.</li>
+<li>Understand sampling, aliasing, DFT and FFT.</li>
+<li>Analyze spectral leakage, window functions and frequency resolution.</li>
+<li>Interpret spectrograms and time-frequency uncertainty.</li>
+<li>Convert optical spectra between frequency and wavelength.</li>
+<li>Connect spectral analysis to EEG, ECG, spectroscopy, OCT and photonic biosensors.</li>
+</ul>
+<hr/>
+<h2 data-section="" id="wave-heading-3">1. Physical intuition — What is a spectrum?</h2>
+<p>A spectrum is a representation of how a physical quantity is distributed across a variable such as frequency, wavelength, wavenumber or energy.</p>
+<p>In this lesson, we primarily study frequency spectra.</p>
+<p>Consider the signal</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-1"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="x(t)=\cos(2\pi 5t)+0.6\cos(2\pi 12t)+0.4\cos(2\pi 20t)." dir="ltr" role="group" tabindex="0">x(t)=\cos(2\pi 5t)+0.6\cos(2\pi 12t)+0.4\cos(2\pi 20t).</span><a aria-label="Permanent link to Equation 1.278" class="equation-number" href="#eq-1-5-1">(1.278)</a></span></p>
+<p>In the time domain, we observe a complicated oscillation. In the frequency domain, its ideal amplitude spectrum contains only three positive-frequency components: 5, 12 and 20 Hz.</p>
+<div data-authored-widget="" data-lab="components"></div>
+<p>The frequency representation reveals the underlying structure of the signal. It is not necessarily a different physical phenomenon; it is a different representation of the same information.</p>
+<h3 id="wave-heading-4">Why is this important?</h3>
+<div class="imagegrid"><a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-ii-electromagnetic-waves/lecture-14/">Photonics — Identify laser modes and optical frequency combs.</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8901534/">Neuroscience — Characterize frequency content of recorded neural activity.</a><a href="https://omlc.org/spectra/hemoglobin/index.html">Biomedical spectroscopy — Identify wavelength-dependent molecular interactions.</a><a href="https://docs.scipy.org/doc/scipy/tutorial/signal.html">Ultrasound — Characterize transducer bandwidth and echo signals.</a></div>
+<p>These examples involve different kinds of spectra. An EEG power spectrum, an optical absorption spectrum and an optical emission spectrum must not be interpreted as if they were the same quantity.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-5">2. Fourier series — Periodic signals</h2>
+<h3 id="wave-heading-6">2.1 Orthogonality: the mathematical foundation</h3>
+<p>A periodic signal satisfies <span class="math-inline" data-display="false" data-math="inline" data-tex="x(t+T_0)=x(t)" dir="ltr">x(t+T_0)=x(t)</span>, with fundamental frequency <span class="math-inline" data-display="false" data-math="inline" data-tex="f_0=1/T_0" dir="ltr">f_0=1/T_0</span>. For a square-integrable periodic signal, the complex Fourier series is</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-2"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{x(t)=\sum_{n=-\infty}^{\infty}c_n e^{i2\pi nf_0t}.}" dir="ltr" role="group" tabindex="0">\boxed{x(t)=\sum_{n=-\infty}^{\infty}c_n e^{i2\pi nf_0t}.}</span><a aria-label="Permanent link to Equation 1.279" class="equation-number" href="#eq-1-5-2">(1.279)</a></span></p>
+<p>Multiply both sides by <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{-i2\pi mf_0t}" dir="ltr">e^{-i2\pi mf_0t}</span> and integrate over one period. The key identity is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-3"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\frac1{T_0}\int_0^{T_0}e^{i2\pi(n-m)f_0t}\,dt=\delta_{nm}." dir="ltr" role="group" tabindex="0">\frac1{T_0}\int_0^{T_0}e^{i2\pi(n-m)f_0t}\,dt=\delta_{nm}.</span><a aria-label="Permanent link to Equation 1.280" class="equation-number" href="#eq-1-5-3">(1.280)</a></span></p>
+<p>All terms vanish except the term with <span class="math-inline" data-display="false" data-math="inline" data-tex="n=m" dir="ltr">n=m</span>. Therefore,</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-4"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{c_n=\frac1{T_0}\int_0^{T_0}x(t)e^{-i2\pi nf_0t}\,dt.}" dir="ltr" role="group" tabindex="0">\boxed{c_n=\frac1{T_0}\int_0^{T_0}x(t)e^{-i2\pi nf_0t}\,dt.}</span><a aria-label="Permanent link to Equation 1.281" class="equation-number" href="#eq-1-5-4">(1.281)</a></span></p>
+<p>Fourier analysis is a projection onto orthogonal oscillatory basis functions, much like decomposing a vector into orthogonal components. At discontinuities of piecewise smooth signals the Fourier series converges to the midpoint of the jump.</p>
+<p>For a real signal, <span class="math-inline" data-display="false" data-math="inline" data-tex="c_{-n}=c_n^*" dir="ltr">c_{-n}=c_n^*</span>. The coefficient <span class="math-inline" data-display="false" data-math="inline" data-tex="c_0" dir="ltr">c_0</span> is the mean (DC component). Each positive harmonic has one-sided peak amplitude <span class="math-inline" data-display="false" data-math="inline" data-tex="2|c_n|" dir="ltr">2|c_n|</span> and phase <span class="math-inline" data-display="false" data-math="inline" data-tex="\arg c_n" dir="ltr">\arg c_n</span>.</p>
+<h3 id="wave-heading-7">2.2 Example: square wave</h3>
+<p>Take an odd, zero-mean square wave with levels ±1 and period <span class="math-inline" data-display="false" data-math="inline" data-tex="T_0" dir="ltr">T_0</span>. The sine-series coefficients are</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-5"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="b_n=\frac{2}{T_0}\int_{-T_0/2}^{T_0/2}x(t)\sin(n\omega_0t)\,dt
+=\frac{2[1-(-1)^n]}{n\pi}." dir="ltr" role="group" tabindex="0">b_n=\frac{2}{T_0}\int_{-T_0/2}^{T_0/2}x(t)\sin(n\omega_0t)\,dt
+=\frac{2[1-(-1)^n]}{n\pi}.</span><a aria-label="Permanent link to Equation 1.282" class="equation-number" href="#eq-1-5-5">(1.282)</a></span></p>
+<p>Thus,</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-6"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{x(t)=\frac4\pi\left[\sin\omega_0t+\frac{\sin3\omega_0t}{3}+\frac{\sin5\omega_0t}{5}+\cdots\right].}" dir="ltr" role="group" tabindex="0">\boxed{x(t)=\frac4\pi\left[\sin\omega_0t+\frac{\sin3\omega_0t}{3}+\frac{\sin5\omega_0t}{5}+\cdots\right].}</span><a aria-label="Permanent link to Equation 1.283" class="equation-number" href="#eq-1-5-6">(1.283)</a></span></p>
+<p>Sharp transitions require high-frequency harmonics. The Gibbs overshoot near a discontinuity approaches about 9% of the jump height even as the number of terms increases, although the region of overshoot narrows.</p>
+<div data-authored-widget="" data-lab="fourier"></div>
+<p>Compare the square wave with a triangle wave. The triangle's harmonic amplitudes decay as <span class="math-inline" data-display="false" data-math="inline" data-tex="1/n^2" dir="ltr">1/n^2</span>, whereas those of the square wave decay as <span class="math-inline" data-display="false" data-math="inline" data-tex="1/n" dir="ltr">1/n</span>. Smoother signals generally need fewer high-frequency components for an accurate approximation.</p>
+<p>Academic visual resource: <a href="https://phet.colorado.edu/en/simulations/fourier-making-waves/about?locale=en">PhET — Fourier: Making Waves</a>. Additional interactive exploration: <a href="https://www.falstad.com/fourier/">Falstad — Fourier Series Applet</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-8">3. Fourier transform — From discrete lines to continuous spectra</h2>
+<p>A finite-duration pulse is not periodic. The natural generalization of Fourier series is the Fourier transform. With frequency in hertz, we use the convention</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-7"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{X(f)=\int_{-\infty}^{\infty}x(t)e^{-i2\pi ft}\,dt,}" dir="ltr" role="group" tabindex="0">\boxed{X(f)=\int_{-\infty}^{\infty}x(t)e^{-i2\pi ft}\,dt,}</span><a aria-label="Permanent link to Equation 1.284" class="equation-number" href="#eq-1-5-7">(1.284)</a></span></p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-8"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{x(t)=\int_{-\infty}^{\infty}X(f)e^{i2\pi ft}\,df.}" dir="ltr" role="group" tabindex="0">\boxed{x(t)=\int_{-\infty}^{\infty}X(f)e^{i2\pi ft}\,df.}</span><a aria-label="Permanent link to Equation 1.285" class="equation-number" href="#eq-1-5-8">(1.285)</a></span></p>
+<p>As the period of a periodically repeated pulse tends to infinity, the line spacing <span class="math-inline" data-display="false" data-math="inline" data-tex="1/T_0" dir="ltr">1/T_0</span> tends to zero, and the scaled Fourier coefficients approach the continuous transform of the isolated pulse.</p>
+<div data-authored-widget="" data-lab="continuum"></div>
+<p>The transform is generally complex:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-9"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="X(f)=|X(f)|e^{i\phi(f)}." dir="ltr" role="group" tabindex="0">X(f)=|X(f)|e^{i\phi(f)}.</span><a aria-label="Permanent link to Equation 1.286" class="equation-number" href="#eq-1-5-9">(1.286)</a></span></p>
+<p>Magnitude alone does not generally determine a waveform. For example, delaying a signal does not change its magnitude spectrum:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-10"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="x(t-t_d)\ \longleftrightarrow\ X(f)e^{-i2\pi ft_d}." dir="ltr" role="group" tabindex="0">x(t-t_d)\ \longleftrightarrow\ X(f)e^{-i2\pi ft_d}.</span><a aria-label="Permanent link to Equation 1.287" class="equation-number" href="#eq-1-5-10">(1.287)</a></span></p>
+<p>The delay is encoded as a linear spectral phase. This matters in interferometry, coherent optical communications and reconstructing biomedical pulses.</p>
+<h3 id="wave-heading-9">3.1 Rectangular pulse and Gaussian pulse</h3>
+<p>For a rectangular pulse of amplitude <span class="math-inline" data-display="false" data-math="inline" data-tex="A" dir="ltr">A</span> and duration <span class="math-inline" data-display="false" data-math="inline" data-tex="\tau" dir="ltr">\tau</span>, centered at zero,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-11"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="X(f)=A\int_{-\tau/2}^{\tau/2}e^{-i2\pi ft}\,dt
+=A\tau\,\operatorname{sinc}(f\tau)," dir="ltr" role="group" tabindex="0">X(f)=A\int_{-\tau/2}^{\tau/2}e^{-i2\pi ft}\,dt
+=A\tau\,\operatorname{sinc}(f\tau),</span><a aria-label="Permanent link to Equation 1.288" class="equation-number" href="#eq-1-5-11">(1.288)</a></span></p>
+<p>where <span class="math-inline" data-display="false" data-math="inline" data-tex="\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)" dir="ltr">\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)</span>. The first spectral zeros occur at ±1/τ.</p>
+<p>For a Gaussian field envelope,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-12"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="x(t)=e^{-t^2/(2s^2)},\qquad
+X(f)=\sqrt{2\pi}s\,e^{-2\pi^2s^2f^2}." dir="ltr" role="group" tabindex="0">x(t)=e^{-t^2/(2s^2)},\qquad
+X(f)=\sqrt{2\pi}s\,e^{-2\pi^2s^2f^2}.</span><a aria-label="Permanent link to Equation 1.289" class="equation-number" href="#eq-1-5-12">(1.289)</a></span></p>
+<p>The time-bandwidth relationship is not an instrumental artifact; it follows from the mathematics of Fourier transforms. A short pulse necessarily needs a broad spectrum. For a transform-limited Gaussian, the intensity FWHM product is approximately 0.441, as derived in Lesson 1.3.</p>
+<div data-authored-widget="" data-lab="pulse"></div>
+<h3 id="wave-heading-10">3.2 Important transform properties</h3>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Time-domain operation</th>
+<th>Frequency-domain result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delay <span class="math-inline" data-display="false" data-math="inline" data-tex="x(t-t_d)" dir="ltr">x(t-t_d)</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="X(f)e^{-i2\pi ft_d}" dir="ltr">X(f)e^{-i2\pi ft_d}</span></td>
+</tr>
+<tr>
+<td>Derivative <span class="math-inline" data-display="false" data-math="inline" data-tex="dx/dt" dir="ltr">dx/dt</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="i2\pi fX(f)" dir="ltr">i2\pi fX(f)</span></td>
+</tr>
+<tr>
+<td>Convolution <span class="math-inline" data-display="false" data-math="inline" data-tex="x*h" dir="ltr">x*h</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="X(f)H(f)" dir="ltr">X(f)H(f)</span></td>
+</tr>
+<tr>
+<td>Multiplication <span class="math-inline" data-display="false" data-math="inline" data-tex="xh" dir="ltr">xh</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="X*H" dir="ltr">X*H</span></td>
+</tr>
+<tr>
+<td>Modulation <span class="math-inline" data-display="false" data-math="inline" data-tex="xe^{i2\pi f_ct}" dir="ltr">xe^{i2\pi f_ct}</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="X(f-f_c)" dir="ltr">X(f-f_c)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A linear time-invariant system acts as a frequency-dependent filter: <span class="math-inline" data-display="false" data-math="inline" data-tex="Y(f)=H(f)X(f)" dir="ltr">Y(f)=H(f)X(f)</span>. In biological measurements, the source, tissue, electrode or optical detector and electronics may all contribute to the observed spectrum.</p>
+<p>Academic resource: <a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-ii-electromagnetic-waves/lecture-14/">MIT 8.03 — Lecture 14: Fourier Transform, AM Radio</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-11">4. Amplitude, energy and power spectra</h2>
+<p>The word spectrum alone does not specify what is plotted. Always inspect the vertical axis, units, normalization and one-sided or two-sided convention.</p>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Meaning</th>
+<th>Example units for voltage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fourier transform magnitude</td>
+<td>Magnitude of continuous Fourier integral</td>
+<td>V·s</td>
+</tr>
+<tr>
+<td>One-sided line amplitude</td>
+<td>Peak amplitude of a sinusoidal component</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Energy spectral density</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="|X(f)|^2" dir="ltr">|X(f)|^2</span> for a finite-energy signal</td>
+<td>V²·s²</td>
+</tr>
+<tr>
+<td>Power spectral density (PSD)</td>
+<td>Mean-square signal per unit frequency</td>
+<td>V²/Hz</td>
+</tr>
+<tr>
+<td>Band power</td>
+<td>Integral of PSD over a specified band</td>
+<td>V²</td>
+</tr>
+</tbody>
+</table></div>
+<p>Parseval's theorem gives the energy identity</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-13"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\int |x(t)|^2dt=\int |X(f)|^2df.}" dir="ltr" role="group" tabindex="0">\boxed{\int |x(t)|^2dt=\int |X(f)|^2df.}</span><a aria-label="Permanent link to Equation 1.290" class="equation-number" href="#eq-1-5-13">(1.290)</a></span></p>
+<p>For periodic signals, the corresponding mean-square identity is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-14"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\frac1{T_0}\int_0^{T_0}|x(t)|^2dt=\sum_n|c_n|^2." dir="ltr" role="group" tabindex="0">\frac1{T_0}\int_0^{T_0}|x(t)|^2dt=\sum_n|c_n|^2.</span><a aria-label="Permanent link to Equation 1.291" class="equation-number" href="#eq-1-5-14">(1.291)</a></span></p>
+<p>These are mathematical signal energy and mean square; physical energy or power requires the appropriate conversion factor (for example voltage squared divided by a resistance).</p>
+<p>For a wide-sense stationary zero-mean random process, the Wiener–Khinchin relation connects the autocorrelation to the two-sided PSD:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-15"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="R_{xx}(\tau)=\mathbb E[x(t+\tau)x^*(t)],\qquad
+S_{xx}(f)=\mathcal F\{R_{xx}(\tau)\}." dir="ltr" role="group" tabindex="0">R_{xx}(\tau)=\mathbb E[x(t+\tau)x^*(t)],\qquad
+S_{xx}(f)=\mathcal F\{R_{xx}(\tau)\}.</span><a aria-label="Permanent link to Equation 1.292" class="equation-number" href="#eq-1-5-15">(1.292)</a></span></p>
+<p>The integral of the PSD is the mean-square value. For a real signal, a one-sided PSD doubles the positive-frequency values, except for DC and, in an even-length discrete transform, Nyquist. The one-sided integral preserves total mean square.</p>
+<p class="lecture-callout lecture-example"><strong>Worked example.</strong> For <span class="math-inline" data-display="false" data-math="inline" data-tex="x(t)=3\cos(2\pi 10t)+4\cos(2\pi 20t)" dir="ltr">x(t)=3\cos(2\pi 10t)+4\cos(2\pi 20t)</span> V, the mean square is <span class="math-inline" data-display="false" data-math="inline" data-tex="9/2+16/2=12.5" dir="ltr">9/2+16/2=12.5</span> V². RMS is <span class="math-inline" data-display="false" data-math="inline" data-tex="\sqrt{12.5}=3.536" dir="ltr">\sqrt{12.5}=3.536</span> V. The ideal one-sided PSD contains lines with integrated weights 4.5 and 8 V², not peak heights of 3 and 4 V. For an ideal infinite sinusoid, the PSD line is a Dirac delta; finite peak heights in measured PSD plots depend on the observation and estimation method.</p>
+<div data-authored-widget="" data-lab="powers"></div>
+<hr/>
+<h2 data-section="" id="wave-heading-12">5. Sampling, aliasing and discrete Fourier transforms</h2>
+<h3 id="wave-heading-13">5.1 Sampling theorem</h3>
+<p>A digital measurement records <span class="math-inline" data-display="false" data-math="inline" data-tex="x[n]=x(n/f_s)" dir="ltr">x[n]=x(n/f_s)</span>. For an ideally bandlimited baseband signal with highest frequency <span class="math-inline" data-display="false" data-math="inline" data-tex="B" dir="ltr">B</span>, exact reconstruction is possible under ideal conditions when <span class="math-inline" data-display="false" data-math="inline" data-tex="f_s&gt;2B" dir="ltr">f_s&gt;2B</span>. The Nyquist frequency is <span class="math-inline" data-display="false" data-math="inline" data-tex="f_s/2" dir="ltr">f_s/2</span>.</p>
+<p>Sampling replicates the continuous spectrum at integer multiples of <span class="math-inline" data-display="false" data-math="inline" data-tex="f_s" dir="ltr">f_s</span>. If replicas overlap, distinct analog frequencies can give the same samples. A sampled cosine at frequency <span class="math-inline" data-display="false" data-math="inline" data-tex="f" dir="ltr">f</span> is indistinguishable from cosines at <span class="math-inline" data-display="false" data-math="inline" data-tex="mf_s\pm f" dir="ltr">mf_s\pm f</span> with appropriate phases. Its folded frequency in the Nyquist interval is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-16"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="f_a=\left|\left((f+f_s/2)\bmod f_s\right)-f_s/2\right|." dir="ltr" role="group" tabindex="0">f_a=\left|\left((f+f_s/2)\bmod f_s\right)-f_s/2\right|.</span><a aria-label="Permanent link to Equation 1.293" class="equation-number" href="#eq-1-5-16">(1.293)</a></span></p>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>An analog anti-aliasing filter is needed before digitization; filtering afterward cannot generally undo aliasing.</p>
+<div data-authored-widget="" data-lab="alias"></div>
+<p>Set the input to 70 Hz and sampling rate to 100 Hz. The samples are consistent with a 30 Hz cosine. This is the same mathematical phenomenon as pulsed Doppler aliasing from Lesson 1.4.</p>
+<h3 id="wave-heading-14">5.2 Discrete Fourier transform (DFT)</h3>
+<p>For <span class="math-inline" data-display="false" data-math="inline" data-tex="N" dir="ltr">N</span> samples,</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-17"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{X[k]=\sum_{n=0}^{N-1}x[n]e^{-i2\pi kn/N},\quad k=0,\ldots,N-1.}" dir="ltr" role="group" tabindex="0">\boxed{X[k]=\sum_{n=0}^{N-1}x[n]e^{-i2\pi kn/N},\quad k=0,\ldots,N-1.}</span><a aria-label="Permanent link to Equation 1.294" class="equation-number" href="#eq-1-5-17">(1.294)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-18"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{i2\pi kn/N}." dir="ltr" role="group" tabindex="0">x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{i2\pi kn/N}.</span><a aria-label="Permanent link to Equation 1.295" class="equation-number" href="#eq-1-5-18">(1.295)</a></span></p>
+<p>The DFT samples a finite-record frequency representation on a grid with spacing</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-19"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\Delta f=\frac{f_s}{N}=\frac1{T_{\rm rec}}.}" dir="ltr" role="group" tabindex="0">\boxed{\Delta f=\frac{f_s}{N}=\frac1{T_{\rm rec}}.}</span><a aria-label="Permanent link to Equation 1.296" class="equation-number" href="#eq-1-5-19">(1.296)</a></span></p>
+<p>For real signals, negative frequencies are represented by upper DFT indices. The FFT is an efficient algorithm for computing the DFT, not a different transform. A radix-2 FFT scales as <span class="math-inline" data-display="false" data-math="inline" data-tex="O(N\log N)" dir="ltr">O(N\log N)</span>, rather than the direct DFT's <span class="math-inline" data-display="false" data-math="inline" data-tex="O(N^2)" dir="ltr">O(N^2)</span>.</p>
+<p>For an unwindowed, bin-centered cosine of amplitude A, the positive-frequency peak of the one-sided amplitude spectrum is <span class="math-inline" data-display="false" data-math="inline" data-tex="2|X[k]|/N=A" dir="ltr">2|X[k]|/N=A</span>, excluding the DC and Nyquist exceptions.</p>
+<p>Academic resource: <a href="https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/video_galleries/video-lectures/">MIT Signals and Systems — Lectures 8, 16 and related Fourier lectures</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-15">6. Spectral leakage, windowing and resolution</h2>
+<p>A real experiment records only a finite interval. Multiplying an infinite sinusoid by a rectangular observation window convolves its ideal spectral lines with the window's sinc-like spectrum. If the tone is not aligned with the DFT grid, energy appears in adjacent bins. This is spectral leakage.</p>
+<div data-authored-widget="" data-lab="windowcompare"></div>
+<p>A periodic Hann window is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-20"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="w[n]=\frac12\left(1-\cos\frac{2\pi n}{N}\right)." dir="ltr" role="group" tabindex="0">w[n]=\frac12\left(1-\cos\frac{2\pi n}{N}\right).</span><a aria-label="Permanent link to Equation 1.297" class="equation-number" href="#eq-1-5-20">(1.297)</a></span></p>
+<p>It reduces distant sidelobes relative to a rectangular window but broadens the main lobe. For tone-amplitude estimation use the coherent-gain normalization <span class="math-inline" data-display="false" data-math="inline" data-tex="\sum_nw[n]" dir="ltr">\sum_nw[n]</span>. For a two-sided periodogram use the energy normalization</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-21"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\hat S[k]=\frac{|\operatorname{DFT}\{wx\}[k]|^2}{f_s\sum_nw[n]^2}.}" dir="ltr" role="group" tabindex="0">\boxed{\hat S[k]=\frac{|\operatorname{DFT}\{wx\}[k]|^2}{f_s\sum_nw[n]^2}.}</span><a aria-label="Permanent link to Equation 1.298" class="equation-number" href="#eq-1-5-21">(1.298)</a></span></p>
+<p>Double the interior positive-frequency bins for a one-sided PSD. Welch's method averages modified periodograms of overlapping segments, reducing variance at the cost of the resolution set by the segment duration. Window choice trades sidelobe suppression for main-lobe width.</p>
+<div data-authored-widget="" data-lab="leak"></div>
+<p>Try a 10 Hz tone with a 1 s record, then 10.4 Hz. Switch to Hann and compare the sidelobes and width of the spectral peak. Increasing the record duration genuinely improves the frequency discrimination scale. Zero padding produces a denser frequency grid but does not add information or narrow the physical window's main lobe.</p>
+<p>Example: a 10 s record sampled at 200 Hz contains 2000 samples and has 0.1 Hz bin spacing. Padding it to 8000 points gives 0.025 Hz grid spacing but still only 10 s of measurements. Actual resolution depends on window, noise and the estimation method; bin spacing is not an absolute resolution guarantee.</p>
+<p>Academic reference: <a href="https://docs.scipy.org/doc/scipy/tutorial/signal.html">SciPy — Spectral Analysis</a>, including periodograms, Welch averaging and window examples.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-16">7. Time-frequency analysis — When does a frequency occur?</h2>
+<p>A single global Fourier spectrum cannot tell when a transient oscillation occurs. A short-time Fourier transform (STFT) analyzes a moving window:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-22"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="X(t_0,f)=\int x(t)w(t-t_0)e^{-i2\pi ft}\,dt." dir="ltr" role="group" tabindex="0">X(t_0,f)=\int x(t)w(t-t_0)e^{-i2\pi ft}\,dt.</span><a aria-label="Permanent link to Equation 1.299" class="equation-number" href="#eq-1-5-22">(1.299)</a></span></p>
+<p>A spectrogram displays a quantity proportional to <span class="math-inline" data-display="false" data-math="inline" data-tex="|X(t_0,f)|^2" dir="ltr">|X(t_0,f)|^2</span>. Horizontal axis is time, vertical axis frequency, and color represents spectral strength. A short window localizes changes in time but broadens frequency features; a long window does the reverse.</p>
+<p>For normalized energy distributions defined by <span class="math-inline" data-display="false" data-math="inline" data-tex="|x|^2" dir="ltr">|x|^2</span> and <span class="math-inline" data-display="false" data-math="inline" data-tex="|X|^2" dir="ltr">|X|^2</span>, their standard deviations satisfy <span class="math-inline" data-display="false" data-math="inline" data-tex="\sigma_t\sigma_f\ge 1/(4\pi)" dir="ltr">\sigma_t\sigma_f\ge 1/(4\pi)</span>. A transform-limited Gaussian attains equality. This standard-deviation inequality differs numerically from the intensity FWHM product.</p>
+<div data-authored-widget="" data-lab="stft"></div>
+<p>The synthetic chirp rises from 5 to 35 Hz in 4 s. The spectrogram is computed using a sliding Hann-windowed DFT. Adjust the window length and examine the changing width and edge blur of the frequency ridge. It is not an EEG recording.</p>
+<p>Academic resource: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8901534/">A Primer on EEG Spectrograms</a> — read the figures demonstrating how frequency content changes over time.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-17">8. Optical spectra — Frequency, wavelength and wavenumber</h2>
+<p>The electromagnetic spectrum is the family of EM frequencies; an optical spectrum is a measured or modeled distribution of a particular quantity. Radio frequencies, microwaves, infrared, visible, ultraviolet, X-rays and gamma rays share Maxwellian wave physics in classical regimes. Photon energy is <span class="math-inline" data-display="false" data-math="inline" data-tex="E_\gamma=hf" dir="ltr">E_\gamma=hf</span>; interaction mechanisms differ across frequency and matter. Band boundaries are conventional, and frequency alone does not establish a biological effect.</p>
+<p>For vacuum wavelength <span class="math-inline" data-display="false" data-math="inline" data-tex="\lambda_0" dir="ltr">\lambda_0</span>,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-23"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\nu=\frac c{\lambda_0},\qquad k_0=\frac{2\pi}{\lambda_0},\qquad \tilde\nu=\frac1{\lambda_0}." dir="ltr" role="group" tabindex="0">\nu=\frac c{\lambda_0},\qquad k_0=\frac{2\pi}{\lambda_0},\qquad \tilde\nu=\frac1{\lambda_0}.</span><a aria-label="Permanent link to Equation 1.300" class="equation-number" href="#eq-1-5-23">(1.300)</a></span></p>
+<p>Here <span class="math-inline" data-display="false" data-math="inline" data-tex="k_0" dir="ltr">k_0</span> is angular wavenumber and <span class="math-inline" data-display="false" data-math="inline" data-tex="\tilde\nu" dir="ltr">\tilde\nu</span> is spectroscopic wavenumber, often in cm⁻¹. They differ by a factor of <span class="math-inline" data-display="false" data-math="inline" data-tex="2\pi" dir="ltr">2\pi</span>. Optical spectral power densities in W/Hz and W/m satisfy conservation of integrated power:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-24"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="S_\lambda(\lambda_0)d\lambda_0=S_\nu(\nu)|d\nu|," dir="ltr" role="group" tabindex="0">S_\lambda(\lambda_0)d\lambda_0=S_\nu(\nu)|d\nu|,</span><a aria-label="Permanent link to Equation 1.301" class="equation-number" href="#eq-1-5-24">(1.301)</a></span></p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-5-25"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{S_\lambda(\lambda_0)=S_\nu(c/\lambda_0)\frac{c}{\lambda_0^2}.}" dir="ltr" role="group" tabindex="0">\boxed{S_\lambda(\lambda_0)=S_\nu(c/\lambda_0)\frac{c}{\lambda_0^2}.}</span><a aria-label="Permanent link to Equation 1.302" class="equation-number" href="#eq-1-5-25">(1.302)</a></span></p>
+<p>If wavelength density is reported per nm, multiply the per-meter density by <span class="math-inline" data-display="false" data-math="inline" data-tex="10^{-9}" dir="ltr">10^{-9}</span>. Changing only the horizontal-axis label is not sufficient when transforming a spectral density. Integrated line powers, in contrast, are conserved without a density factor.</p>
+<p>For narrow bandwidth, <span class="math-inline" data-display="false" data-math="inline" data-tex="|\Delta\nu|\approx c|\Delta\lambda|/\lambda_0^2" dir="ltr">|\Delta\nu|\approx c|\Delta\lambda|/\lambda_0^2</span>. At 1550 nm, 1 nm corresponds to about 124.8 GHz. A 100 GHz optical comb spacing corresponds locally to about 0.801 nm; equal frequency spacing is not equal wavelength spacing over a wide band.</p>
+<div data-authored-widget="" data-lab="optical"></div>
+<p>The laboratory shows nine equal-power comb lines. The wavelength graph is nonlinear in line position; the displayed heights are integrated line powers, not spectral densities.</p>
+<h3 id="wave-heading-18">8.1 Absorption spectra and spectroscopy</h3>
+<p>An absorption spectrum characterizes the material rather than necessarily the source. For a homogeneous non-scattering sample,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-26"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="I(\lambda)=I_0(\lambda)e^{-\mu_a(\lambda)L},\qquad
+\mathrm{OD}=\log_{10}(I_0/I)=\mu_aL/\ln10." dir="ltr" role="group" tabindex="0">I(\lambda)=I_0(\lambda)e^{-\mu_a(\lambda)L},\qquad
+\mathrm{OD}=\log_{10}(I_0/I)=\mu_aL/\ln10.</span><a aria-label="Permanent link to Equation 1.303" class="equation-number" href="#eq-1-5-26">(1.303)</a></span></p>
+<p>Hemoglobin and oxyhemoglobin have different wavelength-dependent absorption. Their spectra enable multiwavelength sensing, but quantitative inference in tissue also needs models of path length, scattering, calibration and interfering chromophores.</p>
+<p><a href="https://omlc.org/spectra/hemoglobin/index.html">OMLC — Optical Absorption of Hemoglobin</a> contains published-source compiled data and an actual spectral plot. Use this rather than treating an illustrative spectrum as measured data.</p>
+<figure class="media compact-figure"><img alt="Molar extinction coefficients of oxygenated and deoxygenated hemoglobin in water, replotted from the OMLC tabulation." class="scientific-image" height="416" loading="lazy" src="__BIOEM_LESSON_1_2_ASSETS__/media/hemoglobin-extinction.webp" width="1000"/><figcaption>Molar extinction coefficients of oxygenated and deoxygenated hemoglobin in water, replotted from the OMLC tabulation. <small><a href="https://omlc.org/spectra/hemoglobin/summary.html">Scott Prahl · OMLC</a></small></figcaption></figure><details><summary>Original reference figure</summary><div>External figure not available offline. <a href="https://omlc.org/spectra/hemoglobin/summary.png">Open the original scientific graph</a>.</div><div>Scott Prahl, OMLC — published-source compiled molar extinction spectra. This source figure requires internet access.</div></details>
+<h3 id="wave-heading-19">8.2 Fourier-domain OCT</h3>
+<p>For a single reflector at depth z in an ideal nondispersive medium of refractive index n, the spectral interference term contains <span class="math-inline" data-display="false" data-math="inline" data-tex="\cos(2nk_0z+\phi)" dir="ltr">\cos(2nk_0z+\phi)</span>. Larger depth produces faster fringes as a function of vacuum angular wavenumber. Fourier transformation of a uniformly k-sampled interferogram recovers peaks associated with optical path differences. The round-trip factor of two matters. Wavelength-sampled data generally need k-resampling before a conventional FFT; dispersion and instrument response also affect the reconstruction.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2754185/">Fourier-domain OCT — Review and scientific figures</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-20">9. Biological spectra — From physical signals to interpretation</h2>
+<h3 id="wave-heading-21">9.1 EEG and ECG</h3>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Approximate EEG band</th>
+<th>Frequency range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta</td>
+<td>0.5–4 Hz</td>
+</tr>
+<tr>
+<td>Theta</td>
+<td>4–8 Hz</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td>8–13 Hz</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td>13–30 Hz</td>
+</tr>
+<tr>
+<td>Gamma</td>
+<td>Above 30 Hz (upper limits vary)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>These are conventional bands, not universal physiological boundaries. Recorded EEG contains neural activity, instrumentation noise, muscle and eye artifacts, and possible power-line interference. EEG rhythms are not evidence of freely propagating radio waves inside the brain.</p>
+<p>For PSD in µV²/Hz, band power is <span class="math-inline" data-display="false" data-math="inline" data-tex="\int_{f_1}^{f_2}S(f)df" dir="ltr">\int_{f_1}^{f_2}S(f)df</span> in µV². Absolute power and relative power (band divided by a defined total band) answer different questions. A peak near 10 Hz may be consistent with alpha activity, but a synthetic or isolated spectrum cannot establish a clinical interpretation.</p>
+<p>An ECG contains a repeated, non-sinusoidal cardiac waveform. A heart rate of 72 beats/min corresponds to 1.2 beats/s, but the waveform also contains harmonics and transient QRS frequency content. Spectral analysis of an ECG waveform is not the same as spectral analysis of beat-to-beat interval variability.</p>
+<h3 id="wave-heading-22">9.2 Ultrasound and photonic measurements</h3>
+<p>An ultrasound pulse has a carrier and finite bandwidth. The bandwidth influences axial resolution and the measured spectrum also depends on the transducer, tissue attenuation, scattering and electronics. In a photonic resonator, a narrow optical transmission feature instead represents the resonant response of the device. For an isolated resonance of center frequency ν₀ and power FWHM Δν, <span class="math-inline" data-display="false" data-math="inline" data-tex="Q=\nu_0/\Delta\nu" dir="ltr">Q=\nu_0/\Delta\nu</span>. Near 1550 nm, Q = 100,000 corresponds to approximately 1.93 GHz or 15.5 pm linewidth. Instrument resolution may broaden the measured line.</p>
+<p>Research data: <a href="https://mne.tools/stable/auto_tutorials/time-freq/10_spectrum_class.html">MNE-Python — Frequency-domain data</a>, and <a href="https://physionet.org/content/nsrdb/1.0.0/">PhysioNet — MIT-BIH Normal Sinus Rhythm Database</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-23">10. Computational laboratory — Synthetic EEG and spectral estimation</h2>
+<p>The following synthetic signal contains a 10 Hz component, a 20 Hz component, 50 Hz interference and random noise. It is a signal-processing exercise, not biological evidence or a diagnostic algorithm. All amplitudes are in µV.</p>
+<div class="codewrap"><button data-copy-python="" type="button">Copy Python code</button><a class="file-link" download="experiment.py" href="__BIOEM_LESSON_1_2_ASSETS__/experiment.py">Download Python</a><pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.signal import welch, periodogram
+
+fs = 200
+T = 20
+rng = np.random.default_rng(42)
+t = np.arange(int(fs*T))/fs
+x = (15*np.cos(2*np.pi*10*t)
+     + 5*np.cos(2*np.pi*20*t)
+     + 3*np.cos(2*np.pi*50*t)
+     + 4*rng.standard_normal(t.size))
+
+f, P = periodogram(x, fs=fs, window='hann')
+fw, Pw = welch(x, fs=fs, window='hann',
+               nperseg=400, noverlap=200)
+
+# Integrate the one-sided Welch density in the alpha band
+band = (fw &gt;= 8) &amp; (fw &lt; 13)
+alpha = np.sum(Pw[band]) * (fw[1]-fw[0])
+print(f'Estimated alpha-band power: {alpha:.2f} µV²')
+
+plt.figure(figsize=(9, 3))
+plt.plot(t[:400], x[:400])
+plt.xlabel('Time (s)')
+plt.ylabel('Voltage (µV)')
+plt.tight_layout()
+plt.show()
+
+plt.figure(figsize=(9, 4))
+plt.semilogy(f, P, alpha=.5, label='Periodogram')
+plt.semilogy(fw, Pw, label='Welch PSD')
+plt.axvspan(8, 13, alpha=.15, label='Alpha band')
+plt.xlim(0, 65)
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('PSD (µV²/Hz)')
+plt.legend()
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<p><a href="https://colab.research.google.com/">Open Google Colab</a>.</p>
+<div data-authored-widget="" data-lab="eeg"></div>
+<p><strong>Assignment:</strong> Change the alpha amplitude to zero, then change <code>nperseg</code> from 400 to 800. Explain the changes in alpha-band power, bin spacing and variability. The expected isolated 15 µV cosine contributes 112.5 µV² of mean square before noise and estimation effects.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-24">11. Knowledge assessment</h2>
+<div data-authored-widget="" data-lab="quiz"></div>
+<hr/>
+<h2 data-section="" id="wave-heading-25">12. Advanced mathematical homework</h2>
+<h3 id="wave-heading-26">Problem 1 — Fourier coefficients</h3>
+<p>Find the complex Fourier coefficients of <span class="math-inline" data-display="false" data-math="inline" data-tex="x(t)=2+6\cos(2\pi 5t+\pi/3)" dir="ltr">x(t)=2+6\cos(2\pi 5t+\pi/3)</span> and calculate its mean square.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div class="solution">
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-27"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="c_0=2,\quad c_1=3e^{i\pi/3},\quad c_{-1}=3e^{-i\pi/3}." dir="ltr" role="group" tabindex="0">c_0=2,\quad c_1=3e^{i\pi/3},\quad c_{-1}=3e^{-i\pi/3}.</span><a aria-label="Permanent link to Equation 1.304" class="equation-number" href="#eq-1-5-27">(1.304)</a></span></p>
+<p>All others are zero. With fundamental frequency 5 Hz, Parseval gives <span class="math-inline" data-display="false" data-math="inline" data-tex="4+9+9=22" dir="ltr">4+9+9=22</span> in squared amplitude units.</p>
+</div></details>
+<h3 id="wave-heading-27">Problem 2 — Sampling and aliasing</h3>
+<p>A cosine at 137 Hz is sampled at 200 Hz for 5 s. Find the Nyquist frequency, aliased frequency, sample count and DFT bin spacing.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div class="solution">
+<p>Nyquist = 100 Hz; alias = |137 − 200| = 63 Hz; N = 200 × 5 = 1000; Δf = 200/1000 = 0.2 Hz.</p>
+</div></details>
+<h3 id="wave-heading-28">Problem 3 — Pulse spectrum</h3>
+<p>A rectangular 2 V pulse lasts 4 ms and is centered at zero. Calculate its transform at DC, first positive zero and time-domain signal energy.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div class="solution">
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-28"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="X(0)=A\tau=0.008\ \mathrm{V\,s},\quad f_{\rm zero}=1/\tau=250\ \mathrm{Hz}." dir="ltr" role="group" tabindex="0">X(0)=A\tau=0.008\ \mathrm{V\,s},\quad f_{\rm zero}=1/\tau=250\ \mathrm{Hz}.</span><a aria-label="Permanent link to Equation 1.305" class="equation-number" href="#eq-1-5-28">(1.305)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-29"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\int |x|^2dt=A^2\tau=0.016\ \mathrm{V^2s}." dir="ltr" role="group" tabindex="0">\int |x|^2dt=A^2\tau=0.016\ \mathrm{V^2s}.</span><a aria-label="Permanent link to Equation 1.306" class="equation-number" href="#eq-1-5-29">(1.306)</a></span></p>
+</div></details>
+<h3 id="wave-heading-29">Problem 4 — Power spectral density</h3>
+<p>A one-sided voltage PSD is flat at 2 µV²/Hz between 8 and 13 Hz and zero outside that band. Find band power and RMS. If the signal amplitude is multiplied by two, what happens to PSD?</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div class="solution">
+<p>Band power = 2 × (13 − 8) = 10 µV². RMS = √10 = 3.162 µV. Multiplying amplitude by two multiplies PSD by four.</p>
+</div></details>
+<h3 id="wave-heading-30">Problem 5 — Optical spectral density</h3>
+<p>At 1550 nm, an optical power density is 1 pW/Hz. Convert it locally to W/nm. Also estimate the linewidth of a 100 MHz resonance in pm.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div class="solution">
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-30"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="S_{\lambda,\mathrm{nm}}=10^{-12}\frac{c}{(1.55\times10^{-6})^2}10^{-9}
+\approx0.1248\ \mathrm{W/nm}." dir="ltr" role="group" tabindex="0">S_{\lambda,\mathrm{nm}}=10^{-12}\frac{c}{(1.55\times10^{-6})^2}10^{-9}
+\approx0.1248\ \mathrm{W/nm}.</span><a aria-label="Permanent link to Equation 1.307" class="equation-number" href="#eq-1-5-30">(1.307)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-31"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\Delta\lambda\approx\lambda_0^2\Delta\nu/c\approx0.801\ \mathrm{pm}." dir="ltr" role="group" tabindex="0">\Delta\lambda\approx\lambda_0^2\Delta\nu/c\approx0.801\ \mathrm{pm}.</span><a aria-label="Permanent link to Equation 1.308" class="equation-number" href="#eq-1-5-31">(1.308)</a></span></p>
+<p>The conversion is local and uses vacuum wavelength. No integrated optical power is specified by a single density value.</p>
+</div></details>
+<hr/>
+<h2 data-section="" id="wave-heading-31">13. Academic study collection and completion checklist</h2>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>What to investigate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-ii-electromagnetic-waves/lecture-14/">MIT 8.03 Fourier transform lecture</a></td>
+<td>Fourier decomposition and modulation</td>
+</tr>
+<tr>
+<td><a href="https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/video_galleries/video-lectures/">MIT Signals and Systems</a></td>
+<td>Fourier series, transform, sampling</td>
+</tr>
+<tr>
+<td><a href="https://phet.colorado.edu/en/simulations/fourier-making-waves/about?locale=en">PhET Fourier: Making Waves</a></td>
+<td>Build harmonic signals interactively</td>
+</tr>
+<tr>
+<td><a href="https://www.falstad.com/fourier/">Falstad Fourier applet</a></td>
+<td>Harmonics and waveform synthesis</td>
+</tr>
+<tr>
+<td><a href="https://docs.scipy.org/doc/scipy/tutorial/signal.html">SciPy signal tutorial</a></td>
+<td>PSD, leakage, windowing and Welch</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8901534/">EEG spectrogram primer</a></td>
+<td>Authentic scientific EEG figures</td>
+</tr>
+<tr>
+<td><a href="https://omlc.org/spectra/hemoglobin/index.html">OMLC hemoglobin spectra</a></td>
+<td>Measured-source optical absorption</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2754185/">Fourier-domain OCT review</a></td>
+<td>Spectral interferometry and depth reconstruction</td>
+</tr>
+<tr>
+<td><a href="https://mne.tools/stable/auto_tutorials/time-freq/10_spectrum_class.html">MNE-Python spectral tutorial</a></td>
+<td>Practical EEG/MEG spectrum analysis</td>
+</tr>
+</tbody>
+</table></div>
+<div data-authored-widget="" data-lab="checklist"></div>
+<hr/>
+<h2 id="wave-heading-32">Next lesson — 1.6 Material parameters: ε and μ</h2>
+<p>پارامترهای محیط: ε و μ</p>
+<p>We will develop polarization, dielectric relaxation, conductivity, complex permittivity, magnetic susceptibility, constitutive relations and biological material characterization. The central takeaway of Lesson 1.5 is that the spectrum represents a defined quantity with specific units, normalization and physical origin. Interpretation requires understanding the measurement system as well as the mathematics.</p>
+<p class="export-note">Offline edition: locally generated mathematical diagrams and experiments; original chat image-search thumbnails are not embedded. Academic figure links require internet access. This export uses the same academic text and experiment models with adapted layout and native HTML controls. Quiz and progress are local.</p><button data-filename="lesson-1-5-en.html" data-original-url="__BIOEM_LESSON_1_2_ASSETS__/lesson-1-5-en.html" id="download-lesson" type="button">Download this lesson for offline use</button></div>

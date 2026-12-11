@@ -8,6 +8,8 @@ function localizeLabel(label) {
   if (exact !== meaning) return label.replace(label.trim(), exact);
   const question = meaning.match(/^(\d+\.) (.*)$/);
   if (question) return label.replace(meaning, question[1] + " " + compactLabel(question[2]));
+  const feedback = meaning.match(/^(Correct|Correct answer: .+?)(?: — |\. )(.+)$/);
+  if (feedback) return localizeLabel(feedback[1]) + " — " + compactLabel(feedback[2]);
   if (meaning.startsWith("Correct answer: ")) {
     return "پاسخ درست: " + compactLabel(meaning.slice(16));
   }
@@ -15,13 +17,21 @@ function localizeLabel(label) {
   if (tally) return tally[1] + " پاسخ داده شده";
   const result = meaning.match(/^Your result: (.*)$/);
   if (result) return "نتیجهٔ شما: " + result[1];
-  const progress = meaning.match(/^(\d+) of (\d+) learning objectives completed$/);
+  const progress = meaning.match(/^(\d+) of (\d+)(?: learning objectives)? completed$/);
   if (progress) return progress[1] + " هدف از " + progress[2] + " هدف یادگیری تکمیل شد";
   const wavelength = meaning.match(/^Wavelength: (.*)$/);
   if (wavelength) return "طول موج: \u2066" + wavelength[1] + "\u2069";
   const ratio = meaning.match(/^EM wavelength is ([\d,.]+) times larger in this model\.$/);
   if (ratio) return "طول موج الکترومغناطیسی در این مدل " + ratio[1] + " برابر بزرگ‌تر است.";
   if (meaning.startsWith("Angle = ")) return "زاویه = " + meaning.slice(8);
+  const lessonProgress = meaning.match(/^(Lesson 1\.6 progress) — (.*)$/);
+  if (lessonProgress) return compactLabel(lessonProgress[1]) + " — " + lessonProgress[2];
+  const samples = meaning.match(/^(\d+) samples$/);
+  if (samples) return samples[1] + " نمونه";
+  const membrane = meaning.match(/^Membrane: ([\d.]+) nm$/);
+  if (membrane) return "غشا: " + membrane[1] + " نانومتر";
+  const component = meaning.match(/^(\d+) Hz · Amplitude ([\d.]+)$/);
+  if (component) return component[1] + " هرتز · دامنه " + component[2];
   return label;
 }
 
@@ -35,6 +45,7 @@ function refreshWidget(widget) {
     chart.setAttribute("aria-label", plotLabels.join(" · ") || localizeLabel(title));
   }
   if (!compactPersian) return;
+  for (const option of widget.querySelectorAll("option:not([value])")) option.value = option.value;
   const texts = document.createTreeWalker(widget, NodeFilter.SHOW_TEXT);
   for (let node = texts.nextNode(); node; node = texts.nextNode()) {
     const translated = localizeLabel(node.nodeValue);
@@ -46,6 +57,7 @@ function refreshWidget(widget) {
 }
 
 for (const widget of compactRoot.querySelectorAll("[data-authored-widget]")) {
+  if (widget.querySelector(".controls")) widget.classList.add("lab");
   const observe = () => observer.observe(widget, {childList: true, subtree: true});
   const observer = new MutationObserver(() => {
     observer.disconnect();

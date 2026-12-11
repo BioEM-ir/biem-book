@@ -1,0 +1,458 @@
+<div class="wave-lesson compact-lesson" data-lesson="6"><details class="equation-index"><summary>Equation references</summary><ul><li>1. Why do we need material parameters?  <a dir="ltr" href="#eq-1-6-1">(1.309)</a> <a dir="ltr" href="#eq-1-6-2">(1.310)</a> <a dir="ltr" href="#eq-1-6-3">(1.311)</a> <a dir="ltr" href="#eq-1-6-4">(1.312)</a> <a dir="ltr" href="#eq-1-6-5">(1.313)</a> <a dir="ltr" href="#eq-1-6-6">(1.314)</a> <a dir="ltr" href="#eq-1-6-7">(1.315)</a> <a dir="ltr" href="#eq-1-6-8">(1.316)</a> <a dir="ltr" href="#eq-1-6-9">(1.317)</a> <a dir="ltr" href="#eq-1-6-10">(1.318)</a></li><li>2. Microscopic origin of permittivity  <a dir="ltr" href="#eq-1-6-11">(1.319)</a> <a dir="ltr" href="#eq-1-6-12">(1.320)</a></li><li>3. From microscopic dipoles to macroscopic permittivity  <a dir="ltr" href="#eq-1-6-13">(1.321)</a> <a dir="ltr" href="#eq-1-6-14">(1.322)</a> <a dir="ltr" href="#eq-1-6-15">(1.323)</a> <a dir="ltr" href="#eq-1-6-16">(1.324)</a> <a dir="ltr" href="#eq-1-6-17">(1.325)</a> <a dir="ltr" href="#eq-1-6-18">(1.326)</a> <a dir="ltr" href="#eq-1-6-19">(1.327)</a> <a dir="ltr" href="#eq-1-6-20">(1.328)</a> <a dir="ltr" href="#eq-1-6-21">(1.329)</a></li><li>4. Frequency-dependent permittivity and dielectric loss  <a dir="ltr" href="#eq-1-6-22">(1.330)</a> <a dir="ltr" href="#eq-1-6-23">(1.331)</a> <a dir="ltr" href="#eq-1-6-24">(1.332)</a> <a dir="ltr" href="#eq-1-6-25">(1.333)</a> <a dir="ltr" href="#eq-1-6-26">(1.334)</a> <a dir="ltr" href="#eq-1-6-27">(1.335)</a></li><li>Interactive laboratory II — Debye relaxation  <a dir="ltr" href="#eq-1-6-28">(1.336)</a> <a dir="ltr" href="#eq-1-6-29">(1.337)</a></li><li>5. Conductivity versus permittivity  <a dir="ltr" href="#eq-1-6-30">(1.338)</a> <a dir="ltr" href="#eq-1-6-31">(1.339)</a> <a dir="ltr" href="#eq-1-6-32">(1.340)</a> <a dir="ltr" href="#eq-1-6-33">(1.341)</a> <a dir="ltr" href="#eq-1-6-34">(1.342)</a></li><li>6. Biological material response — membranes, water and tissue  <a dir="ltr" href="#eq-1-6-35">(1.343)</a></li><li>Interactive laboratory V — Membrane capacitance  <a dir="ltr" href="#eq-1-6-36">(1.344)</a> <a dir="ltr" href="#eq-1-6-37">(1.345)</a></li><li>7. Magnetic permeability and magnetization  <a dir="ltr" href="#eq-1-6-38">(1.346)</a> <a dir="ltr" href="#eq-1-6-39">(1.347)</a></li><li>8. Anisotropy, material interfaces and photonics  <a dir="ltr" href="#eq-1-6-40">(1.348)</a></li><li>Interactive laboratory VIII — Anisotropic dielectric tensor  <a dir="ltr" href="#eq-1-6-41">(1.349)</a> <a dir="ltr" href="#eq-1-6-42">(1.350)</a> <a dir="ltr" href="#eq-1-6-43">(1.351)</a></li><li>11. Advanced mathematical homework  <a dir="ltr" href="#eq-1-6-44">(1.352)</a> <a dir="ltr" href="#eq-1-6-45">(1.353)</a> <a dir="ltr" href="#eq-1-6-46">(1.354)</a> <a dir="ltr" href="#eq-1-6-47">(1.355)</a> <a dir="ltr" href="#eq-1-6-48">(1.356)</a> <a dir="ltr" href="#eq-1-6-49">(1.357)</a> <a dir="ltr" href="#eq-1-6-50">(1.358)</a></li></ul></details><p class="course-name">Bioelectromagnetics — Interactive academic course</p>
+<p>Chapter 1 — Introduction to electromagnetics · Lesson 6 of 9</p>
+<div class="progress"><i style="width:66.67%"></i></div>
+<h2 id="wave-heading-1">Lesson 1.6 — Material parameters: ε and μ</h2>
+<p>پارامترهای محیط: گذردهی الکتریکی و تراوایی مغناطیسی</p>
+<div data-authored-widget="" id="intro"></div>
+<p><strong>Core theoretical foundation</strong> · Undergraduate to graduate level · Suggested study time: 4–5 hours</p>
+<p>This is one of the most important lessons in our introductory electromagnetics chapter.</p>
+<p>Until now, we have primarily studied the fields and waves themselves. We will now investigate what happens inside matter when these fields are applied.</p>
+<p>Why does water respond differently from air? Why does a cell membrane behave like a capacitor? Why can muscle and fat have different electrical properties? Why does changing the refractive index near an optical microresonator shift its resonance?</p>
+<p>All these questions involve the electromagnetic response of matter.</p>
+<h2 id="wave-heading-2">Learning objectives</h2>
+<p>By the end of this lesson, you should be able to:</p>
+<ul>
+<li>Explain the microscopic origins of electric polarization and magnetic magnetization.</li>
+<li>Derive the constitutive relations for electric and magnetic fields.</li>
+<li>Understand the differences between permittivity, permeability and conductivity.</li>
+<li>Analyze complex, frequency-dependent permittivity and dielectric loss.</li>
+<li>Understand Debye, Lorentz and Cole–Cole material models.</li>
+<li>Interpret anisotropic and heterogeneous biological media.</li>
+<li>Connect electromagnetic material parameters to cell membranes, tissue characterization, MRI and optical biosensing.</li>
+<li>Implement frequency-dependent material models in numerical simulations.</li>
+</ul>
+<hr/>
+<h2 data-section="" id="wave-heading-3">1. Why do we need material parameters?</h2>
+<p>Maxwell's macroscopic equations are</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-1"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\nabla\cdot\mathbf D=\rho_f,\qquad\nabla\cdot\mathbf B=0," dir="ltr" role="group" tabindex="0">\nabla\cdot\mathbf D=\rho_f,\qquad\nabla\cdot\mathbf B=0,</span><a aria-label="Permanent link to Equation 1.309" class="equation-number" href="#eq-1-6-1">(1.309)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-2"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}," dir="ltr" role="group" tabindex="0">\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t},</span><a aria-label="Permanent link to Equation 1.310" class="equation-number" href="#eq-1-6-2">(1.310)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-3"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\nabla\times\mathbf H=\mathbf J_f+\frac{\partial\mathbf D}{\partial t}." dir="ltr" role="group" tabindex="0">\nabla\times\mathbf H=\mathbf J_f+\frac{\partial\mathbf D}{\partial t}.</span><a aria-label="Permanent link to Equation 1.311" class="equation-number" href="#eq-1-6-3">(1.311)</a></span></p>
+<p>These equations do not, on their own, specify the electromagnetic response of every material. We need additional equations connecting the fields to the properties of matter.</p>
+<p>These are called <strong>constitutive relations</strong>.</p>
+<p>For a simple linear, isotropic, instantaneous medium,</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-4"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\mathbf D=\varepsilon\mathbf E}" dir="ltr" role="group" tabindex="0">\boxed{\mathbf D=\varepsilon\mathbf E}</span><a aria-label="Permanent link to Equation 1.312" class="equation-number" href="#eq-1-6-4">(1.312)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-5"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\mathbf B=\mu\mathbf H}" dir="ltr" role="group" tabindex="0">\boxed{\mathbf B=\mu\mathbf H}</span><a aria-label="Permanent link to Equation 1.313" class="equation-number" href="#eq-1-6-5">(1.313)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-6"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\mathbf J_c=\sigma\mathbf E.}" dir="ltr" role="group" tabindex="0">\boxed{\mathbf J_c=\sigma\mathbf E.}</span><a aria-label="Permanent link to Equation 1.314" class="equation-number" href="#eq-1-6-6">(1.314)</a></span></p>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Physical role</th>
+<th>SI unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permittivity <span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon" dir="ltr">\varepsilon</span></td>
+<td>Electric displacement response to electric field</td>
+<td>F/m</td>
+</tr>
+<tr>
+<td>Permeability <span class="math-inline" data-display="false" data-math="inline" data-tex="\mu" dir="ltr">\mu</span></td>
+<td>Magnetic flux density response to magnetic field</td>
+<td>H/m</td>
+</tr>
+<tr>
+<td>Conductivity <span class="math-inline" data-display="false" data-math="inline" data-tex="\sigma" dir="ltr">\sigma</span></td>
+<td>Conduction-current response to electric field</td>
+<td>S/m</td>
+</tr>
+</tbody>
+</table></div>
+<p>The vacuum reference values are approximately</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-7"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\varepsilon_0=8.854\times10^{-12}\ \mathrm{F/m}," dir="ltr" role="group" tabindex="0">\varepsilon_0=8.854\times10^{-12}\ \mathrm{F/m},</span><a aria-label="Permanent link to Equation 1.315" class="equation-number" href="#eq-1-6-7">(1.315)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-8"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\mu_0\approx1.257\times10^{-6}\ \mathrm{H/m}." dir="ltr" role="group" tabindex="0">\mu_0\approx1.257\times10^{-6}\ \mathrm{H/m}.</span><a aria-label="Permanent link to Equation 1.316" class="equation-number" href="#eq-1-6-8">(1.316)</a></span></p>
+<p>Relative permittivity and permeability are dimensionless:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-9"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\varepsilon_r=\frac{\varepsilon}{\varepsilon_0},\qquad\mu_r=\frac{\mu}{\mu_0}." dir="ltr" role="group" tabindex="0">\varepsilon_r=\frac{\varepsilon}{\varepsilon_0},\qquad\mu_r=\frac{\mu}{\mu_0}.</span><a aria-label="Permanent link to Equation 1.317" class="equation-number" href="#eq-1-6-9">(1.317)</a></span></p>
+<p>For a lossless, nondispersive, isotropic medium,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-10"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="v=\frac1{\sqrt{\mu\varepsilon}},\qquad\eta=\sqrt{\frac{\mu}{\varepsilon}}." dir="ltr" role="group" tabindex="0">v=\frac1{\sqrt{\mu\varepsilon}},\qquad\eta=\sqrt{\frac{\mu}{\varepsilon}}.</span><a aria-label="Permanent link to Equation 1.318" class="equation-number" href="#eq-1-6-10">(1.318)</a></span></p>
+<p>Thus material properties determine both propagation speed and wave impedance. In lossy or dispersive media, these relationships require their complex, frequency-dependent generalizations.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-4">2. Microscopic origin of permittivity</h2>
+<h3 id="wave-heading-5">2.1 Electric dipole moment</h3>
+<p>An electric dipole consists of separated positive and negative charges.</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-11"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\mathbf p=q\mathbf d}" dir="ltr" role="group" tabindex="0">\boxed{\mathbf p=q\mathbf d}</span><a aria-label="Permanent link to Equation 1.319" class="equation-number" href="#eq-1-6-11">(1.319)</a></span></p>
+<p>The vector <span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf d" dir="ltr">\mathbf d</span> points from the negative charge to the positive charge.</p>
+<div data-authored-widget="" id="dipole"></div>
+<p>A dipole in an external electric field experiences a torque and has an orientation-dependent potential energy:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-12"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boldsymbol\tau=\mathbf p\times\mathbf E,\qquad U=-\mathbf p\cdot\mathbf E." dir="ltr" role="group" tabindex="0">\boldsymbol\tau=\mathbf p\times\mathbf E,\qquad U=-\mathbf p\cdot\mathbf E.</span><a aria-label="Permanent link to Equation 1.320" class="equation-number" href="#eq-1-6-12">(1.320)</a></span></p>
+<p>The torque tends to align the dipole with the field, while thermal motion tends to randomize molecular orientations.</p>
+<h3 id="wave-heading-6">2.2 Why is water a polar molecule?</h3>
+<div data-authored-widget="" id="water"></div>
+<p>Oxygen attracts the shared bonding electrons more strongly than hydrogen. Because the water molecule is bent rather than linear, the two bond contributions do not cancel.</p>
+<p>Water therefore has a permanent electric dipole moment.</p>
+<p>This becomes exceptionally important in biological tissues, since water and dissolved ions are major contributors to their electromagnetic response.</p>
+<h3 id="wave-heading-7">2.3 Mechanisms of electric polarization</h3>
+<figure class="media compact-figure"><a href="https://www.physicsbook.gatech.edu/images/a/ad/Phys2212_dipole_image.PNG"><img alt="Schematic orientations of electric dipoles at zero applied field and with an applied field directed to the right." height="416" loading="lazy" src="__BIOEM_LESSON_1_2_ASSETS__/media/dipole-orientation.webp" width="1000"/></a><figcaption>Schematic orientations of electric dipoles at zero applied field and with an applied field directed to the right. <small>BioEM Academy · Illustrative model</small></figcaption></figure><details><summary>Original reference figure</summary><div><b>Molecular dipoles in an electric field</b><br/>An academic illustration from Georgia Tech’s Physics Book.<br/><a href="https://www.physicsbook.gatech.edu/images/a/ad/Phys2212_dipole_image.PNG">Original image</a> · <a href="https://www.physicsbook.gatech.edu/Electric_Dipole">Academic source</a></div></details>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Microscopic origin</th>
+<th>Biological example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electronic polarization</td>
+<td>Electron cloud shifts relative to nuclei</td>
+<td>Atoms and molecules in tissue</td>
+</tr>
+<tr>
+<td>Ionic polarization</td>
+<td>Relative displacement of bound ions</td>
+<td>Ionic materials and molecular structures</td>
+</tr>
+<tr>
+<td>Orientational polarization</td>
+<td>Permanent molecular dipoles reorient</td>
+<td>Water molecules</td>
+</tr>
+<tr>
+<td>Interfacial polarization</td>
+<td>Charge accumulates at heterogeneous interfaces</td>
+<td>Cell membranes and surrounding fluids</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last mechanism is particularly important in bioelectromagnetics. Interfacial polarization is often described by Maxwell–Wagner-type models.</p>
+<p>A biological material can exhibit several of these mechanisms simultaneously, each with a characteristic time scale.</p>
+<p><strong>Visual academic resources:</strong> <a href="https://openstax.org/books/university-physics-volume-2/pages/8-5-molecular-model-of-a-dielectric">OpenStax — Molecular Model of a Dielectric</a>, <a href="https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity">OpenStax — Molecular Structure and Polarity</a> and <a href="https://phet.colorado.edu/en/simulations/molecule-polarity">PhET — Molecule Polarity</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-8">3. From microscopic dipoles to macroscopic permittivity</h2>
+<p>Polarization density is the electric dipole moment per unit volume:</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-13"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\mathbf P=\frac{1}{\Delta V}\sum_j\mathbf p_j}" dir="ltr" role="group" tabindex="0">\boxed{\mathbf P=\frac{1}{\Delta V}\sum_j\mathbf p_j}</span><a aria-label="Permanent link to Equation 1.321" class="equation-number" href="#eq-1-6-13">(1.321)</a></span></p>
+<p>Its unit is C/m², the same as electric displacement. Bound charge density and bound surface charge density are</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-14"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\rho_b=-\nabla\cdot\mathbf P,\qquad \sigma_b=\mathbf P\cdot\hat{\mathbf n}." dir="ltr" role="group" tabindex="0">\rho_b=-\nabla\cdot\mathbf P,\qquad \sigma_b=\mathbf P\cdot\hat{\mathbf n}.</span><a aria-label="Permanent link to Equation 1.322" class="equation-number" href="#eq-1-6-14">(1.322)</a></span></p>
+<p>Starting from Gauss's law for total charge,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-15"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\varepsilon_0\nabla\cdot\mathbf E=\rho_f+\rho_b," dir="ltr" role="group" tabindex="0">\varepsilon_0\nabla\cdot\mathbf E=\rho_f+\rho_b,</span><a aria-label="Permanent link to Equation 1.323" class="equation-number" href="#eq-1-6-15">(1.323)</a></span></p>
+<p>we substitute the bound-charge relation:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-16"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\nabla\cdot(\varepsilon_0\mathbf E+\mathbf P)=\rho_f." dir="ltr" role="group" tabindex="0">\nabla\cdot(\varepsilon_0\mathbf E+\mathbf P)=\rho_f.</span><a aria-label="Permanent link to Equation 1.324" class="equation-number" href="#eq-1-6-16">(1.324)</a></span></p>
+<p>We therefore define</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-17"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\mathbf D=\varepsilon_0\mathbf E+\mathbf P.}" dir="ltr" role="group" tabindex="0">\boxed{\mathbf D=\varepsilon_0\mathbf E+\mathbf P.}</span><a aria-label="Permanent link to Equation 1.325" class="equation-number" href="#eq-1-6-17">(1.325)</a></span></p>
+<p>For a linear isotropic dielectric, <span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf P=\varepsilon_0\chi_e\mathbf E" dir="ltr">\mathbf P=\varepsilon_0\chi_e\mathbf E</span>, so</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-18"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\varepsilon_r=1+\chi_e.}" dir="ltr" role="group" tabindex="0">\boxed{\varepsilon_r=1+\chi_e.}</span><a aria-label="Permanent link to Equation 1.326" class="equation-number" href="#eq-1-6-18">(1.326)</a></span></p>
+<p>Susceptibility describes the material contribution; relative permittivity includes the vacuum contribution. The simple linear relationship assumes no spontaneous polarization and a local instantaneous response.</p>
+<h3 id="wave-heading-9">3.1 Molecular polarizability</h3>
+<p>For an induced molecular dipole, <span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf p=\alpha_e\mathbf E_{\rm loc}" dir="ltr">\mathbf p=\alpha_e\mathbf E_{\rm loc}</span>. Here <span class="math-inline" data-display="false" data-math="inline" data-tex="\alpha_e" dir="ltr">\alpha_e</span> has units C·m²/V. In a dilute isotropic medium with number density N, and neglecting local-field corrections,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-19"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\chi_e\approx\frac{N\alpha_e}{\varepsilon_0}." dir="ltr" role="group" tabindex="0">\chi_e\approx\frac{N\alpha_e}{\varepsilon_0}.</span><a aria-label="Permanent link to Equation 1.327" class="equation-number" href="#eq-1-6-19">(1.327)</a></span></p>
+<p>For independent permanent dipoles in thermal equilibrium, their orientation distribution is proportional to <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{pE\cos\theta/(k_BT)}" dir="ltr">e^{pE\cos\theta/(k_BT)}</span>. In the weak-field limit <span class="math-inline" data-display="false" data-math="inline" data-tex="pE\ll k_BT" dir="ltr">pE\ll k_BT</span>, expansion of the Boltzmann distribution gives</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-20"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\langle p_z\rangle\approx\frac{p^2E}{3k_BT},\qquad \chi_{\rm orient}\approx\frac{Np^2}{3\varepsilon_0k_BT}." dir="ltr" role="group" tabindex="0">\langle p_z\rangle\approx\frac{p^2E}{3k_BT},\qquad \chi_{\rm orient}\approx\frac{Np^2}{3\varepsilon_0k_BT}.</span><a aria-label="Permanent link to Equation 1.328" class="equation-number" href="#eq-1-6-20">(1.328)</a></span></p>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>This ideal noninteracting model illustrates the competition between field alignment and thermal disorder. Liquid water is strongly interacting, so this is not a quantitative water-permittivity formula.</p>
+<h3 id="wave-heading-10">3.2 A capacitor as a material experiment</h3>
+<p>For parallel plates of area A and separation d filled with a homogeneous dielectric, neglecting edge effects,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-21"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="C=\frac{\varepsilon A}{d},\quad Q=CV,\quad E=V/d." dir="ltr" role="group" tabindex="0">C=\frac{\varepsilon A}{d},\quad Q=CV,\quad E=V/d.</span><a aria-label="Permanent link to Equation 1.329" class="equation-number" href="#eq-1-6-21">(1.329)</a></span></p>
+<p>At fixed free charge, inserting a dielectric reduces E by a factor εr. At fixed voltage, the field remains V/d while the free charge increases. In either case bound charges appear at the dielectric surfaces.</p>
+<h2 id="wave-heading-11">Interactive laboratory I — Dielectric-filled capacitor</h2>
+<div data-authored-widget="" id="caplab"></div>
+<p>Try increasing εr in both boundary conditions. The distinction between fixed charge and fixed voltage is essential; the statement “a dielectric reduces the electric field” is not universally true.</p>
+<p>In a linear lossless nondispersive dielectric the electric energy density is <span class="math-inline" data-display="false" data-math="inline" data-tex="u_e=\mathbf E\cdot\mathbf D/2" dir="ltr">u_e=\mathbf E\cdot\mathbf D/2</span>. The energy stored in a capacitor is <span class="math-inline" data-display="false" data-math="inline" data-tex="U=CV^2/2=Q^2/(2C)" dir="ltr">U=CV^2/2=Q^2/(2C)</span>. When voltage is held fixed, the external source can exchange energy with the system.</p>
+<p>Academic resources: <a href="https://ocw.mit.edu/courses/res-6-001-electromagnetic-fields-and-energy-spring-2008/pages/chapter-6/">MIT — Electromagnetic Fields and Energy, Chapter 6: Polarization</a> and <a href="https://phet.colorado.edu/en/simulations/capacitor-lab">PhET — Capacitor Lab</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-12">4. Frequency-dependent permittivity and dielectric loss</h2>
+<h3 id="wave-heading-13">4.1 Causality and material memory</h3>
+<p>A real material may respond to the history of the electric field. For a linear, time-invariant, local isotropic response,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-22"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\mathbf P(t)=\varepsilon_0\int_0^\infty g(s)\mathbf E(t-s)\,ds." dir="ltr" role="group" tabindex="0">\mathbf P(t)=\varepsilon_0\int_0^\infty g(s)\mathbf E(t-s)\,ds.</span><a aria-label="Permanent link to Equation 1.330" class="equation-number" href="#eq-1-6-22">(1.330)</a></span></p>
+<p>The causal kernel g describes the memory of the material. With the engineering convention <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{i\omega t}" dir="ltr">e^{i\omega t}</span>, the Fourier-domain relation is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-23"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\tilde{\mathbf D}=\varepsilon_0\varepsilon_r^*(\omega)\tilde{\mathbf E},\qquad \varepsilon_r^*=\varepsilon_r'-i\varepsilon_r''." dir="ltr" role="group" tabindex="0">\tilde{\mathbf D}=\varepsilon_0\varepsilon_r^*(\omega)\tilde{\mathbf E},\qquad \varepsilon_r^*=\varepsilon_r'-i\varepsilon_r''.</span><a aria-label="Permanent link to Equation 1.331" class="equation-number" href="#eq-1-6-23">(1.331)</a></span></p>
+<p>The real part describes the in-phase displacement response; the imaginary part represents dielectric loss. In dispersive media, stored energy is not generally given by simply inserting ε′ into the nondispersive energy formula. Causality links the real and imaginary parts through Kramers–Kronig relations.</p>
+<h3 id="wave-heading-14">4.2 Debye relaxation</h3>
+<p>We introduced the Debye model in Lesson 1.3. Now we derive it from a first-order polarization response:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-24"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\tau\dot{\mathbf P}_d+\mathbf P_d=\varepsilon_0\Delta\varepsilon_r\mathbf E." dir="ltr" role="group" tabindex="0">\tau\dot{\mathbf P}_d+\mathbf P_d=\varepsilon_0\Delta\varepsilon_r\mathbf E.</span><a aria-label="Permanent link to Equation 1.332" class="equation-number" href="#eq-1-6-24">(1.332)</a></span></p>
+<p>Applying a harmonic field gives</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-25"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\varepsilon_r^*=\varepsilon_\infty+\frac{\Delta\varepsilon_r}{1+i\omega\tau}.}" dir="ltr" role="group" tabindex="0">\boxed{\varepsilon_r^*=\varepsilon_\infty+\frac{\Delta\varepsilon_r}{1+i\omega\tau}.}</span><a aria-label="Permanent link to Equation 1.333" class="equation-number" href="#eq-1-6-25">(1.333)</a></span></p>
+<p>Separating real and imaginary parts,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-26"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\varepsilon_r'=\varepsilon_\infty+\frac{\Delta\varepsilon_r}{1+(\omega\tau)^2}," dir="ltr" role="group" tabindex="0">\varepsilon_r'=\varepsilon_\infty+\frac{\Delta\varepsilon_r}{1+(\omega\tau)^2},</span><a aria-label="Permanent link to Equation 1.334" class="equation-number" href="#eq-1-6-26">(1.334)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-27"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\varepsilon_r''=\frac{\Delta\varepsilon_r\omega\tau}{1+(\omega\tau)^2}." dir="ltr" role="group" tabindex="0">\varepsilon_r''=\frac{\Delta\varepsilon_r\omega\tau}{1+(\omega\tau)^2}.</span><a aria-label="Permanent link to Equation 1.335" class="equation-number" href="#eq-1-6-27">(1.335)</a></span></p>
+<p>At low frequency dipoles can follow the applied field; at high frequency their orientational contribution diminishes. The loss peak occurs at <span class="math-inline" data-display="false" data-math="inline" data-tex="\omega\tau=1" dir="ltr">\omega\tau=1</span>, where <span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon_r''=\Delta\varepsilon_r/2" dir="ltr">\varepsilon_r''=\Delta\varepsilon_r/2</span>. The loss peak frequency is <span class="math-inline" data-display="false" data-math="inline" data-tex="f_c=1/(2\pi\tau)" dir="ltr">f_c=1/(2\pi\tau)</span>.</p>
+<h2 id="wave-heading-15">Interactive laboratory II — Debye relaxation</h2>
+<div data-authored-widget="" id="debyelab"></div>
+<p>Increase the relaxation time by a factor of ten. Both the real-permittivity transition and loss peak shift to a frequency ten times lower. The field-polarization phase lag of the relaxing contribution is <span class="math-inline" data-display="false" data-math="inline" data-tex="\tan^{-1}(\omega\tau)" dir="ltr">\tan^{-1}(\omega\tau)</span>.</p>
+<h3 id="wave-heading-16">4.3 Lorentz oscillator — connection to optics</h3>
+<p>An electron bound in a material can be modeled as a damped oscillator:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-28"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="m\ddot x+m\gamma\dot x+m\omega_0^2x=-eE." dir="ltr" role="group" tabindex="0">m\ddot x+m\gamma\dot x+m\omega_0^2x=-eE.</span><a aria-label="Permanent link to Equation 1.336" class="equation-number" href="#eq-1-6-28">(1.336)</a></span></p>
+<p>Using <span class="math-inline" data-display="false" data-math="inline" data-tex="p=-ex" dir="ltr">p=-ex</span> and <span class="math-inline" data-display="false" data-math="inline" data-tex="P=Np" dir="ltr">P=Np</span>, the susceptibility becomes</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-29"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\chi_e(\omega)=\frac{\omega_p^2}{\omega_0^2-\omega^2+i\gamma\omega},\qquad \omega_p^2=\frac{Ne^2}{m\varepsilon_0}.}" dir="ltr" role="group" tabindex="0">\boxed{\chi_e(\omega)=\frac{\omega_p^2}{\omega_0^2-\omega^2+i\gamma\omega},\qquad \omega_p^2=\frac{Ne^2}{m\varepsilon_0}.}</span><a aria-label="Permanent link to Equation 1.337" class="equation-number" href="#eq-1-6-29">(1.337)</a></span></p>
+<p>The real response changes rapidly near resonance and can become negative; the loss factor peaks near resonance. This is a simple classical model for resonant optical dispersion, not a complete quantum description of molecules.</p>
+<h2 id="wave-heading-17">Interactive laboratory III — Lorentz resonance</h2>
+<div data-authored-widget="" id="lorentzlab"></div>
+<p>The Debye model describes relaxation without inertia. The Lorentz model includes inertia and a restoring force, allowing resonance. Both are causal material-response models, but their physical mechanisms differ.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-18">5. Conductivity versus permittivity</h2>
+<p>Free conduction current and dielectric displacement current can coexist:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-30"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\tilde{\mathbf J}_c=\sigma_{dc}\tilde{\mathbf E},\qquad \tilde{\mathbf J}_d=i\omega\varepsilon_0\varepsilon_r^*\tilde{\mathbf E}." dir="ltr" role="group" tabindex="0">\tilde{\mathbf J}_c=\sigma_{dc}\tilde{\mathbf E},\qquad \tilde{\mathbf J}_d=i\omega\varepsilon_0\varepsilon_r^*\tilde{\mathbf E}.</span><a aria-label="Permanent link to Equation 1.338" class="equation-number" href="#eq-1-6-30">(1.338)</a></span></p>
+<p>For real nonnegative σdc, the combined response is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-31"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\tilde{\mathbf J}_{\rm total}=[\sigma_{dc}+\omega\varepsilon_0\varepsilon_r''+i\omega\varepsilon_0\varepsilon_r']\tilde{\mathbf E}." dir="ltr" role="group" tabindex="0">\tilde{\mathbf J}_{\rm total}=[\sigma_{dc}+\omega\varepsilon_0\varepsilon_r''+i\omega\varepsilon_0\varepsilon_r']\tilde{\mathbf E}.</span><a aria-label="Permanent link to Equation 1.339" class="equation-number" href="#eq-1-6-31">(1.339)</a></span></p>
+<p>We may instead incorporate conduction into effective relative permittivity:</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-32"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\varepsilon_{r,\rm eff}^*=\varepsilon_r'-i\left(\varepsilon_r''+\frac{\sigma_{dc}}{\omega\varepsilon_0}\right).}" dir="ltr" role="group" tabindex="0">\boxed{\varepsilon_{r,\rm eff}^*=\varepsilon_r'-i\left(\varepsilon_r''+\frac{\sigma_{dc}}{\omega\varepsilon_0}\right).}</span><a aria-label="Permanent link to Equation 1.340" class="equation-number" href="#eq-1-6-32">(1.340)</a></span></p>
+<p>The effective conductivity is <span class="math-inline" data-display="false" data-math="inline" data-tex="\sigma_{\rm eff}=\sigma_{dc}+\omega\varepsilon_0\varepsilon_r''" dir="ltr">\sigma_{\rm eff}=\sigma_{dc}+\omega\varepsilon_0\varepsilon_r''</span>. If a database provides effective conductivity including polarization loss, do not add the same loss again.</p>
+<p>For a sinusoidal electric field with peak magnitude E₀, average local electric dissipation is</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-33"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\langle p_{\rm loss}\rangle=\frac12\sigma_{\rm eff}|E_0|^2.}" dir="ltr" role="group" tabindex="0">\boxed{\langle p_{\rm loss}\rangle=\frac12\sigma_{\rm eff}|E_0|^2.}</span><a aria-label="Permanent link to Equation 1.341" class="equation-number" href="#eq-1-6-33">(1.341)</a></span></p>
+<p>For an ordinary dielectric with positive ε′, the effective loss tangent is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-34"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\tan\delta=\frac{\sigma_{\rm eff}}{\omega\varepsilon_0\varepsilon_r'}." dir="ltr" role="group" tabindex="0">\tan\delta=\frac{\sigma_{\rm eff}}{\omega\varepsilon_0\varepsilon_r'}.</span><a aria-label="Permanent link to Equation 1.342" class="equation-number" href="#eq-1-6-34">(1.342)</a></span></p>
+<p>The conduction-only ratio used in Lesson 1.2 is recovered if polarization loss is neglected. The total loss tangent does not by itself determine whether a geometry is quasistatic.</p>
+<h2 id="wave-heading-19">Interactive laboratory IV — Current phasor and dissipation</h2>
+<div data-authored-widget="" id="currentlab"></div>
+<p>The horizontal component of the current phasor is dissipative and in phase with E. The vertical component is in quadrature. Only the in-phase component contributes to cycle-averaged electric dissipation in this model.</p>
+<section aria-labelledby="wave-heading-20" class="lecture-callout lecture-example"><h3 class="lecture-callout-label" data-worked-example="" id="wave-heading-20">Worked example</h3>
+<p>Let ε′r = 80, ε″r = 10, σdc = 0.5 S/m, f = 100 MHz and E₀ = 20 V/m. Then σeff ≈ 0.5556 S/m, ωε₀ε′r ≈ 0.4451 S/m, tan δ ≈ 1.248 and average dissipation ≈ 111.1 W/m³. These are hypothetical parameters, not a tissue exposure prescription.</p>
+<hr/>
+</section><h2 data-section="" id="wave-heading-21">6. Biological material response — membranes, water and tissue</h2>
+<h3 id="wave-heading-22">6.1 A cell membrane as a dielectric barrier</h3>
+<p>A simplified cell consists of conductive intracellular fluid, a thin lipid membrane and conductive extracellular fluid. The lipid membrane separates charge and supports a voltage difference. In a parallel-plate approximation, the specific membrane capacitance is</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-35"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{C_m/A=\varepsilon_0\varepsilon_{r,m}/d_m.}" dir="ltr" role="group" tabindex="0">\boxed{C_m/A=\varepsilon_0\varepsilon_{r,m}/d_m.}</span><a aria-label="Permanent link to Equation 1.343" class="equation-number" href="#eq-1-6-35">(1.343)</a></span></p>
+<p>For dm = 5 nm and εr,m = 5, this gives 0.00885 F/m² = 0.885 µF/cm². Biological membranes are more complex than uniform slabs; ion channels, proteins and membrane composition matter.</p>
+<h2 id="wave-heading-23">Interactive laboratory V — Membrane capacitance</h2>
+<div data-authored-widget="" id="memlab"></div>
+<p>A passive membrane patch represented by a parallel conductance and capacitance has specific admittance <span class="math-inline" data-display="false" data-math="inline" data-tex="y_m=g_m+i\omega c_m" dir="ltr">y_m=g_m+i\omega c_m</span>, in S/m². Its time constant in the isolated parallel-RC model is <span class="math-inline" data-display="false" data-math="inline" data-tex="\tau_m=c_m/g_m" dir="ltr">\tau_m=c_m/g_m</span>. Real induced transmembrane voltages also depend on cell geometry, extracellular and intracellular impedances, and active ion channels. We will study these in Lessons 2.4 and 4.4.</p>
+<h3 id="wave-heading-24">6.2 Maxwell–Wagner polarization and tissue dispersion</h3>
+<p>Consider two layers occupying fractions v and 1−v of a planar sample. Using the complex admittivity <span class="math-inline" data-display="false" data-math="inline" data-tex="\kappa_j=\sigma_j+i\omega\varepsilon_j" dir="ltr">\kappa_j=\sigma_j+i\omega\varepsilon_j</span>, the effective admittivity for a field normal to the layers is</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-36"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\kappa_\perp=\left(\frac{v}{\kappa_1}+\frac{1-v}{\kappa_2}\right)^{-1}.}" dir="ltr" role="group" tabindex="0">\boxed{\kappa_\perp=\left(\frac{v}{\kappa_1}+\frac{1-v}{\kappa_2}\right)^{-1}.}</span><a aria-label="Permanent link to Equation 1.344" class="equation-number" href="#eq-1-6-36">(1.344)</a></span></p>
+<p>For a field parallel to the layers, <span class="math-inline" data-display="false" data-math="inline" data-tex="\kappa_\parallel=v\kappa_1+(1-v)\kappa_2" dir="ltr">\kappa_\parallel=v\kappa_1+(1-v)\kappa_2</span>. The difference illustrates how geometry generates effective anisotropy even from isotropic components. The formula is for layered quasistatic geometry, not a spherical cell model.</p>
+<p>A tissue's dielectric spectrum can have multiple overlapping dispersions: low-frequency ionic and interfacial processes (often called α), membrane and interfacial polarization (β), and water-related molecular relaxation at microwave frequencies (γ). The boundaries and relative importance vary by tissue and measurement. Additional processes can occur.</p>
+<p>A widely used empirical extension is the Cole–Cole model:</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-37"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\varepsilon_{r,\rm eff}^*(\omega)=\varepsilon_\infty+\sum_j\frac{\Delta\varepsilon_j}{1+(i\omega\tau_j)^{1-a_j}}-i\frac{\sigma_{dc}}{\omega\varepsilon_0}.}" dir="ltr" role="group" tabindex="0">\boxed{\varepsilon_{r,\rm eff}^*(\omega)=\varepsilon_\infty+\sum_j\frac{\Delta\varepsilon_j}{1+(i\omega\tau_j)^{1-a_j}}-i\frac{\sigma_{dc}}{\omega\varepsilon_0}.}</span><a aria-label="Permanent link to Equation 1.345" class="equation-number" href="#eq-1-6-37">(1.345)</a></span></p>
+<p>Here 0 ≤ aj &lt; 1 is a broadening parameter. Setting aj = 0 recovers Debye relaxation. Multi-term parameters are fitted over a stated frequency range, not universal constants.</p>
+<h2 id="wave-heading-25">Interactive laboratory VI — Multi-relaxation dielectric spectrum</h2>
+<div data-authored-widget="" id="colelab"></div>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>The three relaxation terms in the laboratory are illustrative, not Gabriel tissue data. For research-grade inputs, use the <a href="https://itis.swiss/virtual-population/tissue-properties/database/dielectric-properties">IT’IS dielectric properties database</a>, compare its <a href="https://itis.swiss/virtual-population/tissue-properties/database/alternative-dielectric-properties">alternative dielectric fits</a>, and read <a href="https://pubmed.ncbi.nlm.nih.gov/8938026/">Gabriel et al., 1996 — Parametric models for the dielectric spectrum of tissues</a>.</p>
+<p><strong>Database assignment:</strong> Compare muscle, fat and blood at 1 MHz, 100 MHz and 2.45 GHz. Record ε′r, effective conductivity, the database version/model and the original source. Explain why using a single constant εr across all frequencies is inappropriate. Do not extrapolate RF tissue fits into the optical band.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-26">7. Magnetic permeability and magnetization</h2>
+<p>Magnetization is magnetic dipole moment per unit volume, measured in A/m. The macroscopic magnetic constitutive definition is</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-38"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\mathbf B=\mu_0(\mathbf H+\mathbf M).}" dir="ltr" role="group" tabindex="0">\boxed{\mathbf B=\mu_0(\mathbf H+\mathbf M).}</span><a aria-label="Permanent link to Equation 1.346" class="equation-number" href="#eq-1-6-38">(1.346)</a></span></p>
+<p>For a linear isotropic magnetic material, <span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf M=\chi_m\mathbf H" dir="ltr">\mathbf M=\chi_m\mathbf H</span>, giving</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-39"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\mu_r=1+\chi_m.}" dir="ltr" role="group" tabindex="0">\boxed{\mu_r=1+\chi_m.}</span><a aria-label="Permanent link to Equation 1.347" class="equation-number" href="#eq-1-6-39">(1.347)</a></span></p>
+<p>Magnetization contributes bound currents, <span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf J_b=\nabla\times\mathbf M" dir="ltr">\mathbf J_b=\nabla\times\mathbf M</span> in the bulk and <span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf K_b=\mathbf M\times\hat{\mathbf n}" dir="ltr">\mathbf K_b=\mathbf M\times\hat{\mathbf n}</span> on a surface. These are distinct from electric conduction currents.</p>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Magnetic response</th>
+<th>Susceptibility</th>
+<th>Physical behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diamagnetic</td>
+<td>Small negative</td>
+<td>Induced magnetization opposes applied field</td>
+</tr>
+<tr>
+<td>Paramagnetic</td>
+<td>Small positive</td>
+<td>Magnetic moments partially align with field</td>
+</tr>
+<tr>
+<td>Ferromagnetic</td>
+<td>Generally large, nonlinear</td>
+<td>Domains, saturation and possible hysteresis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ordinary biological tissues are usually weakly magnetic, so μr ≈ 1 is often adequate for RF field propagation. However, tiny susceptibility differences can matter in MRI, and magnetic particles or implants require a separate material model.</p>
+<h2 id="wave-heading-27">Interactive laboratory VII — Magnetic susceptibility</h2>
+<div data-authored-widget="" id="maglab"></div>
+<p>The weak-susceptibility approximation in this experiment assumes uniform H and neglects demagnetizing fields. Magnetic response can also be frequency dependent, tensorial and nonlinear. A complex permeability can describe magnetic loss in suitable linear harmonic models.</p>
+<figure class="media compact-figure clinical-figure"><a href="https://commons.wikimedia.org/wiki/File:MRI-Philips.JPG"><img alt="Clinical MRI scanner at Sahlgrenska University Hospital in Gothenburg." loading="lazy" src="__BIOEM_LESSON_1_2_ASSETS__/media/mri-philips.jpg"/></a><figcaption>Clinical MRI scanner at Sahlgrenska University Hospital in Gothenburg. <small><a href="https://commons.wikimedia.org/wiki/File:MRI-Philips.JPG">Jan Ainali · Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></small></figcaption></figure><details><summary>Original reference figure</summary><div><b>MRI scanner — Stockholm University Brain Imaging Centre</b><br/>Research facility photograph.<br/><a href="https://www.su.se/images/200.1f09f4df19a7bbe0dfd50585/1764346632184/20190521_145639.jpg">Original image</a> · <a href="https://www.su.se/english/divisions/subic---stockholm-university-brain-imaging-centre">Academic source</a></div></details>
+<p>MRI is not explained simply by a large permeability of tissue. Nuclear spin resonance, magnetic-field gradients, relaxation and RF excitation determine the signal. Magnetic susceptibility variations can alter the local field and affect image contrast and artifacts.</p>
+<p>Academic reading: <a href="https://ocw.mit.edu/courses/res-6-001-electromagnetic-fields-and-energy-spring-2008/pages/chapter-9/">MIT — Chapter 9: Magnetization</a> and <a href="https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter">OpenStax — Magnetism in Matter</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-28">8. Anisotropy, material interfaces and photonics</h2>
+<h3 id="wave-heading-29">8.1 Tensor constitutive relations</h3>
+<p>An isotropic material has the same response in every direction. An anisotropic material may respond differently along different directions. In principal axes,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-40"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\mathbf D=\varepsilon_0\begin{pmatrix}\varepsilon_x&amp;0&amp;0\\0&amp;\varepsilon_y&amp;0\\0&amp;0&amp;\varepsilon_z\end{pmatrix}\mathbf E." dir="ltr" role="group" tabindex="0">\mathbf D=\varepsilon_0\begin{pmatrix}\varepsilon_x&amp;0&amp;0\\0&amp;\varepsilon_y&amp;0\\0&amp;0&amp;\varepsilon_z\end{pmatrix}\mathbf E.</span><a aria-label="Permanent link to Equation 1.348" class="equation-number" href="#eq-1-6-40">(1.348)</a></span></p>
+<p>The vectors D and E are not necessarily parallel. Conductivity and permeability can likewise be tensors. Organized tissues, such as muscle and white matter, can exhibit direction-dependent electrical properties.</p>
+<h2 id="wave-heading-30">Interactive laboratory VIII — Anisotropic dielectric tensor</h2>
+<div data-authored-widget="" id="anisolab"></div>
+<p>At εx = 10, εy = 40 and E oriented at 45°, D is oriented at arctan(4) ≈ 76°. The angular difference is approximately 31°.</p>
+<h3 id="wave-heading-31">8.2 Boundary conditions</h3>
+<p>At an interface with unit normal from medium 1 to 2, the usual macroscopic conditions are</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-41"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\hat{\mathbf n}\cdot(\mathbf D_2-\mathbf D_1)=\sigma_f,\qquad \hat{\mathbf n}\times(\mathbf E_2-\mathbf E_1)=0," dir="ltr" role="group" tabindex="0">\hat{\mathbf n}\cdot(\mathbf D_2-\mathbf D_1)=\sigma_f,\qquad \hat{\mathbf n}\times(\mathbf E_2-\mathbf E_1)=0,</span><a aria-label="Permanent link to Equation 1.349" class="equation-number" href="#eq-1-6-41">(1.349)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-42"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\hat{\mathbf n}\cdot(\mathbf B_2-\mathbf B_1)=0,\qquad \hat{\mathbf n}\times(\mathbf H_2-\mathbf H_1)=\mathbf K_f." dir="ltr" role="group" tabindex="0">\hat{\mathbf n}\cdot(\mathbf B_2-\mathbf B_1)=0,\qquad \hat{\mathbf n}\times(\mathbf H_2-\mathbf H_1)=\mathbf K_f.</span><a aria-label="Permanent link to Equation 1.350" class="equation-number" href="#eq-1-6-42">(1.350)</a></span></p>
+<p>These assume regular fields and no singular magnetic sources. A change in ε does not in general mean continuity of the normal electric field. With no free surface charge, normal D is continuous, and in isotropic dielectrics ε1E1n = ε2E2n.</p>
+<h3 id="wave-heading-32">8.3 Refractive index and optical biosensing</h3>
+<p>For a homogeneous isotropic material with relative complex permittivity and permeability, the complex refractive index satisfies <span class="math-inline" data-display="false" data-math="inline" data-tex="\tilde n^2=\varepsilon_r^*\mu_r^*" dir="ltr">\tilde n^2=\varepsilon_r^*\mu_r^*</span>. For a nonmagnetic, weakly absorbing dielectric, <span class="math-inline" data-display="false" data-math="inline" data-tex="n\approx\sqrt{\varepsilon_r'}" dir="ltr">n\approx\sqrt{\varepsilon_r'}</span> at the optical frequency. The static permittivity of water is not its optical permittivity.</p>
+<p>A weak dielectric perturbation of a lossless, nondispersive closed electromagnetic resonator produces, to first order,</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-6-43"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\frac{\Delta\omega}{\omega}\approx-\frac12\frac{\int\Delta\varepsilon|\mathbf E|^2dV}{\int\varepsilon|\mathbf E|^2dV}.}" dir="ltr" role="group" tabindex="0">\boxed{\frac{\Delta\omega}{\omega}\approx-\frac12\frac{\int\Delta\varepsilon|\mathbf E|^2dV}{\int\varepsilon|\mathbf E|^2dV}.}</span><a aria-label="Permanent link to Equation 1.351" class="equation-number" href="#eq-1-6-43">(1.351)</a></span></p>
+<p>The field overlap determines the response. A biomolecule or cell can change the local dielectric environment, shifting a resonant frequency. Open, lossy or dispersive resonators require a more careful perturbation theory. At optical frequencies, material loss and scattering may also broaden a resonance.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-33">9. Computational laboratory — Multi-relaxation material model</h2>
+<p>The Python code below computes an illustrative dielectric spectrum and effective conductivity. It uses three Debye terms and a separate DC conductivity. These parameters are synthetic; use validated tissue fits for research.</p>
+<div class="codewrap"><button data-copy-python="" type="button">Copy Python code</button><a class="file-link" download="experiment.py" href="__BIOEM_LESSON_1_2_ASSETS__/experiment.py">Download Python</a><pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+eps0 = 8.8541878128e-12
+f = np.logspace(1, 11, 1200)
+w = 2*np.pi*f
+
+eps_inf = 4.0
+sigma_dc = 0.2
+terms = [(5000, 1e-2), (200, 1e-6), (50, 8e-12)]
+
+eps = np.full(f.shape, eps_inf, dtype=complex)
+for delta_eps, tau in terms:
+    eps += delta_eps/(1 + 1j*w*tau)
+
+sigma_eff = sigma_dc + w*eps0*(-eps.imag)
+eps_eff = eps - 1j*sigma_dc/(w*eps0)
+
+fig, ax = plt.subplots(2, 1, figsize=(8, 7), sharex=True)
+ax[0].loglog(f, eps.real, label="Real permittivity")
+ax[0].loglog(f, -eps_eff.imag, label="Total loss factor")
+ax[0].set_ylabel("Relative permittivity")
+ax[0].legend()
+ax[1].loglog(f, sigma_eff)
+ax[1].set_xlabel("Frequency (Hz)")
+ax[1].set_ylabel("Effective conductivity (S/m)")
+for a in ax:
+    a.grid(True, which="both", alpha=.2)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<p><a href="https://colab.research.google.com/">Open Google Colab</a>.</p>
+<p><strong>Assignment:</strong> Set σdc to zero, then remove each relaxation term individually. Explain which spectral region changes and why the conductivity curve need not be constant. Replace Debye terms with Cole–Cole terms using the same sign convention. For finite-element simulations, verify the software's phasor convention, whether it expects relative or absolute permittivity, and whether the supplied conductivity includes dielectric losses.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-34">10. Knowledge assessment</h2>
+<p>Complete this examination without referring to the theory above.</p>
+<div data-authored-widget="" id="quiz"></div>
+<hr/>
+<h2 data-section="" id="wave-heading-35">11. Advanced mathematical homework</h2>
+<h3 id="wave-heading-36">Problem 1 — Electric polarization</h3>
+<p>A linear isotropic dielectric has εr = 6 and E = 1000 V/m. Find D and P.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-44"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="D=6\varepsilon_0E=5.3124\times10^{-8}\ \mathrm{C/m^2}." dir="ltr" role="group" tabindex="0">D=6\varepsilon_0E=5.3124\times10^{-8}\ \mathrm{C/m^2}.</span><a aria-label="Permanent link to Equation 1.352" class="equation-number" href="#eq-1-6-44">(1.352)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-45"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="P=5\varepsilon_0E=4.4271\times10^{-8}\ \mathrm{C/m^2}." dir="ltr" role="group" tabindex="0">P=5\varepsilon_0E=4.4271\times10^{-8}\ \mathrm{C/m^2}.</span><a aria-label="Permanent link to Equation 1.353" class="equation-number" href="#eq-1-6-45">(1.353)</a></span>
+Both vectors are parallel to E in this model.</p>
+</details>
+<h3 id="wave-heading-37">Problem 2 — Fixed voltage versus fixed charge</h3>
+<p>A vacuum capacitor has C = 10 pF and V = 10 V. It is filled with a lossless dielectric of εr = 4. Find the new capacitance, voltage and energy for fixed charge and fixed voltage.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<p>Initially Q = 100 pC and U = 500 pJ. The new capacitance is 40 pF. At fixed charge, V = 2.5 V and U = 125 pJ. At fixed voltage, Q = 400 pC and U = 2000 pJ. The voltage source exchanges energy in the second case.</p>
+</details>
+<h3 id="wave-heading-38">Problem 3 — Debye relaxation</h3>
+<p>A material has ε∞ = 4, Δεr = 60 and τ = 10 ns. Calculate the loss peak frequency, ε′r and ε″r at the peak.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-46"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="f_c=\frac1{2\pi(10^{-8})}=15.92\ \mathrm{MHz}." dir="ltr" role="group" tabindex="0">f_c=\frac1{2\pi(10^{-8})}=15.92\ \mathrm{MHz}.</span><a aria-label="Permanent link to Equation 1.354" class="equation-number" href="#eq-1-6-46">(1.354)</a></span>
+At ωτ = 1, ε′r = 4 + 30 = 34, and ε″r = 30. Conductivity is not included in this loss factor.</p>
+</details>
+<h3 id="wave-heading-39">Problem 4 — Magnetic susceptibility</h3>
+<p>An ideal weakly diamagnetic material has χm = −9×10⁻⁶ and applied H = 10⁶ A/m. Calculate M, B and the difference from vacuum B at the same H.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-47"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="M=\chi_mH=-9\ \mathrm{A/m}." dir="ltr" role="group" tabindex="0">M=\chi_mH=-9\ \mathrm{A/m}.</span><a aria-label="Permanent link to Equation 1.355" class="equation-number" href="#eq-1-6-47">(1.355)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-48"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="B=\mu_0(10^6-9)\approx1.25663\ \mathrm T." dir="ltr" role="group" tabindex="0">B=\mu_0(10^6-9)\approx1.25663\ \mathrm T.</span><a aria-label="Permanent link to Equation 1.356" class="equation-number" href="#eq-1-6-48">(1.356)</a></span>
+<span class="wave-equation" dir="ltr" id="eq-1-6-49"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\Delta B=\mu_0M\approx-11.31\ \mu\mathrm T." dir="ltr" role="group" tabindex="0">\Delta B=\mu_0M\approx-11.31\ \mu\mathrm T.</span><a aria-label="Permanent link to Equation 1.357" class="equation-number" href="#eq-1-6-49">(1.357)</a></span>
+This is a fixed-H idealization; actual sample geometry influences the local field.</p>
+</details>
+<h3 id="wave-heading-40">Problem 5 — Anisotropic tissue model</h3>
+<p>A hypothetical tissue has relative permittivity tensor diag(20, 80, 40). A field E = (10, 10, 0) V/m is applied. Find D and its direction relative to the x-axis.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<p><span class="wave-equation" dir="ltr" id="eq-1-6-50"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\mathbf D=\varepsilon_0(200,800,0)\ \mathrm{V/m}." dir="ltr" role="group" tabindex="0">\mathbf D=\varepsilon_0(200,800,0)\ \mathrm{V/m}.</span><a aria-label="Permanent link to Equation 1.358" class="equation-number" href="#eq-1-6-50">(1.358)</a></span>
+Numerically D = (1.771, 7.083, 0) nC/m². Its angle is arctan(4) ≈ 75.96°, whereas E is at 45°. This is a hypothetical lossless tensor, not a measurement of tissue.</p>
+</details>
+<hr/>
+<h2 data-section="" id="wave-heading-41">12. Academic study collection and completion checklist</h2>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>What to investigate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ocw.mit.edu/courses/res-6-001-electromagnetic-fields-and-energy-spring-2008/pages/chapter-6/">MIT — Chapter 6: Polarization</a></td>
+<td>Macroscopic polarization and boundary conditions</td>
+</tr>
+<tr>
+<td><a href="https://ocw.mit.edu/courses/res-6-001-electromagnetic-fields-and-energy-spring-2008/pages/chapter-9/">MIT — Chapter 9: Magnetization</a></td>
+<td>Magnetic material models</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/university-physics-volume-2/pages/8-5-molecular-model-of-a-dielectric">OpenStax — Molecular Model of a Dielectric</a></td>
+<td>Molecular dipoles and dielectric materials</td>
+</tr>
+<tr>
+<td><a href="https://phet.colorado.edu/en/simulations/molecule-polarity">PhET — Molecule Polarity</a></td>
+<td>Molecular geometry and polarity</td>
+</tr>
+<tr>
+<td><a href="https://phet.colorado.edu/en/simulations/capacitor-lab">PhET — Capacitor Lab</a></td>
+<td>Capacitance and dielectric insertion</td>
+</tr>
+<tr>
+<td><a href="https://itis.swiss/virtual-population/tissue-properties/database/dielectric-properties">IT’IS — Dielectric Properties</a></td>
+<td>Frequency-dependent biological materials</td>
+</tr>
+<tr>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/8938026/">Gabriel et al., 1996</a></td>
+<td>Multi-dispersion tissue model</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter">OpenStax — Magnetism in Matter</a></td>
+<td>Diamagnetic, paramagnetic and ferromagnetic response</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="wave-heading-42">Essential equations to retain</h3>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Equation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dipole moment</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf p=q\mathbf d" dir="ltr">\mathbf p=q\mathbf d</span></td>
+</tr>
+<tr>
+<td>Electric displacement</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf D=\varepsilon_0\mathbf E+\mathbf P" dir="ltr">\mathbf D=\varepsilon_0\mathbf E+\mathbf P</span></td>
+</tr>
+<tr>
+<td>Electric susceptibility</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon_r=1+\chi_e" dir="ltr">\varepsilon_r=1+\chi_e</span></td>
+</tr>
+<tr>
+<td>Magnetic constitutive relation</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf B=\mu_0(\mathbf H+\mathbf M)" dir="ltr">\mathbf B=\mu_0(\mathbf H+\mathbf M)</span></td>
+</tr>
+<tr>
+<td>Magnetic susceptibility</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\mu_r=1+\chi_m" dir="ltr">\mu_r=1+\chi_m</span></td>
+</tr>
+<tr>
+<td>Debye relaxation</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon_r^*=\varepsilon_\infty+\Delta\varepsilon_r/(1+i\omega\tau)" dir="ltr">\varepsilon_r^*=\varepsilon_\infty+\Delta\varepsilon_r/(1+i\omega\tau)</span></td>
+</tr>
+<tr>
+<td>Relaxation loss peak</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="f_c=1/(2\pi\tau)" dir="ltr">f_c=1/(2\pi\tau)</span></td>
+</tr>
+<tr>
+<td>Effective conductivity</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\sigma_{\rm eff}=\sigma_{dc}+\omega\varepsilon_0\varepsilon_r''" dir="ltr">\sigma_{\rm eff}=\sigma_{dc}+\omega\varepsilon_0\varepsilon_r''</span></td>
+</tr>
+<tr>
+<td>Electric loss</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\langle p\rangle=\sigma_{\rm eff}E_0^2/2" dir="ltr">\langle p\rangle=\sigma_{\rm eff}E_0^2/2</span></td>
+</tr>
+<tr>
+<td>Specific membrane capacitance</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="c_m=\varepsilon_0\varepsilon_{r,m}/d_m" dir="ltr">c_m=\varepsilon_0\varepsilon_{r,m}/d_m</span></td>
+</tr>
+<tr>
+<td>Optical refractive index</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\tilde n^2=\varepsilon_r^*\mu_r^*" dir="ltr">\tilde n^2=\varepsilon_r^*\mu_r^*</span></td>
+</tr>
+</tbody>
+</table></div>
+<div data-authored-widget="" id="checklist"></div>
+<hr/>
+<h2 id="wave-heading-43">Next lesson — 1.7 How electromagnetic waves are generated</h2>
+<p>چگونگی تولید امواج الکترومغناطیسی</p>
+<p>We will study accelerating charges, time-varying currents, radiation fields, dipole radiation, near-field versus far-field regions and their connections to antennas and biological stimulation.</p>
+<p>The central takeaway of Lesson 1.6 is that <strong>permittivity, permeability and conductivity are material response functions, not merely constants.</strong> Biological electromagnetic interactions depend on their frequency dependence, microscopic origin, geometry and measurement conditions.</p>
+<p class="note">Export note: the same two academic image URLs used in the lesson are retained as remote images with original-source links; they need internet access. Equations are rendered as native mathematical text (MathML) compiled from the original LaTeX, with the original LaTeX retained in the HTML source. Mathematics, locally drawn diagrams and all laboratories work offline. Chat-only actions are replaced by browser equivalents. Visual layout is adapted to a standalone browser.</p><button data-filename="lesson-1-6-en.html" data-original-url="__BIOEM_LESSON_1_2_ASSETS__/lesson-1-6-en.html" id="download-lesson" type="button">Download this lesson for offline use</button></div>

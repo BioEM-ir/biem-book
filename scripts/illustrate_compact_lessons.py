@@ -1,6 +1,8 @@
-"""Generate original teaching plots for Lessons 1.3 and 1.4."""
+"""Generate original teaching plots for the wave and material lessons."""
+from argparse import ArgumentParser
 from io import BytesIO
 from pathlib import Path
+import re
 
 import matplotlib
 
@@ -71,5 +73,48 @@ def make_figures():
     save(figure, 4, "acoustic-attenuation.webp")
 
 
+def make_material_figures(table):
+    rows = np.array(re.findall(r"(?m)^\s*(\d{3,4})\s+([\d.]+)\s+([\d.]+)\s*$",
+                               table.read_text(encoding="utf-8")))
+    if rows.shape != (376, 3):
+        raise ValueError(f"Unexpected OMLC hemoglobin table shape: {rows.shape}")
+    wavelength, hbo2, hb = rows.astype(float).T
+    figure, axis = plt.subplots(figsize=(8, 3.328), layout="constrained")
+    axis.semilogy(wavelength, hbo2, color=ORANGE, lw=2, label=r"$\mathrm{HbO_2}$")
+    axis.semilogy(wavelength, hb, color=BLUE, lw=2, ls="--", label=r"$\mathrm{Hb}$")
+    axis.set(xlabel=r"$\lambda$ (nm)", ylabel=r"$\epsilon$ ($\mathrm{M}^{-1}\,\mathrm{cm}^{-1}$)",
+             xlim=(wavelength.min(), wavelength.max()))
+    axis.legend(frameon=False)
+    axis.grid(alpha=.65)
+    save(figure, 5, "hemoglobin-extinction.webp")
+
+    figure, axes = plt.subplots(1, 2, figsize=(8, 3.328), layout="constrained")
+    angles_no_field = np.linspace(-np.pi, np.pi, 16, endpoint=False)
+    angles_field = np.array([-.65, .25, -.25, .48, .82, -.36, .12, -.80,
+                             -.06, .30, -.52, .60, -.16, -.72, .40, .04])
+    permutation = [3, 10, 5, 0, 7, 9, 2, 4, 6, 8, 1, 13, 11, 12, 14, 15]
+    for axis, angles, title in zip(axes, (angles_no_field[permutation], angles_field),
+                                  (r"$\mathbf{E}=0$", r"$\mathbf{E}\ \longrightarrow$"), strict=True):
+        axis.set(xlim=(-.55, 3.56), ylim=(-.55, 3.56), aspect="equal")
+        axis.set_title(title, color="#163454", pad=5)
+        axis.set_xticks([])
+        axis.set_yticks([])
+        for index, angle in enumerate(angles):
+            x, y = index % 4, index // 4
+            dx, dy = .23 * np.cos(angle), .23 * np.sin(angle)
+            axis.plot([x - dx, x + dx], [y - dy, y + dy], lw=2.2, color="#8ba5bf")
+            for sign, symbol, color in [(1, "+", ORANGE), (-1, "−", BLUE)]:
+                X, Y = x + sign * dx, y + sign * dy
+                axis.scatter(X, Y, s=120, color=color, zorder=3)
+                axis.text(X, Y, symbol, color="white", ha="center", va="center", fontsize=9, zorder=4)
+    save(figure, 6, "dipole-orientation.webp")
+
+
 if __name__ == "__main__":
-    make_figures()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--hemoglobin-table", type=Path, help="Local copy of the OMLC summary table")
+    args = parser.parse_args()
+    if args.hemoglobin_table:
+        make_material_figures(args.hemoglobin_table)
+    else:
+        make_figures()

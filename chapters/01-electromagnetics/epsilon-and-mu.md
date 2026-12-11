@@ -1,6 +1,6 @@
 ---
 title: "Material parameters epsilon and mu"
-tags: [planned]
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+Study the microscopic origin and frequency dependence of permittivity, permeability, and conductivity in biological media.

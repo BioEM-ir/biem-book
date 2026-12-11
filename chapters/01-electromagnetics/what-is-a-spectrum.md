@@ -1,6 +1,6 @@
 ---
 title: "What is a spectrum?"
-tags: [planned]
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+Explore Fourier analysis, sampling, spectral resolution, and spectra in optics and biomedical signals.

@@ -1,0 +1,217 @@
+[
+  [
+    "wave-heading-1",
+    "Lesson 1.6 — Material parameters: ε and μ",
+    2
+  ],
+  [
+    "wave-heading-2",
+    "Learning objectives",
+    2
+  ],
+  [
+    "wave-heading-3",
+    "1. Why do we need material parameters?",
+    2
+  ],
+  [
+    "wave-heading-4",
+    "2. Microscopic origin of permittivity",
+    2
+  ],
+  [
+    "wave-heading-5",
+    "2.1 Electric dipole moment",
+    3
+  ],
+  [
+    "wave-heading-6",
+    "2.2 Why is water a polar molecule?",
+    3
+  ],
+  [
+    "wave-heading-7",
+    "2.3 Mechanisms of electric polarization",
+    3
+  ],
+  [
+    "wave-heading-8",
+    "3. From microscopic dipoles to macroscopic permittivity",
+    2
+  ],
+  [
+    "wave-heading-9",
+    "3.1 Molecular polarizability",
+    3
+  ],
+  [
+    "wave-heading-10",
+    "3.2 A capacitor as a material experiment",
+    3
+  ],
+  [
+    "wave-heading-11",
+    "Interactive laboratory I — Dielectric-filled capacitor",
+    2
+  ],
+  [
+    "wave-heading-12",
+    "4. Frequency-dependent permittivity and dielectric loss",
+    2
+  ],
+  [
+    "wave-heading-13",
+    "4.1 Causality and material memory",
+    3
+  ],
+  [
+    "wave-heading-14",
+    "4.2 Debye relaxation",
+    3
+  ],
+  [
+    "wave-heading-15",
+    "Interactive laboratory II — Debye relaxation",
+    2
+  ],
+  [
+    "wave-heading-16",
+    "4.3 Lorentz oscillator — connection to optics",
+    3
+  ],
+  [
+    "wave-heading-17",
+    "Interactive laboratory III — Lorentz resonance",
+    2
+  ],
+  [
+    "wave-heading-18",
+    "5. Conductivity versus permittivity",
+    2
+  ],
+  [
+    "wave-heading-19",
+    "Interactive laboratory IV — Current phasor and dissipation",
+    2
+  ],
+  [
+    "wave-heading-20",
+    "Worked example",
+    3
+  ],
+  [
+    "wave-heading-21",
+    "6. Biological material response — membranes, water and tissue",
+    2
+  ],
+  [
+    "wave-heading-22",
+    "6.1 A cell membrane as a dielectric barrier",
+    3
+  ],
+  [
+    "wave-heading-23",
+    "Interactive laboratory V — Membrane capacitance",
+    2
+  ],
+  [
+    "wave-heading-24",
+    "6.2 Maxwell–Wagner polarization and tissue dispersion",
+    3
+  ],
+  [
+    "wave-heading-25",
+    "Interactive laboratory VI — Multi-relaxation dielectric spectrum",
+    2
+  ],
+  [
+    "wave-heading-26",
+    "7. Magnetic permeability and magnetization",
+    2
+  ],
+  [
+    "wave-heading-27",
+    "Interactive laboratory VII — Magnetic susceptibility",
+    2
+  ],
+  [
+    "wave-heading-28",
+    "8. Anisotropy, material interfaces and photonics",
+    2
+  ],
+  [
+    "wave-heading-29",
+    "8.1 Tensor constitutive relations",
+    3
+  ],
+  [
+    "wave-heading-30",
+    "Interactive laboratory VIII — Anisotropic dielectric tensor",
+    2
+  ],
+  [
+    "wave-heading-31",
+    "8.2 Boundary conditions",
+    3
+  ],
+  [
+    "wave-heading-32",
+    "8.3 Refractive index and optical biosensing",
+    3
+  ],
+  [
+    "wave-heading-33",
+    "9. Computational laboratory — Multi-relaxation material model",
+    2
+  ],
+  [
+    "wave-heading-34",
+    "10. Knowledge assessment",
+    2
+  ],
+  [
+    "wave-heading-35",
+    "11. Advanced mathematical homework",
+    2
+  ],
+  [
+    "wave-heading-36",
+    "Problem 1 — Electric polarization",
+    3
+  ],
+  [
+    "wave-heading-37",
+    "Problem 2 — Fixed voltage versus fixed charge",
+    3
+  ],
+  [
+    "wave-heading-38",
+    "Problem 3 — Debye relaxation",
+    3
+  ],
+  [
+    "wave-heading-39",
+    "Problem 4 — Magnetic susceptibility",
+    3
+  ],
+  [
+    "wave-heading-40",
+    "Problem 5 — Anisotropic tissue model",
+    3
+  ],
+  [
+    "wave-heading-41",
+    "12. Academic study collection and completion checklist",
+    2
+  ],
+  [
+    "wave-heading-42",
+    "Essential equations to retain",
+    3
+  ],
+  [
+    "wave-heading-43",
+    "Next lesson — 1.7 How electromagnetic waves are generated",
+    2
+  ]
+]

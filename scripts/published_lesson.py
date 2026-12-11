@@ -22,11 +22,15 @@ WAVE_ROUTES = {
     WAVE_ROUTE: 2,
     "chapters/electromagnetics/wave-properties/": 3,
     "chapters/electromagnetics/electromagnetic-and-acoustic-waves/": 4,
+    "chapters/electromagnetics/what-is-a-spectrum/": 5,
+    "chapters/electromagnetics/epsilon-and-mu/": 6,
 }
 WAVE_TITLES = {
     2: ("What is a wave?", "موج چیست؟"),
     3: ("Frequency, amplitude and wave properties", "بسامد، دامنه و ویژگی‌های موج"),
     4: ("Electromagnetic and acoustic waves", "موج‌های الکترومغناطیسی و صوتی"),
+    5: ("What is a spectrum?", "طیف چیست؟"),
+    6: ("Material parameters epsilon and mu", "پارامترهای ماده: ε و μ"),
 }
 ULTRASOUND_IMAGE = "fetal-ultrasound.jpg"
 

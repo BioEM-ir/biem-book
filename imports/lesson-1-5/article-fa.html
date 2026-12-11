@@ -1,0 +1,407 @@
+<div class="wave-lesson compact-lesson" data-lesson="5"><details class="equation-index"><summary>ارجاع به معادله‌ها</summary><ul><li>۱. شهود فیزیکی — طیف چیست؟  <a dir="ltr" href="#eq-1-5-1">(1.278)</a></li><li>۲. سری فوریه — سیگنال‌های تناوبی  <a dir="ltr" href="#eq-1-5-2">(1.279)</a> <a dir="ltr" href="#eq-1-5-3">(1.280)</a> <a dir="ltr" href="#eq-1-5-4">(1.281)</a> <a dir="ltr" href="#eq-1-5-5">(1.282)</a> <a dir="ltr" href="#eq-1-5-6">(1.283)</a></li><li>۳. تبدیل فوریه — از خطوط گسسته تا طیف پیوسته  <a dir="ltr" href="#eq-1-5-7">(1.284)</a> <a dir="ltr" href="#eq-1-5-8">(1.285)</a> <a dir="ltr" href="#eq-1-5-9">(1.286)</a> <a dir="ltr" href="#eq-1-5-10">(1.287)</a> <a dir="ltr" href="#eq-1-5-11">(1.288)</a> <a dir="ltr" href="#eq-1-5-12">(1.289)</a></li><li>۴. طیف‌های دامنه، انرژی و توان  <a dir="ltr" href="#eq-1-5-13">(1.290)</a> <a dir="ltr" href="#eq-1-5-14">(1.291)</a> <a dir="ltr" href="#eq-1-5-15">(1.292)</a></li><li>۵. نمونه‌برداری، هم‌پوشانی طیفی و تبدیل فوریهٔ گسسته  <a dir="ltr" href="#eq-1-5-16">(1.293)</a> <a dir="ltr" href="#eq-1-5-17">(1.294)</a> <a dir="ltr" href="#eq-1-5-18">(1.295)</a> <a dir="ltr" href="#eq-1-5-19">(1.296)</a></li><li>۶. نشت طیفی، پنجره‌گذاری و تفکیک‌پذیری  <a dir="ltr" href="#eq-1-5-20">(1.297)</a> <a dir="ltr" href="#eq-1-5-21">(1.298)</a></li><li>۷. تحلیل زمان و بسامد — هر بسامد چه زمانی رخ می‌دهد؟  <a dir="ltr" href="#eq-1-5-22">(1.299)</a></li><li>۸. طیف‌های نوری — بسامد، طول موج و عدد موج  <a dir="ltr" href="#eq-1-5-23">(1.300)</a> <a dir="ltr" href="#eq-1-5-24">(1.301)</a> <a dir="ltr" href="#eq-1-5-25">(1.302)</a> <a dir="ltr" href="#eq-1-5-26">(1.303)</a></li><li>۱۲. تمرین‌های پیشرفتهٔ ریاضی  <a dir="ltr" href="#eq-1-5-27">(1.304)</a> <a dir="ltr" href="#eq-1-5-28">(1.305)</a> <a dir="ltr" href="#eq-1-5-29">(1.306)</a> <a dir="ltr" href="#eq-1-5-30">(1.307)</a> <a dir="ltr" href="#eq-1-5-31">(1.308)</a></li></ul></details><p class="course-name">زیست‌الکترومغناطیس — دورهٔ دانشگاهی تعاملی</p>
+<p>فصل ۱ — آشنایی با الکترومغناطیس · درس ۵ از ۹</p>
+<h2 id="wave-heading-1">درس ۱٫۵ — طیف چیست؟</h2>
+<p>طیف چیست؟</p>
+<div class="progress"><i style="width:55.56%"></i></div>
+<div data-authored-widget="" data-lab="intro"></div>
+<p>سطح کارشناسی تا تحصیلات تکمیلی · زمان پیشنهادی مطالعه: ۴ تا ۵ ساعت</p>
+<p>در درس‌های پیش میدان‌ها، موج‌ها، بسامد، فاز، قطبش و انتشار موج‌های الکترومغناطیسی و صوتی را بررسی کردیم.</p>
+<p>تا اینجا بسیاری از مثال‌ها فقط یک موج سینوسی داشتند، اما بیشتر سیگنال‌های فیزیکی و زیستی چندین بسامد دارند.</p>
+<p>سیگنال عصبی، ضربان قلب، پالس لیزر فمتوثانیه‌ای، ریزشانهٔ نوری، پژواک فراصوت و طیف جذب مولکولی را می‌توان با تحلیل طیفی بررسی کرد.</p>
+<p>در این درس می‌آموزیم چگونه اطلاعاتی را استخراج کنیم که در نمایش زمانی یا مکانی یک کمیت فیزیکی به‌سادگی دیده نمی‌شوند.</p>
+<h2 id="wave-heading-2">اهداف یادگیری</h2>
+<ul>
+<li>توضیح معنای فیزیکی طیف.</li>
+<li>استخراج سری فوریه و درک تبدیل فوریه.</li>
+<li>تفسیر دامنه، فاز و چگالی طیفی انرژی و توان.</li>
+<li>درک نمونه‌برداری، هم‌پوشانی طیفی، تبدیل فوریهٔ گسسته و تبدیل فوریهٔ سریع.</li>
+<li>تحلیل نشت طیفی، تابع‌های پنجره و تفکیک‌پذیری بسامدی.</li>
+<li>تفسیر طیف‌نگاشت و عدم قطعیت زمان و بسامد.</li>
+<li>تبدیل طیف نوری میان محورهای بسامد و طول موج.</li>
+<li>پیوند دادن تحلیل طیفی به نوار مغزی، نوار قلب، طیف‌سنجی، توموگرافی همدوسی نوری و زیست‌حسگرهای فوتونیکی.</li>
+</ul>
+<hr/>
+<h2 data-section="" id="wave-heading-3">۱. شهود فیزیکی — طیف چیست؟</h2>
+<p>طیف نشان می‌دهد یک کمیت فیزیکی چگونه بر حسب متغیری مانند بسامد، طول موج، عدد موج یا انرژی توزیع شده است.</p>
+<p>در این درس عمدتاً طیف‌های بسامدی را مطالعه می‌کنیم.</p>
+<p>سیگنال زیر را در نظر بگیرید</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-1"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="x(t)=\cos(2\pi 5t)+0.6\cos(2\pi 12t)+0.4\cos(2\pi 20t)." dir="ltr" role="group" tabindex="0">x(t)=\cos(2\pi 5t)+0.6\cos(2\pi 12t)+0.4\cos(2\pi 20t).</span><a aria-label="پیوند مستقیم به معادلهٔ 1.278" class="equation-number" href="#eq-1-5-1">(1.278)</a></span></p>
+<p>در حوزهٔ زمان نوسانی پیچیده می‌بینیم. طیف دامنهٔ آرمانی آن در بسامدهای مثبت فقط سه مؤلفه دارد: ۵، ۱۲ و ۲۰ هرتز.</p>
+<div data-authored-widget="" data-lab="components"></div>
+<p>نمایش بسامدی ساختار زیربنایی سیگنال را آشکار می‌کند. در این نمایش همان اطلاعات پدیده به شکلی دیگر بیان می‌شود.</p>
+<h3 id="wave-heading-4">چرا این موضوع اهمیت دارد؟</h3>
+<div class="imagegrid"><a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-ii-electromagnetic-waves/lecture-14/">فوتونیک — شناسایی مُدهای لیزر و شانه‌های بسامدی نوری.</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8901534/">علوم اعصاب — توصیف محتوای بسامدی فعالیت عصبی ثبت‌شده.</a><a href="https://omlc.org/spectra/hemoglobin/index.html">طیف‌سنجی زیست‌پزشکی — شناسایی برهم‌کنش‌های مولکولی وابسته به طول موج.</a><a href="https://docs.scipy.org/doc/scipy/tutorial/signal.html">فراصوت — توصیف پهنای باند مبدل و سیگنال‌های پژواک.</a></div>
+<p>این نمونه‌ها به گونه‌های مختلف طیف مربوط‌اند. طیف توان نوار مغزی، طیف جذب نوری و طیف گسیل نوری کمیت‌های متفاوتی را نشان می‌دهند.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-5">۲. سری فوریه — سیگنال‌های تناوبی</h2>
+<h3 id="wave-heading-6">۲٫۱ تعامد: مبنای ریاضی</h3>
+<p>سیگنال تناوبی رابطهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="x(t+T_0)=x(t)" dir="ltr">x(t+T_0)=x(t)</span> را دارد و بسامد پایه‌اش <span class="math-inline" data-display="false" data-math="inline" data-tex="f_0=1/T_0" dir="ltr">f_0=1/T_0</span> است. برای یک سیگنال تناوبی با مجذور انتگرال‌پذیر، سری مختلط فوریه چنین است</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-2"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{x(t)=\sum_{n=-\infty}^{\infty}c_n e^{i2\pi nf_0t}.}" dir="ltr" role="group" tabindex="0">\boxed{x(t)=\sum_{n=-\infty}^{\infty}c_n e^{i2\pi nf_0t}.}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.279" class="equation-number" href="#eq-1-5-2">(1.279)</a></span></p>
+<p>دو طرف را در <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{-i2\pi mf_0t}" dir="ltr">e^{-i2\pi mf_0t}</span> ضرب کنید و روی یک دوره انتگرال بگیرید. اتحاد اصلی چنین است</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-3"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\frac1{T_0}\int_0^{T_0}e^{i2\pi(n-m)f_0t}\,dt=\delta_{nm}." dir="ltr" role="group" tabindex="0">\frac1{T_0}\int_0^{T_0}e^{i2\pi(n-m)f_0t}\,dt=\delta_{nm}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.280" class="equation-number" href="#eq-1-5-3">(1.280)</a></span></p>
+<p>همهٔ جمله‌ها به‌جز جملهٔ متناظر با <span class="math-inline" data-display="false" data-math="inline" data-tex="n=m" dir="ltr">n=m</span> صفر می‌شوند. بنابراین،</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-4"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{c_n=\frac1{T_0}\int_0^{T_0}x(t)e^{-i2\pi nf_0t}\,dt.}" dir="ltr" role="group" tabindex="0">\boxed{c_n=\frac1{T_0}\int_0^{T_0}x(t)e^{-i2\pi nf_0t}\,dt.}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.281" class="equation-number" href="#eq-1-5-4">(1.281)</a></span></p>
+<p>تحلیل فوریه تصویرکردن سیگنال بر تابع‌های پایهٔ نوسانی متعامد است، همان‌طور که بردار را به مؤلفه‌های متعامد تجزیه می‌کنیم. در نقاط ناپیوستگیِ سیگنال‌های هموارِ تکه‌ای، سری فوریه به میانگین دو حد در محل پرش همگرا می‌شود.</p>
+<p>برای سیگنال حقیقی، <span class="math-inline" data-display="false" data-math="inline" data-tex="c_{-n}=c_n^*" dir="ltr">c_{-n}=c_n^*</span>. ضریب <span class="math-inline" data-display="false" data-math="inline" data-tex="c_0" dir="ltr">c_0</span> میانگین یا مؤلفهٔ DC است. هر هارمونیک مثبت دامنهٔ قلهٔ یک‌طرفهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="2|c_n|" dir="ltr">2|c_n|</span> و فاز <span class="math-inline" data-display="false" data-math="inline" data-tex="\arg c_n" dir="ltr">\arg c_n</span> دارد.</p>
+<h3 id="wave-heading-7">۲٫۲ مثال: موج مربعی</h3>
+<p>موج مربعی فرد با میانگین صفر، ترازهای ±۱ و دورهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="T_0" dir="ltr">T_0</span> را در نظر بگیرید. ضرایب سری سینوسی چنین‌اند</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-5"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="b_n=\frac{2}{T_0}\int_{-T_0/2}^{T_0/2}x(t)\sin(n\omega_0t)\,dt
+=\frac{2[1-(-1)^n]}{n\pi}." dir="ltr" role="group" tabindex="0">b_n=\frac{2}{T_0}\int_{-T_0/2}^{T_0/2}x(t)\sin(n\omega_0t)\,dt
+=\frac{2[1-(-1)^n]}{n\pi}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.282" class="equation-number" href="#eq-1-5-5">(1.282)</a></span></p>
+<p>در نتیجه،</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-6"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{x(t)=\frac4\pi\left[\sin\omega_0t+\frac{\sin3\omega_0t}{3}+\frac{\sin5\omega_0t}{5}+\cdots\right].}" dir="ltr" role="group" tabindex="0">\boxed{x(t)=\frac4\pi\left[\sin\omega_0t+\frac{\sin3\omega_0t}{3}+\frac{\sin5\omega_0t}{5}+\cdots\right].}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.283" class="equation-number" href="#eq-1-5-6">(1.283)</a></span></p>
+<p>گذارهای تند به هارمونیک‌های پربسامد نیاز دارند. با افزایش تعداد جمله‌ها، فراجهش گیبس در نزدیکی ناپیوستگی به حدود ۹ درصد ارتفاع پرش نزدیک می‌شود و ناحیهٔ فراجهش باریک‌تر می‌شود.</p>
+<div data-authored-widget="" data-lab="fourier"></div>
+<p>موج مربعی را با موج مثلثی مقایسه کنید. دامنهٔ هارمونیک‌های موج مثلثی به صورت <span class="math-inline" data-display="false" data-math="inline" data-tex="1/n^2" dir="ltr">1/n^2</span> و دامنهٔ هارمونیک‌های موج مربعی به صورت <span class="math-inline" data-display="false" data-math="inline" data-tex="1/n" dir="ltr">1/n</span> افت می‌کند. تقریب دقیق سیگنال‌های هموارتر معمولاً به مؤلفه‌های پربسامد کمتری نیاز دارد.</p>
+<p>منبع دیداری دانشگاهی: <a href="https://phet.colorado.edu/en/simulations/fourier-making-waves/about?locale=en">شبیه‌سازی ساخت موج با فوریه در PhET</a>. فعالیت تعاملی دیگر: <a href="https://www.falstad.com/fourier/">برنامهٔ سری فوریه در Falstad</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-8">۳. تبدیل فوریه — از خطوط گسسته تا طیف پیوسته</h2>
+<p>پالسی با مدت محدود تناوبی نیست. تعمیم طبیعی سری فوریه، تبدیل فوریه است. با بسامد بر حسب هرتز، قرارداد زیر را به کار می‌بریم</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-7"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{X(f)=\int_{-\infty}^{\infty}x(t)e^{-i2\pi ft}\,dt,}" dir="ltr" role="group" tabindex="0">\boxed{X(f)=\int_{-\infty}^{\infty}x(t)e^{-i2\pi ft}\,dt,}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.284" class="equation-number" href="#eq-1-5-7">(1.284)</a></span></p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-8"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{x(t)=\int_{-\infty}^{\infty}X(f)e^{i2\pi ft}\,df.}" dir="ltr" role="group" tabindex="0">\boxed{x(t)=\int_{-\infty}^{\infty}X(f)e^{i2\pi ft}\,df.}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.285" class="equation-number" href="#eq-1-5-8">(1.285)</a></span></p>
+<p>وقتی دورهٔ تکرار پالس به بی‌نهایت میل می‌کند، فاصلهٔ خطوط <span class="math-inline" data-display="false" data-math="inline" data-tex="1/T_0" dir="ltr">1/T_0</span> به صفر میل می‌کند و ضرایب مقیاس‌خوردهٔ فوریه به تبدیل پیوستهٔ پالس منفرد نزدیک می‌شوند.</p>
+<div data-authored-widget="" data-lab="continuum"></div>
+<p>تبدیل معمولاً مختلط است:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-9"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="X(f)=|X(f)|e^{i\phi(f)}." dir="ltr" role="group" tabindex="0">X(f)=|X(f)|e^{i\phi(f)}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.286" class="equation-number" href="#eq-1-5-9">(1.286)</a></span></p>
+<p>اندازهٔ تبدیل به‌تنهایی معمولاً شکل موج را تعیین نمی‌کند. برای مثال، تأخیر زمانی طیف اندازه را تغییر نمی‌دهد:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-10"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="x(t-t_d)\ \longleftrightarrow\ X(f)e^{-i2\pi ft_d}." dir="ltr" role="group" tabindex="0">x(t-t_d)\ \longleftrightarrow\ X(f)e^{-i2\pi ft_d}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.287" class="equation-number" href="#eq-1-5-10">(1.287)</a></span></p>
+<p>تأخیر به صورت فاز طیفی خطی ظاهر می‌شود. این ویژگی در تداخل‌سنجی، ارتباطات نوری همدوس و بازسازی پالس‌های زیست‌پزشکی اهمیت دارد.</p>
+<h3 id="wave-heading-9">۳٫۱ پالس مستطیلی و پالس گاوسی</h3>
+<p>برای پالس مستطیلی با دامنهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="A" dir="ltr">A</span> و مدت <span class="math-inline" data-display="false" data-math="inline" data-tex="\tau" dir="ltr">\tau</span> با مرکز در صفر،</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-11"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="X(f)=A\int_{-\tau/2}^{\tau/2}e^{-i2\pi ft}\,dt
+=A\tau\,\operatorname{sinc}(f\tau)," dir="ltr" role="group" tabindex="0">X(f)=A\int_{-\tau/2}^{\tau/2}e^{-i2\pi ft}\,dt
+=A\tau\,\operatorname{sinc}(f\tau),</span><a aria-label="پیوند مستقیم به معادلهٔ 1.288" class="equation-number" href="#eq-1-5-11">(1.288)</a></span></p>
+<p>که در آن <span class="math-inline" data-display="false" data-math="inline" data-tex="\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)" dir="ltr">\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)</span>. نخستین صفرهای طیفی در ‎±1/τ‎ رخ می‌دهند.</p>
+<p>برای پوش گاوسی میدان،</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-12"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="x(t)=e^{-t^2/(2s^2)},\qquad
+X(f)=\sqrt{2\pi}s\,e^{-2\pi^2s^2f^2}." dir="ltr" role="group" tabindex="0">x(t)=e^{-t^2/(2s^2)},\qquad
+X(f)=\sqrt{2\pi}s\,e^{-2\pi^2s^2f^2}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.289" class="equation-number" href="#eq-1-5-12">(1.289)</a></span></p>
+<p>رابطهٔ مدت پالس و پهنای باند از ریاضیات تبدیل فوریه به دست می‌آید. پالس کوتاه به طیف پهن نیاز دارد. برای پالس گاوسی محدود به تبدیل فوریه، همان‌طور که در درس ۱٫۳ به دست آوردیم، حاصل‌ضرب پهناهای کامل شدت در نصف بیشینه تقریباً ۰٫۴۴۱ است.</p>
+<div data-authored-widget="" data-lab="pulse"></div>
+<h3 id="wave-heading-10">۳٫۲ ویژگی‌های مهم تبدیل</h3>
+<div aria-label="جدول دادهٔ پیمایش‌پذیر" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>عملیات در حوزهٔ زمان</th>
+<th>نتیجه در حوزهٔ بسامد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تأخیر <span class="math-inline" data-display="false" data-math="inline" data-tex="x(t-t_d)" dir="ltr">x(t-t_d)</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="X(f)e^{-i2\pi ft_d}" dir="ltr">X(f)e^{-i2\pi ft_d}</span></td>
+</tr>
+<tr>
+<td>مشتق <span class="math-inline" data-display="false" data-math="inline" data-tex="dx/dt" dir="ltr">dx/dt</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="i2\pi fX(f)" dir="ltr">i2\pi fX(f)</span></td>
+</tr>
+<tr>
+<td>هم‌پیچی <span class="math-inline" data-display="false" data-math="inline" data-tex="x*h" dir="ltr">x*h</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="X(f)H(f)" dir="ltr">X(f)H(f)</span></td>
+</tr>
+<tr>
+<td>ضرب <span class="math-inline" data-display="false" data-math="inline" data-tex="xh" dir="ltr">xh</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="X*H" dir="ltr">X*H</span></td>
+</tr>
+<tr>
+<td>مدولاسیون <span class="math-inline" data-display="false" data-math="inline" data-tex="xe^{i2\pi f_ct}" dir="ltr">xe^{i2\pi f_ct}</span></td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="X(f-f_c)" dir="ltr">X(f-f_c)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>سامانهٔ خطی ناوردا با زمان همچون فیلتری وابسته به بسامد عمل می‌کند: <span class="math-inline" data-display="false" data-math="inline" data-tex="Y(f)=H(f)X(f)" dir="ltr">Y(f)=H(f)X(f)</span>. در اندازه‌گیری زیستی، منبع، بافت، الکترود یا آشکارساز نوری و مدارهای الکترونیکی همگی ممکن است بر طیف مشاهده‌شده اثر بگذارند.</p>
+<p>منبع دانشگاهی: <a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-ii-electromagnetic-waves/lecture-14/">درس ۸٫۰۳ مؤسسهٔ MIT، جلسهٔ ۱۴: تبدیل فوریه و رادیوی AM</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-11">۴. طیف‌های دامنه، انرژی و توان</h2>
+<p>واژهٔ طیف به‌تنهایی مشخص نمی‌کند چه کمیتی رسم شده است. محور عمودی، واحدها، شیوهٔ نرمال‌سازی و قرارداد یک‌طرفه یا دوطرفه را بررسی کنید.</p>
+<div aria-label="جدول دادهٔ پیمایش‌پذیر" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>کمیت</th>
+<th>معنا</th>
+<th>نمونهٔ واحد برای ولتاژ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>اندازهٔ تبدیل فوریه</td>
+<td>اندازهٔ انتگرال پیوستهٔ فوریه</td>
+<td>V·s</td>
+</tr>
+<tr>
+<td>دامنهٔ خط طیفی یک‌طرفه</td>
+<td>دامنهٔ قلهٔ مؤلفهٔ سینوسی</td>
+<td>V</td>
+</tr>
+<tr>
+<td>چگالی طیفی انرژی</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="|X(f)|^2" dir="ltr">|X(f)|^2</span> برای سیگنال با انرژی محدود</td>
+<td>V²·s²</td>
+</tr>
+<tr>
+<td>چگالی طیفی توان (PSD)</td>
+<td>میانگین مربع سیگنال در واحد بسامد</td>
+<td>ولت مربع بر هرتز</td>
+</tr>
+<tr>
+<td>توان باند</td>
+<td>انتگرال چگالی طیفی توان در باند مشخص</td>
+<td>V²</td>
+</tr>
+</tbody>
+</table></div>
+<p>قضیهٔ پارسوال رابطهٔ انرژی زیر را به دست می‌دهد</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-13"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\int |x(t)|^2dt=\int |X(f)|^2df.}" dir="ltr" role="group" tabindex="0">\boxed{\int |x(t)|^2dt=\int |X(f)|^2df.}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.290" class="equation-number" href="#eq-1-5-13">(1.290)</a></span></p>
+<p>برای سیگنال تناوبی، رابطهٔ متناظر میانگین مربعات چنین است</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-14"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\frac1{T_0}\int_0^{T_0}|x(t)|^2dt=\sum_n|c_n|^2." dir="ltr" role="group" tabindex="0">\frac1{T_0}\int_0^{T_0}|x(t)|^2dt=\sum_n|c_n|^2.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.291" class="equation-number" href="#eq-1-5-14">(1.291)</a></span></p>
+<p>این روابط انرژی ریاضی سیگنال و میانگین مربعات آن را بیان می‌کنند. برای به‌دست‌آوردن انرژی یا توان فیزیکی باید ضریب تبدیل مناسب به کار رود، مانند تقسیم مربع ولتاژ بر مقاومت.</p>
+<p>برای فرایند تصادفی ایستا به معنای گسترده با میانگین صفر، رابطهٔ وینر–خینچین خودهم‌بستگی را به چگالی طیفی توان دوطرفه پیوند می‌دهد:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-15"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="R_{xx}(\tau)=\mathbb E[x(t+\tau)x^*(t)],\qquad
+S_{xx}(f)=\mathcal F\{R_{xx}(\tau)\}." dir="ltr" role="group" tabindex="0">R_{xx}(\tau)=\mathbb E[x(t+\tau)x^*(t)],\qquad
+S_{xx}(f)=\mathcal F\{R_{xx}(\tau)\}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.292" class="equation-number" href="#eq-1-5-15">(1.292)</a></span></p>
+<p>انتگرال چگالی طیفی توان برابر میانگین مربعات است. برای سیگنال حقیقی، در چگالی یک‌طرفه مقادیر بسامد مثبت دو برابر می‌شوند، به‌جز مؤلفهٔ DC و مؤلفهٔ نایکوئیست در تبدیل گسسته با تعداد نمونهٔ زوج. انتگرال یک‌طرفه میانگین مربعات کل را حفظ می‌کند.</p>
+<p class="lecture-callout lecture-example"><strong>مثال حل‌شده.</strong> برای <span class="math-inline" data-display="false" data-math="inline" data-tex="x(t)=3\cos(2\pi 10t)+4\cos(2\pi 20t)" dir="ltr">x(t)=3\cos(2\pi 10t)+4\cos(2\pi 20t)</span> ولت، میانگین مربعات <span class="math-inline" data-display="false" data-math="inline" data-tex="9/2+16/2=12.5" dir="ltr">9/2+16/2=12.5</span> ولت مربع و مقدار مؤثر <span class="math-inline" data-display="false" data-math="inline" data-tex="\sqrt{12.5}=3.536" dir="ltr">\sqrt{12.5}=3.536</span> ولت است. در چگالی طیفی توان یک‌طرفهٔ آرمانی، وزن‌های انتگرالی خطوط ۴٫۵ و ۸ ولت مربع‌اند. ۳ و ۴ ولت دامنهٔ قلهٔ مؤلفه‌های سیگنال‌اند. برای سینوس آرمانی نامحدود، خط چگالی طیفی توان دلتای دیراک است. ارتفاع محدود قله‌ها در نمودارهای اندازه‌گیری به شیوهٔ مشاهده و برآورد وابسته است.</p>
+<div data-authored-widget="" data-lab="powers"></div>
+<hr/>
+<h2 data-section="" id="wave-heading-12">۵. نمونه‌برداری، هم‌پوشانی طیفی و تبدیل فوریهٔ گسسته</h2>
+<h3 id="wave-heading-13">۵٫۱ قضیهٔ نمونه‌برداری</h3>
+<p>اندازه‌گیری دیجیتال <span class="math-inline" data-display="false" data-math="inline" data-tex="x[n]=x(n/f_s)" dir="ltr">x[n]=x(n/f_s)</span> را ثبت می‌کند. برای سیگنال باندپایهٔ آرمانی با بالاترین بسامد <span class="math-inline" data-display="false" data-math="inline" data-tex="B" dir="ltr">B</span>، در شرایط ایدئال اگر <span class="math-inline" data-display="false" data-math="inline" data-tex="f_s&gt;2B" dir="ltr">f_s&gt;2B</span> بازسازی دقیق ممکن است. بسامد نایکوئیست <span class="math-inline" data-display="false" data-math="inline" data-tex="f_s/2" dir="ltr">f_s/2</span> است.</p>
+<p>نمونه‌برداری در مضرب‌های صحیح <span class="math-inline" data-display="false" data-math="inline" data-tex="f_s" dir="ltr">f_s</span> نسخه‌هایی از طیف پیوسته ایجاد می‌کند. وقتی نسخه‌ها هم‌پوشانی داشته باشند، بسامدهای متفاوت آنالوگ می‌توانند نمونه‌های یکسان ایجاد کنند. نمونه‌های کسینوس با بسامد <span class="math-inline" data-display="false" data-math="inline" data-tex="f" dir="ltr">f</span> از نمونه‌های کسینوس‌های دارای بسامد <span class="math-inline" data-display="false" data-math="inline" data-tex="mf_s\pm f" dir="ltr">mf_s\pm f</span> و فازهای مناسب تمایزپذیر نیستند. بسامد تاخوردهٔ آن در بازهٔ نایکوئیست چنین است</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-16"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="f_a=\left|\left((f+f_s/2)\bmod f_s\right)-f_s/2\right|." dir="ltr" role="group" tabindex="0">f_a=\left|\left((f+f_s/2)\bmod f_s\right)-f_s/2\right|.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.293" class="equation-number" href="#eq-1-5-16">(1.293)</a></span></p>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">نکتهٔ احتیاطی</span>پیش از دیجیتال‌سازی به فیلتر آنالوگ ضد هم‌پوشانی طیفی نیاز است، زیرا فیلترکردن پس از نمونه‌برداری معمولاً هم‌پوشانی را برطرف نمی‌کند.</p>
+<div data-authored-widget="" data-lab="alias"></div>
+<p>بسامد ورودی را روی ۷۰ هرتز و نرخ نمونه‌برداری را روی ۱۰۰ هرتز تنظیم کنید. نمونه‌ها با یک کسینوس ۳۰ هرتزی سازگارند. این همان پدیدهٔ ریاضی هم‌پوشانی طیفی در داپلر پالسی در درس ۱٫۴ است.</p>
+<h3 id="wave-heading-14">۵٫۲ تبدیل فوریهٔ گسسته (DFT)</h3>
+<p>برای <span class="math-inline" data-display="false" data-math="inline" data-tex="N" dir="ltr">N</span> نمونه،</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-17"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{X[k]=\sum_{n=0}^{N-1}x[n]e^{-i2\pi kn/N},\quad k=0,\ldots,N-1.}" dir="ltr" role="group" tabindex="0">\boxed{X[k]=\sum_{n=0}^{N-1}x[n]e^{-i2\pi kn/N},\quad k=0,\ldots,N-1.}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.294" class="equation-number" href="#eq-1-5-17">(1.294)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-18"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{i2\pi kn/N}." dir="ltr" role="group" tabindex="0">x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{i2\pi kn/N}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.295" class="equation-number" href="#eq-1-5-18">(1.295)</a></span></p>
+<p>تبدیل فوریهٔ گسسته نمایش بسامدی رکورد محدود را روی شبکه‌ای با فاصلهٔ زیر نمونه‌برداری می‌کند</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-19"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\Delta f=\frac{f_s}{N}=\frac1{T_{\rm rec}}.}" dir="ltr" role="group" tabindex="0">\boxed{\Delta f=\frac{f_s}{N}=\frac1{T_{\rm rec}}.}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.296" class="equation-number" href="#eq-1-5-19">(1.296)</a></span></p>
+<p>برای سیگنال حقیقی، اندیس‌های بالاتر تبدیل فوریهٔ گسسته بسامدهای منفی را نمایش می‌دهند. تبدیل سریع فوریه الگوریتمی برای محاسبهٔ همان تبدیل فوریهٔ گسسته است. هزینهٔ الگوریتم پایهٔ دو از مرتبهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="O(N\log N)" dir="ltr">O(N\log N)</span> و روش مستقیم از مرتبهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="O(N^2)" dir="ltr">O(N^2)</span> است.</p>
+<p>برای کسینوس بدون پنجره با دامنهٔ A و بسامد منطبق بر مرکز خانهٔ طیفی، قلهٔ بسامد مثبت در طیف دامنهٔ یک‌طرفه <span class="math-inline" data-display="false" data-math="inline" data-tex="2|X[k]|/N=A" dir="ltr">2|X[k]|/N=A</span> است. مؤلفه‌های DC و نایکوئیست استثنا هستند.</p>
+<p>منبع دانشگاهی: <a href="https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/video_galleries/video-lectures/">سیگنال‌ها و سامانه‌ها در MIT، جلسه‌های ۸ و ۱۶ و درس‌های مرتبط با فوریه</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-15">۶. نشت طیفی، پنجره‌گذاری و تفکیک‌پذیری</h2>
+<p>آزمایش واقعی فقط یک بازهٔ زمانی محدود را ثبت می‌کند. ضرب سینوس نامحدود در پنجرهٔ مشاهدهٔ مستطیلی، خطوط طیفی آرمانی آن را با طیف سینک‌مانند پنجره هم‌پیچی می‌کند. اگر بسامد روی شبکهٔ DFT نیفتد، انرژی در خانه‌های طیفی کناری ظاهر می‌شود. به این پدیده نشت طیفی می‌گویند.</p>
+<div data-authored-widget="" data-lab="windowcompare"></div>
+<p>پنجرهٔ تناوبی هان چنین است</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-20"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="w[n]=\frac12\left(1-\cos\frac{2\pi n}{N}\right)." dir="ltr" role="group" tabindex="0">w[n]=\frac12\left(1-\cos\frac{2\pi n}{N}\right).</span><a aria-label="پیوند مستقیم به معادلهٔ 1.297" class="equation-number" href="#eq-1-5-20">(1.297)</a></span></p>
+<p>این پنجره لوب‌های جانبی دور را نسبت به پنجرهٔ مستطیلی کاهش می‌دهد و لوب اصلی را پهن‌تر می‌کند. برای برآورد دامنهٔ تون از نرمال‌سازی بهرهٔ همدوس <span class="math-inline" data-display="false" data-math="inline" data-tex="\sum_nw[n]" dir="ltr">\sum_nw[n]</span> و برای پریودوگرام دوطرفه از نرمال‌سازی انرژی زیر استفاده کنید</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-21"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\hat S[k]=\frac{|\operatorname{DFT}\{wx\}[k]|^2}{f_s\sum_nw[n]^2}.}" dir="ltr" role="group" tabindex="0">\boxed{\hat S[k]=\frac{|\operatorname{DFT}\{wx\}[k]|^2}{f_s\sum_nw[n]^2}.}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.298" class="equation-number" href="#eq-1-5-21">(1.298)</a></span></p>
+<p>برای چگالی طیفی توان یک‌طرفه، خانه‌های بسامد مثبت بین DC و نایکوئیست را دو برابر کنید. روش ولچ پریودوگرام‌های اصلاح‌شدهٔ قطعه‌های هم‌پوشان را میانگین می‌گیرد و واریانس را کاهش می‌دهد، در حالی که مدت هر قطعه تفکیک‌پذیری را تعیین می‌کند. انتخاب پنجره موازنه‌ای میان کاهش لوب‌های جانبی و پهنای لوب اصلی است.</p>
+<div data-authored-widget="" data-lab="leak"></div>
+<p>ابتدا تون ۱۰ هرتز با رکورد ۱ ثانیه‌ای و سپس تون ۱۰٫۴ هرتز را امتحان کنید. به پنجرهٔ هان بروید و لوب‌های جانبی و پهنای قله را مقایسه کنید. افزایش مدت رکورد قدرت تمایز بسامدی را بهتر می‌کند. صفرگذاری شبکهٔ بسامدی را متراکم‌تر می‌کند و اطلاعات تازه‌ای به اندازه‌گیری نمی‌افزاید یا لوب اصلی فیزیکی پنجره را باریک‌تر نمی‌کند.</p>
+<p>مثال: رکورد ۱۰ ثانیه‌ای با نرخ ۲۰۰ هرتز، ۲۰۰۰ نمونه و فاصلهٔ شبکهٔ ۰٫۱ هرتز دارد. با صفرگذاری تا ۸۰۰۰ نقطه، فاصلهٔ شبکه به ۰٫۰۲۵ هرتز می‌رسد و همچنان فقط ۱۰ ثانیه دادهٔ اندازه‌گیری‌شده داریم. تفکیک‌پذیری واقعی به پنجره، نویز و روش برآورد بستگی دارد.</p>
+<p>مرجع دانشگاهی: <a href="https://docs.scipy.org/doc/scipy/tutorial/signal.html">تحلیل طیفی در SciPy</a>، شامل پریودوگرام، میانگین‌گیری ولچ و مثال‌های پنجره.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-16">۷. تحلیل زمان و بسامد — هر بسامد چه زمانی رخ می‌دهد؟</h2>
+<p>طیف فوریهٔ سراسری زمان وقوع نوسان گذرا را مشخص نمی‌کند. تبدیل فوریهٔ زمان‌کوتاه (STFT) سیگنال را در پنجره‌ای متحرک تحلیل می‌کند:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-22"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="X(t_0,f)=\int x(t)w(t-t_0)e^{-i2\pi ft}\,dt." dir="ltr" role="group" tabindex="0">X(t_0,f)=\int x(t)w(t-t_0)e^{-i2\pi ft}\,dt.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.299" class="equation-number" href="#eq-1-5-22">(1.299)</a></span></p>
+<p>طیف‌نگاشت کمیتی متناسب با <span class="math-inline" data-display="false" data-math="inline" data-tex="|X(t_0,f)|^2" dir="ltr">|X(t_0,f)|^2</span> را نمایش می‌دهد. محور افقی زمان، محور عمودی بسامد و رنگ بیانگر شدت طیفی است. پنجرهٔ کوتاه تغییرات زمانی را بهتر مکان‌یابی می‌کند و ویژگی‌های بسامدی را پهن‌تر نشان می‌دهد. پنجرهٔ بلند اثر معکوس دارد.</p>
+<p>برای توزیع‌های نرمال‌شدهٔ انرژی بر پایهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="|x|^2" dir="ltr">|x|^2</span> و <span class="math-inline" data-display="false" data-math="inline" data-tex="|X|^2" dir="ltr">|X|^2</span>، انحراف‌های معیار رابطهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="\sigma_t\sigma_f\ge 1/(4\pi)" dir="ltr">\sigma_t\sigma_f\ge 1/(4\pi)</span> را دارند. پالس گاوسی محدود به تبدیل در حالت برابری قرار دارد. مقدار عددی این نامساوی با حاصل‌ضرب پهناهای کامل شدت در نصف بیشینه متفاوت است.</p>
+<div data-authored-widget="" data-lab="stft"></div>
+<p>جاروب بسامد مصنوعی در ۴ ثانیه از ۵ به ۳۵ هرتز می‌رسد. طیف‌نگاشت با DFT و پنجرهٔ لغزان هان محاسبه می‌شود. طول پنجره را تغییر دهید و به پهنا و محوشدگی لبه‌های مسیر بسامدی توجه کنید. این مثال از سیگنال مصنوعی استفاده می‌کند.</p>
+<p>منبع دانشگاهی: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8901534/">آشنایی با طیف‌نگاشت‌های EEG</a>. شکل‌هایی را ببینید که تغییر محتوای بسامدی در طول زمان را نشان می‌دهند.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-17">۸. طیف‌های نوری — بسامد، طول موج و عدد موج</h2>
+<p>طیف الکترومغناطیسی گسترهٔ بسامدهای الکترومغناطیسی است و طیف نوری توزیع اندازه‌گیری‌شده یا مدل‌شدهٔ یک کمیت معین است. امواج رادیویی، ریزموج‌ها، فروسرخ، مرئی، فرابنفش، پرتو ایکس و گاما در چارچوب کلاسیک از فیزیک موجی ماکسول پیروی می‌کنند. انرژی فوتون <span class="math-inline" data-display="false" data-math="inline" data-tex="E_\gamma=hf" dir="ltr">E_\gamma=hf</span> است و سازوکار برهم‌کنش به بسامد و ماده بستگی دارد. مرز باندها قراردادی است و بسامد به‌تنهایی اثر زیستی را مشخص نمی‌کند.</p>
+<p>برای طول موج خلأ <span class="math-inline" data-display="false" data-math="inline" data-tex="\lambda_0" dir="ltr">\lambda_0</span>،</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-23"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\nu=\frac c{\lambda_0},\qquad k_0=\frac{2\pi}{\lambda_0},\qquad \tilde\nu=\frac1{\lambda_0}." dir="ltr" role="group" tabindex="0">\nu=\frac c{\lambda_0},\qquad k_0=\frac{2\pi}{\lambda_0},\qquad \tilde\nu=\frac1{\lambda_0}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.300" class="equation-number" href="#eq-1-5-23">(1.300)</a></span></p>
+<p>در اینجا <span class="math-inline" data-display="false" data-math="inline" data-tex="k_0" dir="ltr">k_0</span> عدد موج زاویه‌ای و <span class="math-inline" data-display="false" data-math="inline" data-tex="\tilde\nu" dir="ltr">\tilde\nu</span> عدد موج طیف‌سنجی است که اغلب با سانتی‌متر معکوس بیان می‌شود. این دو ضریبی برابر <span class="math-inline" data-display="false" data-math="inline" data-tex="2\pi" dir="ltr">2\pi</span> تفاوت دارند. چگالی طیفی توان نوری در وات بر هرتز و وات بر متر طبق پایستگی توان انتگرال‌گیری‌شده از رابطهٔ زیر پیروی می‌کنند:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-24"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="S_\lambda(\lambda_0)d\lambda_0=S_\nu(\nu)|d\nu|," dir="ltr" role="group" tabindex="0">S_\lambda(\lambda_0)d\lambda_0=S_\nu(\nu)|d\nu|,</span><a aria-label="پیوند مستقیم به معادلهٔ 1.301" class="equation-number" href="#eq-1-5-24">(1.301)</a></span></p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">معادلهٔ کلیدی</span><span class="wave-equation" dir="ltr" id="eq-1-5-25"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\boxed{S_\lambda(\lambda_0)=S_\nu(c/\lambda_0)\frac{c}{\lambda_0^2}.}" dir="ltr" role="group" tabindex="0">\boxed{S_\lambda(\lambda_0)=S_\nu(c/\lambda_0)\frac{c}{\lambda_0^2}.}</span><a aria-label="پیوند مستقیم به معادلهٔ 1.302" class="equation-number" href="#eq-1-5-25">(1.302)</a></span></p>
+<p>اگر چگالی نسبت به طول موج بر حسب واحد نانومتر گزارش شود، چگالی بر متر را در <span class="math-inline" data-display="false" data-math="inline" data-tex="10^{-9}" dir="ltr">10^{-9}</span> ضرب کنید. برای تبدیل چگالی طیفی باید مقادیر عمودی هم تبدیل شوند. توان انتگرالی هر خط بدون ضریب تبدیل چگالی حفظ می‌شود.</p>
+<p>برای پهنای باند باریک، <span class="math-inline" data-display="false" data-math="inline" data-tex="|\Delta\nu|\approx c|\Delta\lambda|/\lambda_0^2" dir="ltr">|\Delta\nu|\approx c|\Delta\lambda|/\lambda_0^2</span>. نزدیک ۱۵۵۰ نانومتر، ۱ نانومتر تقریباً معادل ۱۲۴٫۸ گیگاهرتز است. فاصلهٔ خطوط شانهٔ نوری ۱۰۰ گیگاهرتزی در این ناحیه تقریباً ۰٫۸۰۱ نانومتر است. فاصلهٔ برابر بسامدی در یک باند پهن به فاصلهٔ یکسان طول موج منجر نمی‌شود.</p>
+<div data-authored-widget="" data-lab="optical"></div>
+<p>آزمایشگاه ۹ خط شانهٔ نوری با توان برابر نشان می‌دهد. موقعیت خطوط روی محور طول موج نامساوی است. ارتفاع خطوط نشانگر توان انتگرالی است.</p>
+<h3 id="wave-heading-18">۸٫۱ طیف‌های جذب و طیف‌سنجی</h3>
+<p>طیف جذب ویژگی ماده را توصیف می‌کند و لزوماً ویژگی منبع نیست. برای نمونهٔ همگن بدون پراکندگی،</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-26"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="I(\lambda)=I_0(\lambda)e^{-\mu_a(\lambda)L},\qquad
+\mathrm{OD}=\log_{10}(I_0/I)=\mu_aL/\ln10." dir="ltr" role="group" tabindex="0">I(\lambda)=I_0(\lambda)e^{-\mu_a(\lambda)L},\qquad
+\mathrm{OD}=\log_{10}(I_0/I)=\mu_aL/\ln10.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.303" class="equation-number" href="#eq-1-5-26">(1.303)</a></span></p>
+<p>جذب هموگلوبین و اکسی‌هموگلوبین با طول موج تغییر می‌کند و در این دو شکل یکسان نیست. این تفاوت امکان حسگری چندطول‌موجی را فراهم می‌کند، اما استنباط کمّی در بافت به مدل طول مسیر، پراکندگی، کالیبراسیون و کروموفورهای مداخله‌گر هم نیاز دارد.</p>
+<p><a href="https://omlc.org/spectra/hemoglobin/index.html">جذب نوری هموگلوبین در OMLC</a> داده‌های گردآوری‌شده از منابع منتشرشده و نمودار واقعی طیف را ارائه می‌کند. برای مطالعهٔ کمّی از این داده‌ها استفاده کنید.</p>
+<figure class="media compact-figure"><img alt="ضریب کاهش مولی هموگلوبین اکسیژنه و بدون اکسیژن در آب، رسم‌شده از جدول داده‌های OMLC." class="scientific-image" height="416" loading="lazy" src="__BIOEM_LESSON_1_2_ASSETS__/media/hemoglobin-extinction.webp" width="1000"/><figcaption>ضریب کاهش مولی هموگلوبین اکسیژنه و بدون اکسیژن در آب، رسم‌شده از جدول داده‌های OMLC. <small><a href="https://omlc.org/spectra/hemoglobin/summary.html">Scott Prahl · OMLC</a></small></figcaption></figure><details><summary>شکل مرجع در منبع اصلی</summary><div>برای دیدن نمودار مرجع به اینترنت نیاز دارید. <a href="https://omlc.org/spectra/hemoglobin/summary.png">باز کردن نمودار علمی اصلی</a>.</div><div>اسکات پرال، OMLC — طیف کاهش مولی گردآوری‌شده از منابع علمی. دسترسی به شکل منبع به اینترنت نیاز دارد.</div></details>
+<h3 id="wave-heading-19">۸٫۲ توموگرافی همدوسی نوری در حوزهٔ فوریه</h3>
+<p>برای یک بازتابنده در عمق z در محیط ایدئال ناپاشنده با ضریب شکست n، جملهٔ تداخل طیفی شامل <span class="math-inline" data-display="false" data-math="inline" data-tex="\cos(2nk_0z+\phi)" dir="ltr">\cos(2nk_0z+\phi)</span> است. افزایش عمق نوارهای تداخل را نسبت به عدد موج زاویه‌ای خلأ متراکم‌تر می‌کند. تبدیل فوریهٔ تداخل‌نگاشت با نمونه‌برداری یکنواخت نسبت به k، قله‌های متناظر با اختلاف مسیر نوری را بازیابی می‌کند. ضریب دوِ رفت‌وبرگشت اهمیت دارد. داده‌های نمونه‌برداری‌شده بر حسب طول موج عموماً به بازنمونه‌برداری روی محور k پیش از FFT معمول نیاز دارند. پاشندگی و پاسخ ابزار نیز بر بازسازی اثر می‌گذارند.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2754185/">مرور توموگرافی همدوسی نوری در حوزهٔ فوریه و شکل‌های علمی</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-20">۹. طیف‌های زیستی — از سیگنال فیزیکی تا تفسیر</h2>
+<h3 id="wave-heading-21">۹٫۱ نوار مغزی و نوار قلب</h3>
+<div aria-label="جدول دادهٔ پیمایش‌پذیر" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>باند تقریبی نوار مغزی</th>
+<th>گسترهٔ بسامد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>دلتا</td>
+<td>۰٫۵ تا ۴ هرتز</td>
+</tr>
+<tr>
+<td>تتا</td>
+<td>۴ تا ۸ هرتز</td>
+</tr>
+<tr>
+<td>آلفا</td>
+<td>۸ تا ۱۳ هرتز</td>
+</tr>
+<tr>
+<td>بتا</td>
+<td>۱۳ تا ۳۰ هرتز</td>
+</tr>
+<tr>
+<td>گاما</td>
+<td>بیش از ۳۰ هرتز، با حد بالای متغیر</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">نکتهٔ احتیاطی</span>این باندها قراردادی‌اند و مرزهای فیزیولوژیک همگانی محسوب نمی‌شوند. نوار مغزی ثبت‌شده شامل فعالیت عصبی، نویز دستگاه، آثار عضله و چشم و گاهی تداخل برق شهر است. ریتم نوار مغزی از ثبت فعالیت الکتریکی به دست می‌آید و به‌خودی‌خود گواه موج رادیویی آزاد در مغز نیست.</p>
+<p>برای چگالی طیفی توان بر حسب میکروولت مربع بر هرتز، توان باند <span class="math-inline" data-display="false" data-math="inline" data-tex="\int_{f_1}^{f_2}S(f)df" dir="ltr">\int_{f_1}^{f_2}S(f)df</span> بر حسب میکروولت مربع است. توان مطلق و توان نسبی، یعنی توان باند تقسیم بر توان یک باند کل مشخص، پاسخ دو پرسش متفاوت‌اند. قلهٔ نزدیک ۱۰ هرتز ممکن است با فعالیت آلفا سازگار باشد، اما طیف مصنوعی یا منفرد برای تفسیر بالینی کافی نیست.</p>
+<p>نوار قلب شکل موج قلبی غیرسینوسی و تکرارشونده دارد. ضربان ۷۲ بار در دقیقه معادل ۱٫۲ ضربان بر ثانیه است، اما شکل موج هارمونیک‌ها و مؤلفه‌های گذرای بسامدی مجموعهٔ QRS را هم دارد. تحلیل طیفی شکل موج نوار قلب با تحلیل طیفی تغییرپذیری فاصلهٔ بین ضربان‌ها متفاوت است.</p>
+<h3 id="wave-heading-22">۹٫۲ اندازه‌گیری‌های فراصوت و فوتونیک</h3>
+<p>پالس فراصوت حامل و پهنای باند محدود دارد. پهنای باند بر تفکیک‌پذیری محوری اثر می‌گذارد و طیف اندازه‌گیری‌شده به مبدل، تضعیف بافت، پراکندگی و الکترونیک هم وابسته است. در تشدیدگر فوتونیکی، ویژگی باریک عبور نوری پاسخ تشدیدی دستگاه را نشان می‌دهد. برای تشدید منفرد با بسامد مرکزی ν₀ و پهنای کامل توان در نصف بیشینهٔ Δν، رابطهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="Q=\nu_0/\Delta\nu" dir="ltr">Q=\nu_0/\Delta\nu</span> برقرار است. نزدیک ۱۵۵۰ نانومتر، ضریب کیفیت ۱۰۰٬۰۰۰ با پهنای خط حدود ۱٫۹۳ گیگاهرتز یا ۱۵٫۵ پیکومتر متناظر است. محدودیت تفکیک دستگاه می‌تواند خط اندازه‌گیری‌شده را پهن‌تر نشان دهد.</p>
+<p>داده‌های پژوهشی: <a href="https://mne.tools/stable/auto_tutorials/time-freq/10_spectrum_class.html">داده‌های حوزهٔ بسامد در MNE-Python</a> و <a href="https://physionet.org/content/nsrdb/1.0.0/">پایگاه ریتم طبیعی سینوسی MIT-BIH در PhysioNet</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-23">۱۰. آزمایشگاه محاسباتی — نوار مغزی مصنوعی و برآورد طیفی</h2>
+<p>سیگنال مصنوعی زیر مؤلفه‌های ۱۰ و ۲۰ هرتز، تداخل ۵۰ هرتز و نویز تصادفی دارد. این تمرین صرفاً برای پردازش سیگنال طراحی شده و برای استنباط زیستی یا تشخیص بالینی به داده‌ها و روش‌های معتبر نیاز است. همهٔ دامنه‌ها بر حسب میکروولت‌اند.</p>
+<div class="codewrap"><button data-copy-python="" type="button">کپی کد پایتون</button><a class="file-link" download="experiment.py" href="__BIOEM_LESSON_1_2_ASSETS__/experiment.py">دریافت کد پایتون</a><pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.signal import welch, periodogram
+
+fs = 200
+T = 20
+rng = np.random.default_rng(42)
+t = np.arange(int(fs*T))/fs
+x = (15*np.cos(2*np.pi*10*t)
+     + 5*np.cos(2*np.pi*20*t)
+     + 3*np.cos(2*np.pi*50*t)
+     + 4*rng.standard_normal(t.size))
+
+f, P = periodogram(x, fs=fs, window='hann')
+fw, Pw = welch(x, fs=fs, window='hann',
+               nperseg=400, noverlap=200)
+
+# Integrate the one-sided Welch density in the alpha band
+band = (fw &gt;= 8) &amp; (fw &lt; 13)
+alpha = np.sum(Pw[band]) * (fw[1]-fw[0])
+print(f'Estimated alpha-band power: {alpha:.2f} µV²')
+
+plt.figure(figsize=(9, 3))
+plt.plot(t[:400], x[:400])
+plt.xlabel('Time (s)')
+plt.ylabel('Voltage (µV)')
+plt.tight_layout()
+plt.show()
+
+plt.figure(figsize=(9, 4))
+plt.semilogy(f, P, alpha=.5, label='Periodogram')
+plt.semilogy(fw, Pw, label='Welch PSD')
+plt.axvspan(8, 13, alpha=.15, label='Alpha band')
+plt.xlim(0, 65)
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('PSD (µV²/Hz)')
+plt.legend()
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<p><a href="https://colab.research.google.com/">باز کردن Google Colab</a>.</p>
+<div data-authored-widget="" data-lab="eeg"></div>
+<p><strong>تمرین:</strong> دامنهٔ آلفا را صفر کنید و سپس <code>nperseg</code> را از ۴۰۰ به ۸۰۰ تغییر دهید. تغییر توان باند آلفا، فاصلهٔ خانه‌های طیفی و تغییرپذیری را توضیح دهید. سهم مورد انتظار کسینوس ۱۵ میکروولتیِ منفرد، پیش از اثر نویز و روش برآورد، ۱۱۲٫۵ میکروولت مربع در میانگین مربعات است.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-24">۱۱. ارزشیابی یادگیری</h2>
+<div data-authored-widget="" data-lab="quiz"></div>
+<hr/>
+<h2 data-section="" id="wave-heading-25">۱۲. تمرین‌های پیشرفتهٔ ریاضی</h2>
+<h3 id="wave-heading-26">مسئلهٔ ۱ — ضرایب فوریه</h3>
+<p>ضرایب مختلط فوریهٔ <span class="math-inline" data-display="false" data-math="inline" data-tex="x(t)=2+6\cos(2\pi 5t+\pi/3)" dir="ltr">x(t)=2+6\cos(2\pi 5t+\pi/3)</span> و میانگین مربعات آن را به دست آورید.</p>
+<details class="solution"><summary>نمایش راه‌حل</summary>
+<div class="solution">
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-27"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="c_0=2,\quad c_1=3e^{i\pi/3},\quad c_{-1}=3e^{-i\pi/3}." dir="ltr" role="group" tabindex="0">c_0=2,\quad c_1=3e^{i\pi/3},\quad c_{-1}=3e^{-i\pi/3}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.304" class="equation-number" href="#eq-1-5-27">(1.304)</a></span></p>
+<p>بقیهٔ ضرایب صفرند. با بسامد پایهٔ ۵ هرتز، رابطهٔ پارسوال مقدار <span class="math-inline" data-display="false" data-math="inline" data-tex="4+9+9=22" dir="ltr">4+9+9=22</span> را بر حسب واحد مربع دامنه می‌دهد.</p>
+</div></details>
+<h3 id="wave-heading-27">مسئلهٔ ۲ — نمونه‌برداری و هم‌پوشانی طیفی</h3>
+<p>کسینوس ۱۳۷ هرتزی به مدت ۵ ثانیه با نرخ ۲۰۰ هرتز نمونه‌برداری می‌شود. بسامد نایکوئیست، بسامد تاخورده، تعداد نمونه و فاصلهٔ خانه‌های DFT را محاسبه کنید.</p>
+<details class="solution"><summary>نمایش راه‌حل</summary>
+<div class="solution">
+<p>نایکوئیست ۱۰۰ هرتز و بسامد تاخورده قدر مطلق تفاضل ۱۳۷ و ۲۰۰، یعنی ۶۳ هرتز است. تعداد نمونه ۱۰۰۰ و فاصلهٔ خانه‌ها ۲۰۰ تقسیم بر ۱۰۰۰، یعنی ۰٫۲ هرتز است.</p>
+</div></details>
+<h3 id="wave-heading-28">مسئلهٔ ۳ — طیف پالس</h3>
+<p>پالس مستطیلی ۲ ولتی به مدت ۴ میلی‌ثانیه با مرکز در صفر داریم. مقدار تبدیل در DC، اولین صفر مثبت و انرژی سیگنال در حوزهٔ زمان را محاسبه کنید.</p>
+<details class="solution"><summary>نمایش راه‌حل</summary>
+<div class="solution">
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-28"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="X(0)=A\tau=0.008\ \mathrm{V\,s},\quad f_{\rm zero}=1/\tau=250\ \mathrm{Hz}." dir="ltr" role="group" tabindex="0">X(0)=A\tau=0.008\ \mathrm{V\,s},\quad f_{\rm zero}=1/\tau=250\ \mathrm{Hz}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.305" class="equation-number" href="#eq-1-5-28">(1.305)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-29"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\int |x|^2dt=A^2\tau=0.016\ \mathrm{V^2s}." dir="ltr" role="group" tabindex="0">\int |x|^2dt=A^2\tau=0.016\ \mathrm{V^2s}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.306" class="equation-number" href="#eq-1-5-29">(1.306)</a></span></p>
+</div></details>
+<h3 id="wave-heading-29">مسئلهٔ ۴ — چگالی طیفی توان</h3>
+<p>چگالی طیفی توان یک‌طرفهٔ ولتاژ از ۸ تا ۱۳ هرتز مقدار ثابت ۲ میکروولت مربع بر هرتز دارد و بیرون این باند صفر است. توان باند و مقدار مؤثر را بیابید. اگر دامنهٔ سیگنال دو برابر شود، چگالی طیفی توان چه تغییری می‌کند؟</p>
+<details class="solution"><summary>نمایش راه‌حل</summary>
+<div class="solution">
+<p>توان باند ۲ ضرب‌در اختلاف ۱۳ و ۸، یعنی ۱۰ میکروولت مربع است. مقدار مؤثر ریشهٔ دوم ۱۰، یعنی ۳٫۱۶۲ میکروولت است. با دو برابر شدن دامنه، چگالی طیفی توان چهار برابر می‌شود.</p>
+</div></details>
+<h3 id="wave-heading-30">مسئلهٔ ۵ — چگالی طیفی نوری</h3>
+<p>در ۱۵۵۰ نانومتر، چگالی توان نوری ۱ پیکووات بر هرتز است. آن را در همان ناحیه به وات بر نانومتر تبدیل کنید. پهنای خط تشدید ۱۰۰ مگاهرتزی را نیز بر حسب پیکومتر برآورد کنید.</p>
+<details class="solution"><summary>نمایش راه‌حل</summary>
+<div class="solution">
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-30"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="S_{\lambda,\mathrm{nm}}=10^{-12}\frac{c}{(1.55\times10^{-6})^2}10^{-9}
+\approx0.1248\ \mathrm{W/nm}." dir="ltr" role="group" tabindex="0">S_{\lambda,\mathrm{nm}}=10^{-12}\frac{c}{(1.55\times10^{-6})^2}10^{-9}
+\approx0.1248\ \mathrm{W/nm}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.307" class="equation-number" href="#eq-1-5-30">(1.307)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-5-31"><span aria-label="معادله" class="math-display" data-display="true" data-math="block" data-tex="\Delta\lambda\approx\lambda_0^2\Delta\nu/c\approx0.801\ \mathrm{pm}." dir="ltr" role="group" tabindex="0">\Delta\lambda\approx\lambda_0^2\Delta\nu/c\approx0.801\ \mathrm{pm}.</span><a aria-label="پیوند مستقیم به معادلهٔ 1.308" class="equation-number" href="#eq-1-5-31">(1.308)</a></span></p>
+<p>تبدیل در همان ناحیهٔ طیفی انجام می‌شود و بر پایهٔ طول موج خلأ است. برای تعیین توان انتگرالی بیش از یک مقدار چگالی در یک نقطه لازم است.</p>
+</div></details>
+<hr/>
+<h2 data-section="" id="wave-heading-31">۱۳. منابع دانشگاهی و فهرست تکمیل درس</h2>
+<div aria-label="جدول دادهٔ پیمایش‌پذیر" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>منبع</th>
+<th>موضوع مطالعه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-ii-electromagnetic-waves/lecture-14/">جلسهٔ تبدیل فوریهٔ درس ۸٫۰۳ مؤسسهٔ MIT</a></td>
+<td>تجزیهٔ فوریه و مدولاسیون</td>
+</tr>
+<tr>
+<td><a href="https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/video_galleries/video-lectures/">سیگنال‌ها و سامانه‌ها در MIT</a></td>
+<td>سری و تبدیل فوریه و نمونه‌برداری</td>
+</tr>
+<tr>
+<td><a href="https://phet.colorado.edu/en/simulations/fourier-making-waves/about?locale=en">ساخت موج با فوریه در PhET</a></td>
+<td>ساخت تعاملی سیگنال‌های هارمونیک</td>
+</tr>
+<tr>
+<td><a href="https://www.falstad.com/fourier/">برنامهٔ فوریه در Falstad</a></td>
+<td>هارمونیک‌ها و ساخت شکل موج</td>
+</tr>
+<tr>
+<td><a href="https://docs.scipy.org/doc/scipy/tutorial/signal.html">آموزش پردازش سیگنال SciPy</a></td>
+<td>چگالی طیفی توان، نشت، پنجره‌گذاری و ولچ</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8901534/">آشنایی با طیف‌نگاشت نوار مغزی</a></td>
+<td>شکل‌های علمی نوار مغزی</td>
+</tr>
+<tr>
+<td><a href="https://omlc.org/spectra/hemoglobin/index.html">طیف‌های هموگلوبین در OMLC</a></td>
+<td>جذب نوری بر پایهٔ داده‌های اندازه‌گیری‌شده</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2754185/">مرور توموگرافی همدوسی نوری در حوزهٔ فوریه</a></td>
+<td>تداخل‌سنجی طیفی و بازسازی عمق</td>
+</tr>
+<tr>
+<td><a href="https://mne.tools/stable/auto_tutorials/time-freq/10_spectrum_class.html">آموزش طیفی MNE-Python</a></td>
+<td>تحلیل عملی طیف نوار مغزی و مغناطیس‌نگاری مغز</td>
+</tr>
+</tbody>
+</table></div>
+<div data-authored-widget="" data-lab="checklist"></div>
+<hr/>
+<h2 id="wave-heading-32">درس بعد — ۱٫۶ پارامترهای ماده: ε و μ</h2>
+<p>پارامترهای محیط: ε و μ</p>
+<p>قطبش، واهلش دی‌الکتریک، رسانندگی، گذردهی مختلط، پذیرفتاری مغناطیسی، روابط ساختاری و مشخصه‌یابی مواد زیستی را بررسی می‌کنیم. پیام اصلی درس ۱٫۵ این است که طیف یک کمیت مشخص را با واحدها، نرمال‌سازی و منشأ فیزیکی معین نمایش می‌دهد. تفسیر آن هم به ریاضیات و هم به شناخت سامانهٔ اندازه‌گیری نیاز دارد.</p>
+<p class="export-note">نسخهٔ آفلاین شامل شکل‌های ریاضی و آزمایش‌هایی است که در مرورگر تولید می‌شوند. پیوندهای شکل‌های دانشگاهی به اینترنت نیاز دارند. این نسخه متن علمی و مدل‌های آزمایش را در چیدمان کتاب با کنترل‌های عادی مرورگر ارائه می‌کند. ارزشیابی و پیشرفت در مرورگر ذخیره می‌شوند.</p><button data-filename="lesson-1-5-fa.html" data-original-url="__BIOEM_LESSON_1_2_ASSETS__/lesson-1-5-fa.html" id="download-lesson" type="button">دریافت درس برای مطالعهٔ آفلاین</button></div>
