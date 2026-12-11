@@ -1,6 +1,6 @@
 ---
 title: "What is a wave?"
-tags: [planned]
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+Explore travelling and standing waves, derive the wave equation, and compare electromagnetic propagation, diffusion and ultrasound with interactive experiments.

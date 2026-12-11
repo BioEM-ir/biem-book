@@ -1,0 +1,311 @@
+{
+  "slots": [
+    "water-wavefronts",
+    "water-ripples",
+    "particle-motion",
+    "plane-wave",
+    "shear-propagation",
+    "surface-profile",
+    "travelling-pulse",
+    "particle-motion",
+    "coupled-oscillators",
+    "particle-motion",
+    "citation",
+    "particle-motion",
+    "surface-profile",
+    "citation",
+    "travelling-pulse",
+    "citation",
+    "standing-modes",
+    "cavity-transmission",
+    "interference",
+    "air-column",
+    "plane-wave",
+    "plane-wave",
+    "plane-wave",
+    "plane-wave",
+    "dispersion-slopes",
+    "energy-paths",
+    "evanescent-decay",
+    "optical-interface",
+    "optical-interface",
+    "fetal-ultrasound",
+    "oct-principle",
+    "rabbit-optical-mapping",
+    "action-potential",
+    "calcium-figure",
+    "shear-propagation",
+    "eeg-illustration",
+    "cable-theory",
+    "cable-attenuation",
+    "pulse-echo-path",
+    "echo-signal",
+    "fetal-ultrasound",
+    "citation",
+    "pulse-echo-path",
+    "echo-signal",
+    "coupled-oscillators",
+    "air-column",
+    "travelling-pulse",
+    "plane-wave",
+    "standing-modes",
+    "pulse-echo-path",
+    "particle-motion"
+  ],
+  "figures": {
+    "water-wavefronts": {
+      "file": "water-wavefronts.webp",
+      "alt": {
+        "en": "Analytic circular wavefronts, parallel plane wavefronts and a side view of surface displacement.",
+        "fa": "جبهه‌های موج حلقوی، جبهه‌های تخت موازی و نمای جانبی جابه‌جایی سطح در مدل تحلیلی."
+      },
+      "width": 1240,
+      "height": 565
+    },
+    "particle-motion": {
+      "file": "particle-motion.webp",
+      "alt": {
+        "en": "Comparison of transverse and longitudinal particle motion. Brick arrows mark displacement and navy arrows mark propagation.",
+        "fa": "مقایسهٔ حرکت عرضی و طولی ذرات. پیکان قرمز جابه‌جایی و پیکان سرمه‌ای انتشار را نشان می‌دهد."
+      },
+      "width": 1100,
+      "height": 565
+    },
+    "surface-profile": {
+      "file": "surface-profile.webp",
+      "alt": {
+        "en": "Two snapshots of a travelling surface wave at different times.",
+        "fa": "دو نمای لحظه‌ای از موج سطحی رونده در زمان‌های متفاوت."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "travelling-pulse": {
+      "file": "travelling-pulse.webp",
+      "alt": {
+        "en": "Three snapshots of a pulse translating without changing shape.",
+        "fa": "سه نمای لحظه‌ای از حرکت تپ بدون تغییر شکل."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "coupled-oscillators": {
+      "file": "coupled-oscillators.webp",
+      "alt": {
+        "en": "A chain of masses and springs with a marked local displacement.",
+        "fa": "زنجیره‌ای از جرم‌ها و فنرها با جابه‌جایی موضعی مشخص‌شده."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "standing-modes": {
+      "file": "standing-modes.webp",
+      "alt": {
+        "en": "First three fixed-end string modes with nodes shown as red dots.",
+        "fa": "سه مد نخست ریسمان دوسرثابت، با گره‌هایی که نقطه‌های قرمز نشان می‌دهند."
+      },
+      "width": 1100,
+      "height": 689
+    },
+    "interference": {
+      "file": "interference.webp",
+      "alt": {
+        "en": "Wave superposition in phase and with a 180-degree phase difference.",
+        "fa": "برهم‌نهی موج‌های هم‌فاز و موج‌هایی با اختلاف فاز ۱۸۰ درجه."
+      },
+      "width": 1100,
+      "height": 565
+    },
+    "plane-wave": {
+      "file": "plane-wave.webp",
+      "alt": {
+        "en": "Perspective diagram of mutually perpendicular electric and magnetic fields and direction of propagation.",
+        "fa": "نمای پرسپکتیو میدان‌های الکتریکی، مغناطیسی و جهت انتشار که بر یکدیگر عمودند."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "cavity-transmission": {
+      "file": "cavity-transmission.webp",
+      "alt": {
+        "en": "Analytic transmission peaks of an ideal Fabry–Pérot resonator.",
+        "fa": "قله‌های تحلیلی عبور از تشدیدگر ایده‌آل فابری–پرو."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "dispersion-slopes": {
+      "file": "dispersion-slopes.webp",
+      "alt": {
+        "en": "A quadratic dispersion curve with its phase and group slopes at one wavenumber.",
+        "fa": "منحنی پاشندگی درجهٔ دوم با شیب‌های متناظر فاز و گروه در یک عدد موج."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "energy-paths": {
+      "file": "energy-paths.webp",
+      "alt": {
+        "en": "Schematic of incident, reflected, transmitted and scattered waves at a material layer.",
+        "fa": "طرح موج‌های فرودی، بازتابی، عبوری و پراکنده در یک لایهٔ ماده."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "evanescent-decay": {
+      "file": "evanescent-decay.webp",
+      "alt": {
+        "en": "Exponential field decay normal to an interface.",
+        "fa": "کاهش نمایی میدان در راستای عمود بر فصل مشترک."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "optical-interface": {
+      "file": "optical-interface.webp",
+      "alt": {
+        "en": "Optical interface showing total reflection and field penetration into the sensing medium.",
+        "fa": "فصل مشترک نوری با بازتاب کلی و نفوذ میدان به محیط حسگر."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "oct-principle": {
+      "file": "oct-principle.webp",
+      "alt": {
+        "en": "Schematic optical backscatter from layers at different depths in an OCT measurement.",
+        "fa": "طرح پس‌پراکندگی نوری لایه‌های واقع در عمق‌های متفاوت در اندازه‌گیری OCT."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "action-potential": {
+      "file": "action-potential.webp",
+      "alt": {
+        "en": "Illustrative membrane-voltage trace with a rapid upstroke and repolarization.",
+        "fa": "ردّ نمونهٔ ولتاژ غشا با افزایش سریع و قطبش مجدد."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "shear-propagation": {
+      "file": "shear-propagation.webp",
+      "alt": {
+        "en": "Illustrative transverse shear displacement propagating across layers.",
+        "fa": "نمای شماتیک انتشار جابه‌جایی برشی عرضی در امتداد لایه‌ها."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "eeg-illustration": {
+      "file": "eeg-illustration.webp",
+      "alt": {
+        "en": "Synthetic oscillatory trace illustrating rhythmic electrical recording.",
+        "fa": "ردّ نوسانی مصنوعی برای نمایش مفهوم ثبت الکتریکی ریتم‌دار."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "cable-attenuation": {
+      "file": "cable-attenuation.webp",
+      "alt": {
+        "en": "Two idealized passive voltage-decay profiles at different cable length constants.",
+        "fa": "دو پروفایل ایده‌آل افت غیرفعال ولتاژ با ثابت‌های طول متفاوت کابل."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "echo-signal": {
+      "file": "echo-signal.webp",
+      "alt": {
+        "en": "Synthetic A-scan trace with the transmit pulse and a later reflected echo.",
+        "fa": "ردّ مصنوعی اسکن A با تپ گسیل‌شده و پژواک دیرتر."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "pulse-echo-path": {
+      "file": "pulse-echo-path.webp",
+      "alt": {
+        "en": "A schematic transducer and reflector with incident and returning ultrasound paths.",
+        "fa": "طرح مبدل و بازتابنده با مسیر رفت و برگشت موج فراصوت."
+      },
+      "width": 1100,
+      "height": 441
+    },
+    "air-column": {
+      "file": "air-column.webp",
+      "alt": {
+        "en": "Two displacement modes for an ideal air column closed at one end.",
+        "fa": "دو مد جابه‌جایی برای ستون هوای ایده‌آل با یک انتهای بسته."
+      },
+      "width": 1100,
+      "height": 565
+    },
+    "water-ripples": {
+      "file": "water-ripples.webp",
+      "alt": {
+        "en": "Photograph of ripples generated by a drop of water.",
+        "fa": "عکس موجک‌های ایجادشده با افتادن قطرهٔ آب."
+      },
+      "width": 825,
+      "height": 1100,
+      "credit": "Saral Shots · Circular waves (resized, WebP)",
+      "source": "https://commons.wikimedia.org/wiki/File:Circular_waves.jpg",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "rabbit-optical-mapping": {
+      "file": "rabbit-optical-mapping.webp",
+      "alt": {
+        "en": "Rabbit cardiac activation sequence and isochronal maps from the RHYTHM study, Figure 5.",
+        "fa": "توالی فعال‌شدن قلب خرگوش و نقشه‌های هم‌زمانی از مطالعهٔ RHYTHM، شکل ۵."
+      },
+      "width": 660,
+      "height": 687,
+      "credit": "Christopher Gloschat et al. · RHYTHM, Fig. 5 (resized, WebP)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811559/#Fig5",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "calcium-figure": {
+      "file": "calcium-figure.jpg",
+      "alt": {
+        "en": "Published fluorescence panels and quantitative traces of a propagating calcium signal in zebrafish tissue.",
+        "fa": "پنل‌های فلورسانس منتشرشده و نمودارهای کمی سیگنال کلسیم منتشرشونده در بافت گورخرماهی."
+      },
+      "width": 738,
+      "height": 672,
+      "credit": "Sohei Yamada et al. · Nature Communications 16, 9887, Fig. 1 (publisher image, unmodified)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12623941/#Fig1",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    },
+    "cable-theory": {
+      "file": "cable-theory.webp",
+      "alt": {
+        "en": "Equivalent resistive-capacitive circuit for adjacent sections of a neuronal membrane.",
+        "fa": "مدار معادل مقاومتی‌ـ‌خازنی برای قسمت‌های مجاور غشای نورون."
+      },
+      "width": 1152,
+      "height": 864,
+      "credit": "Smedlib, based on work by Michael Klausen · Cable theory neuron RC circuit (rendered to WebP)",
+      "source": "https://commons.wikimedia.org/wiki/File:Cable_theory_Neuron_RC_circuit.svg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "fetal-ultrasound": {
+      "file": "fetal-ultrasound.jpg",
+      "alt": {
+        "en": "Published three-dimensional fetal ultrasound image by Biagio Azzarelli.",
+        "fa": "تصویر سه‌بعدی فراصوت جنین از بیاجو آتزارلی."
+      },
+      "width": 231,
+      "height": 294,
+      "credit": "Biagio Azzarelli · Ultrasound image of a fetus (Commons version, unmodified)",
+      "source": "https://commons.wikimedia.org/wiki/File:Ultrasound_image_of_a_fetus.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  }
+}

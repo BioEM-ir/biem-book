@@ -1,0 +1,167 @@
+.wave-lesson {
+  container-type: inline-size;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wave-lesson :is(.course-name,.course-meta,.review) { color: var(--muted); font: .9rem/1.6 var(--sans); }
+.wave-lesson :is(.course-meta,.review) { display: flex; flex-wrap: wrap; gap: .3rem .85rem; }
+.wave-lesson .export { color: var(--muted); font-size: .86rem; }
+.wave-lesson h2[data-section] { border-block-start: 1px solid var(--line); padding-block-start: 1.15rem; }
+.wave-lesson :is(ul,ol) { padding-inline-start: 1.55em; }
+.wave-lesson .equation-index { margin-block: 0 1.35rem; }
+.wave-lesson .equation-index li { margin-block: .22rem; font-size: .88rem; }
+.wave-lesson .equation-index li a { margin-inline: .14rem; }
+.wave-lesson .wave-equation {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) 3.2rem;
+  align-items: center;
+  margin-block: .9rem;
+  scroll-margin-block-start: .65rem;
+}
+.wave-lesson .math-display { grid-column: 2; min-width: 0; overflow-x: auto; }
+.wave-lesson .math-display > .katex-display { margin: 0; }
+.wave-lesson .math-display .katex { font-size: 1.21rem; }
+.wave-lesson .math-inline .katex { font-size: 1.2342rem; }
+.wave-lesson .equation-number {
+  justify-self: end;
+  font: .89rem/1.4 var(--reading-font, var(--serif));
+  white-space: nowrap;
+}
+.wave-lesson :is([data-math],canvas,pre,code,input[type="range"],.equation-number,.metric strong,output) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.wave-lesson .lecture-equation .wave-equation { margin-block: .35rem 0; }
+.wave-lesson td .wave-equation { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+.wave-lesson td .math-display { grid-column: 1; }
+.wave-lesson h3.lecture-callout-label { margin-block: 0 .45rem; color: var(--lecture-label-ink); }
+.wave-lesson p:has(> .wave-equation) { max-width: none; }
+[data-mode="lecture"] .wave-lesson .math-display .katex { font-size: 1.45rem; }
+
+.wave-lesson :is(.gallery,.card-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.wave-lesson .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.wave-lesson .media { min-width: 0; margin-block: .5rem; }
+.wave-lesson .media a { display: block; }
+.wave-lesson .wave-visual-credit span { display: block; margin-block-start: .2rem; }
+.wave-lesson .media img {
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  border-radius: 9px;
+  object-fit: contain;
+  background: var(--soft);
+}
+.wave-lesson .gallery img, .wave-lesson .card-grid img { aspect-ratio: 4 / 3; }
+.wave-lesson .resource .media img { max-height: 240px; }
+.wave-lesson .src-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  background: var(--soft);
+  border-radius: 30px;
+  padding: .18rem .5rem;
+  color: var(--muted);
+  font: .77rem/1.4 var(--sans);
+}
+.wave-lesson .src-cite img { width: 16px; height: 16px; margin: 0; }
+.wave-lesson .table-wrap { border: 1px solid var(--line); border-radius: 9px; }
+
+.wave-lesson :is(.lab,.exam,.progress-card,.resource,.question) {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: clamp(.8rem, 2.4vw, 1.35rem);
+  margin-block: .85rem 1rem;
+}
+.wave-lesson :is(.lab,.exam,.progress-card) { background: var(--canvas); }
+.wave-lesson :is(.lab,.exam,.progress-card,.resource) > :first-child { margin-block-start: 0; }
+.wave-lesson .card-grid > .resource { margin: 0; }
+.wave-lesson .resource a + a { margin-inline-start: .35rem; }
+.wave-lesson :is(.plot-panel,.diagram) {
+  margin-block: .65rem;
+  overflow: hidden;
+  color: #17273a;
+  background: #fdfefe;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.wave-lesson .plot-title { margin: 0; padding: .6rem .8rem 0; font: 680 .86rem/1.45 var(--sans); text-align: start; }
+.wave-lesson .plot { display: block; width: 100%; height: auto; min-height: 115px; }
+.wave-lesson .diagram figcaption { color: #475b70; padding: .3rem .75rem .7rem; text-align: center; }
+.wave-lesson .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .9rem;
+  color: #475b70;
+  padding: .2rem .75rem .6rem;
+  font: .8rem/1.45 var(--sans);
+}
+.wave-lesson .legend span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: .9em;
+  margin-inline-end: .38em;
+  border-block-start: 3px solid var(--legend);
+}
+.wave-lesson :is(.controls,.metrics,.concept-map) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: .55rem;
+  margin-block: .75rem;
+}
+.wave-lesson :is(.control,.metric,.concept-map > div) {
+  min-width: 0;
+  padding: .55rem .7rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.wave-lesson .control label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .18rem .35rem; }
+.wave-lesson .control, .wave-lesson .metric { font: .85rem/1.55 var(--sans); }
+.wave-lesson :is(.metric span,.concept-map strong) { display: block; }
+.wave-lesson .metric strong { font-size: 1.14rem; }
+.wave-lesson :is(.metric strong,output) { font-variant-numeric: tabular-nums; }
+.wave-lesson .segment, .wave-lesson .next-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .55rem; }
+.wave-lesson .segment { align-items: baseline; }
+.wave-lesson input[type="range"] { width: 100%; display: block; margin-inline: 0; }
+.wave-lesson :is(input,progress) { accent-color: var(--teal); }
+.wave-lesson progress { display: block; width: 100%; margin-block: .55rem; }
+.wave-lesson :is(button,.file-link) {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: .4rem .65rem;
+  color: var(--heading);
+  background: var(--surface);
+  font: 630 .85rem/1.35 var(--sans);
+}
+.wave-lesson :is(button,.file-link):hover,
+.wave-lesson button[aria-pressed="true"] { border-color: var(--teal); background: var(--soft); }
+.wave-lesson :is(.option,.check) { display: flex; align-items: baseline; gap: .4rem; padding-block: .25rem; cursor: pointer; }
+.wave-lesson :is(.option,.check) input { flex: 0 0 auto; }
+.wave-lesson :is(.option,.check,.question legend) { font: .93rem/1.55 var(--sans); }
+.wave-lesson :is(.annotation,.feedback,.units) { font: .85rem/1.6 var(--sans); color: var(--muted); }
+.wave-lesson .feedback.correct { color: var(--accent); }
+.wave-lesson .feedback.incorrect { color: var(--lecture-caution); }
+.wave-lesson .exam-score { font-weight: 700; }
+.wave-lesson #next-prompt { width: 100%; min-width: 0; padding: .45rem .65rem; }
+.wave-lesson .solution > summary { color: var(--lecture-example); }
+
+@container (max-width: 390px) {
+  .wave-lesson .wave-equation { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .wave-lesson .math-display { grid-column: 1; }
+  .wave-lesson .gallery { grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); }
+}
+@media print {
+  .wave-lesson :is(.lab,.resource,figure) { break-inside: avoid; }
+}

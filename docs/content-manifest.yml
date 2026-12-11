@@ -9,3 +9,12 @@ lessons:
     assets:
       - imports/lesson-1-1/image-inventory.csv
       - preview/lesson-1-1/media.json
+  - lesson_id: '1.2'
+    source: Bioelectromagnetics_Lesson_1.2.html
+    source_sha256: 740a5268421bcce090b5ed61734acd52fdcdd9e8cbd30a7bed4a55583a197507
+    book_file: chapters/01-electromagnetics/what-is-a-wave.md
+    status: published
+    review: The owner authorized publication after completion. The bilingual edition preserves the formulas and interactive models. The figure inventory documents reproduced sources and original illustrations.
+    assets:
+      - imports/lesson-1-2/image-inventory.csv
+      - preview/lesson-1-2/media.json

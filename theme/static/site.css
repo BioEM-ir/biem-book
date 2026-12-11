@@ -3,31 +3,51 @@
 @import url("fonts/source-serif-4/wght-italic.css");
 @import url("fonts/jetbrains-mono/index.css");
 @import url("fonts/vazirmatn/index.css");
+@import url("fonts/playpen-sans-arabic/index.css");
+
+@font-face {
+  font-family: "BioEM Roman";
+  src: url("katex/fonts/KaTeX_Main-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BioEM Roman";
+  src: url("katex/fonts/KaTeX_Main-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BioEM Roman";
+  src: url("katex/fonts/KaTeX_Main-Bold.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
-  --canvas: #f3f7f9;
+  --canvas: #f6f7fa;
   --surface: #fff;
-  --soft: #eaf3f5;
-  --hero: #e8f3f4;
-  --heading: #163447;
-  --ink: #182a33;
-  --muted: #45616c;
-  --line: #c9dade;
-  --teal: #087e8b;
-  --accent: #066a73;
+  --soft: #edf2f8;
+  --hero: #edf3fa;
+  --heading: #003262;
+  --ink: #333;
+  --muted: #53606c;
+  --line: #d7dfe8;
+  --teal: #285d84;
+  --accent: #003262;
   --on-teal: #fff;
   --science-blue: #246bce;
   --biological-teal: #0d9488;
   --interaction-violet: #7865b3;
   --warm: #bca87c;
-  --lecture-example: #8d550a;
-  --lecture-example-fill: #faf1df;
-  --lecture-caution: #a4352e;
-  --lecture-caution-fill: #fae9e7;
-  --lecture-equation: #17273a;
-  --lecture-equation-fill: #e3f3f5;
-  --lecture-label-ink: #fff;
+  --lecture-example: #3b7ea1;
+  --lecture-example-fill: #f4f7fb;
+  --lecture-caution: #d9661f;
+  --lecture-caution-fill: #fff5ec;
+  --lecture-equation: #fdb515;
+  --lecture-equation-fill: #fff5e0;
+  --lecture-label-ink: #003262;
   --plot-blue: #244fab;
   --plot-brick: #b74134;
   --plot-ochre: #966000;
@@ -35,7 +55,7 @@
   --plot-axis: #475b70;
   --plot-grid: #d7e1eb;
   --drawer-shadow: #142a3760;
-  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --serif: "BioEM Roman", "Source Serif 4 Variable", Georgia, serif;
   --sans: "Inter Variable", system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", Consolas, monospace;
   --radius: 14px;
@@ -57,13 +77,13 @@
   --biological-teal: #68d8c9;
   --interaction-violet: #c6b5fb;
   --warm: #dcc699;
-  --lecture-example: #f0c172;
-  --lecture-example-fill: #392d1e;
-  --lecture-caution: #ffa9a0;
-  --lecture-caution-fill: #3b2627;
-  --lecture-equation: #a9d8ee;
-  --lecture-equation-fill: #19333d;
-  --lecture-label-ink: #16212b;
+  --lecture-example: #75b1d5;
+  --lecture-example-fill: #1a303e;
+  --lecture-caution: #ff9a61;
+  --lecture-caution-fill: #3a2a25;
+  --lecture-equation: #f7c96a;
+  --lecture-equation-fill: #362d22;
+  --lecture-label-ink: #edf5f5;
   --plot-blue: #92b6ff;
   --plot-brick: #ff9a8b;
   --plot-ochre: #f6c971;
@@ -91,7 +111,8 @@ svg { flex-shrink: 0; }
 [lang="fa"] { font-family: "Vazirmatn Variable", Tahoma, sans-serif; }
 :root[lang="fa"] {
   --sans: "Vazirmatn Variable", Tahoma, sans-serif;
-  --serif: "Vazirmatn Variable", Tahoma, sans-serif;
+  --serif: "Playpen Sans Arabic Variable", var(--sans);
+  --reading-font: var(--sans);
 }
 [dir="rtl"] { text-align: start; }
 .language-switch {
@@ -272,9 +293,18 @@ kbd { font-family: var(--mono); font-size: .72em; background: var(--soft); borde
 .breadcrumb > :not(:first-child)::before { content: "/"; padding-inline-end: .55rem; color: var(--muted); }
 .demo-meta { margin-block-start: .5rem; color: var(--muted); font-size: .83rem; }
 .document-actions { margin-block-start: .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; font-size: .8rem; }
-.myst-content { font: 1.16rem/1.7 var(--serif); overflow-wrap: break-word; }
+.myst-content { font: 1.16rem/1.7 var(--reading-font, var(--serif)); overflow-wrap: break-word; }
+:root[lang="en"] .myst-content { font-size: 1.125rem; }
 .myst-content p, .myst-content > ul, .myst-content > ol { max-width: 74ch; }
-.myst-content p { margin-block: .85em; }
+.myst-content p {
+  margin-block: .85em;
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+}
+:root[lang="fa"] :is(.document-header h1,.myst-content h2,.myst-content h3,.myst-content h4) {
+  letter-spacing: normal;
+}
 .myst-content :is(h2,h3,h4) { margin-block: 1.65rem .6rem; letter-spacing: -.028em; }
 .myst-content h2, .lesson-list h2 { font-size: clamp(1.45rem, 2.5vw, 2.22rem); }
 .myst-content h3 { font-size: 1.47rem; }
@@ -287,7 +317,10 @@ kbd { font-family: var(--mono); font-size: .72em; background: var(--soft); borde
 .myst-content .figure-number { margin-inline-end: .25em; font-weight: 640; }
 .myst-content pre { overflow: auto; background: var(--soft); border: 1px solid var(--line); padding: .75rem; border-radius: 7px; }
 .myst-content code { font: .88em/1.55 var(--mono); }
-.myst-content .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .2rem; }
+.myst-content .katex-display {
+  max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .2rem;
+  text-align-last: auto; hyphens: none;
+}
 .display-equation { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; }
 .myst-content .table-scroll { overflow-x: auto; margin-block: 1.1rem; }
 .myst-content table { border-collapse: collapse; width: 100%; min-width: 330px; font: .87rem/1.45 var(--sans); }
@@ -315,9 +348,9 @@ kbd { font-family: var(--mono); font-size: .72em; background: var(--soft); borde
   display: inline-flex;
   align-items: center;
   margin-block-end: .45rem;
-  padding: .2rem .55rem;
+  padding: 0;
   border-radius: 4px;
-  background: var(--lecture-accent);
+  background: transparent;
   color: var(--lecture-label-ink);
   font: 700 .77rem/1.4 var(--sans);
 }

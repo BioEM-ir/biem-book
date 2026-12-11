@@ -16,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from locale_fa import FA
-from published_lesson import ROUTE as IMPORTED_LESSON_ROUTE, install_lesson
+from published_lesson import ROUTE as IMPORTED_LESSON_ROUTE, WAVE_ROUTE, install_lesson, install_wave_lesson
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -291,8 +291,9 @@ def build_shell(base, repository):
     for page in pages:
         lang = page["lang"]
         context = locale_context(page, url)
-        if page["relative"] == IMPORTED_LESSON_ROUTE and page["status"] == "published":
-            lesson = install_lesson(ROOT, static, url, lang)
+        importer = {IMPORTED_LESSON_ROUTE: install_lesson, WAVE_ROUTE: install_wave_lesson}.get(page["relative"])
+        if importer and page["status"] == "published":
+            lesson = importer(ROOT, static, url, lang)
             styles, prose = lesson.pop("styles"), lesson.pop("search")
             page.update(lesson)
         else:

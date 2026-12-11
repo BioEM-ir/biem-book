@@ -1,0 +1,462 @@
+[
+  [
+    "wave-heading-1",
+    "Lesson 1.2 — What is a wave?",
+    2
+  ],
+  [
+    "wave-heading-2",
+    "Learning objectives",
+    2
+  ],
+  [
+    "section-1",
+    "1. Physical intuition — What is a wave?",
+    2
+  ],
+  [
+    "wave-heading-4",
+    "1.1 Fields versus oscillations versus waves",
+    3
+  ],
+  [
+    "wave-heading-5",
+    "1.2 Does the material itself move?",
+    3
+  ],
+  [
+    "section-2",
+    "2. How does a wave originate?",
+    2
+  ],
+  [
+    "wave-heading-7",
+    "2.1 From a single oscillator to a continuous medium",
+    3
+  ],
+  [
+    "wave-heading-8",
+    "2.2 Academic visual resources",
+    3
+  ],
+  [
+    "section-3",
+    "3. Transverse and longitudinal waves",
+    2
+  ],
+  [
+    "wave-heading-10",
+    "3.1 Transverse waves — امواج عرضی",
+    3
+  ],
+  [
+    "wave-heading-11",
+    "3.2 Longitudinal waves — امواج طولی",
+    3
+  ],
+  [
+    "wave-heading-12",
+    "Interactive laboratory I — Particle motion and wave motion",
+    2
+  ],
+  [
+    "wave-heading-13",
+    "Transverse and longitudinal wave explorer",
+    3
+  ],
+  [
+    "wave-heading-14",
+    "Laboratory investigation",
+    3
+  ],
+  [
+    "section-4",
+    "4. Mathematical derivation of the wave equation",
+    2
+  ],
+  [
+    "wave-heading-16",
+    "4.1 Discrete chain of coupled oscillators",
+    3
+  ],
+  [
+    "wave-heading-17",
+    "4.2 Continuous limit",
+    3
+  ],
+  [
+    "wave-heading-18",
+    "4.3 Physical interpretation",
+    3
+  ],
+  [
+    "wave-heading-19",
+    "4.4 Generalization to three dimensions",
+    3
+  ],
+  [
+    "wave-heading-20",
+    "4.5 What determines the wave speed?",
+    3
+  ],
+  [
+    "section-5",
+    "5. Solutions of the wave equation",
+    2
+  ],
+  [
+    "wave-heading-22",
+    "5.1 D'Alembert's travelling-wave solution",
+    3
+  ],
+  [
+    "wave-heading-23",
+    "5.2 Verifying the solution mathematically",
+    3
+  ],
+  [
+    "wave-heading-24",
+    "5.3 Sinusoidal travelling waves",
+    3
+  ],
+  [
+    "wave-heading-25",
+    "Interactive laboratory II — Travelling wave explorer",
+    2
+  ],
+  [
+    "wave-heading-26",
+    "Travelling wave simulator",
+    3
+  ],
+  [
+    "wave-heading-27",
+    "What you should investigate",
+    3
+  ],
+  [
+    "section-6",
+    "6. Superposition, interference and standing waves",
+    2
+  ],
+  [
+    "wave-heading-29",
+    "6.1 Principle of superposition",
+    3
+  ],
+  [
+    "wave-heading-30",
+    "6.2 Constructive and destructive interference",
+    3
+  ],
+  [
+    "wave-heading-31",
+    "6.3 Standing waves",
+    3
+  ],
+  [
+    "wave-heading-32",
+    "Interactive laboratory III — Resonance and standing waves",
+    2
+  ],
+  [
+    "wave-heading-33",
+    "Standing wave and normal mode laboratory",
+    3
+  ],
+  [
+    "wave-heading-34",
+    "6.4 Boundary conditions and quantization of modes",
+    3
+  ],
+  [
+    "wave-heading-35",
+    "Academic visual resources",
+    3
+  ],
+  [
+    "section-7",
+    "7. Electromagnetic waves from Maxwell's equations",
+    2
+  ],
+  [
+    "wave-heading-37",
+    "7.1 Prerequisite review",
+    3
+  ],
+  [
+    "wave-heading-38",
+    "7.2 Derivation of the electric-field wave equation",
+    3
+  ],
+  [
+    "wave-heading-39",
+    "7.3 Plane electromagnetic waves",
+    3
+  ],
+  [
+    "wave-heading-40",
+    "Interactive laboratory IV — Electromagnetic plane wave",
+    2
+  ],
+  [
+    "wave-heading-41",
+    "Three-dimensional electromagnetic wave explorer",
+    3
+  ],
+  [
+    "wave-heading-42",
+    "Academic lecture",
+    3
+  ],
+  [
+    "section-8",
+    "8. Wave packets, phase velocity and group velocity",
+    2
+  ],
+  [
+    "wave-heading-44",
+    "8.1 Fourier representation",
+    3
+  ],
+  [
+    "wave-heading-45",
+    "8.2 Phase velocity",
+    3
+  ],
+  [
+    "wave-heading-46",
+    "8.3 Group velocity",
+    3
+  ],
+  [
+    "wave-heading-47",
+    "8.4 Dispersion",
+    3
+  ],
+  [
+    "wave-heading-48",
+    "Interactive laboratory V — Dispersion and wave-packet propagation",
+    2
+  ],
+  [
+    "wave-heading-49",
+    "Phase and group velocity laboratory",
+    3
+  ],
+  [
+    "wave-heading-50",
+    "8.5 Connection to photonics",
+    3
+  ],
+  [
+    "wave-heading-51",
+    "Academic visual resources",
+    3
+  ],
+  [
+    "section-9",
+    "9. Energy and momentum transport by waves",
+    2
+  ],
+  [
+    "wave-heading-53",
+    "9.1 Energy in a mechanical wave",
+    3
+  ],
+  [
+    "wave-heading-54",
+    "9.2 Energy in electromagnetic waves",
+    3
+  ],
+  [
+    "wave-heading-55",
+    "9.3 Interactive energy experiment",
+    3
+  ],
+  [
+    "wave-heading-56",
+    "Electric field, intensity and dissipation",
+    3
+  ],
+  [
+    "section-10",
+    "10. Not every field is a freely propagating wave",
+    2
+  ],
+  [
+    "wave-heading-58",
+    "10.1 Propagating waves",
+    3
+  ],
+  [
+    "wave-heading-59",
+    "10.2 Attenuated propagating waves",
+    3
+  ],
+  [
+    "wave-heading-60",
+    "10.3 Evanescent fields",
+    3
+  ],
+  [
+    "wave-heading-61",
+    "10.4 Diffusive fields",
+    3
+  ],
+  [
+    "wave-heading-62",
+    "Interactive laboratory VI — Wave propagation versus diffusion",
+    2
+  ],
+  [
+    "wave-heading-63",
+    "Comparing propagation and diffusion",
+    3
+  ],
+  [
+    "wave-heading-64",
+    "10.5 The electromagnetic diffusion regime",
+    3
+  ],
+  [
+    "section-11",
+    "11. Waves in biological systems",
+    2
+  ],
+  [
+    "wave-heading-66",
+    "11.1 Are brain waves electromagnetic waves?",
+    3
+  ],
+  [
+    "wave-heading-67",
+    "11.2 A preview of the biological cable equation",
+    3
+  ],
+  [
+    "section-12",
+    "12. Biomedical example — How does ultrasound imaging work?",
+    2
+  ],
+  [
+    "wave-heading-69",
+    "12.1 Determining the depth of a reflecting structure",
+    3
+  ],
+  [
+    "wave-heading-70",
+    "Interactive laboratory VII — Virtual ultrasound A-scan",
+    3
+  ],
+  [
+    "wave-heading-71",
+    "Ultrasound pulse-echo experiment",
+    3
+  ],
+  [
+    "wave-heading-72",
+    "Worked example",
+    3
+  ],
+  [
+    "wave-heading-73",
+    "Authentic biomedical resources",
+    3
+  ],
+  [
+    "section-13",
+    "13. Computational laboratory — From discrete oscillators to continuous waves",
+    2
+  ],
+  [
+    "wave-heading-75",
+    "Python numerical experiment",
+    3
+  ],
+  [
+    "wave-heading-76",
+    "Computational assignment",
+    3
+  ],
+  [
+    "section-14",
+    "14. Academic resources — Complete study collection",
+    2
+  ],
+  [
+    "section-15",
+    "15. Knowledge assessment",
+    2
+  ],
+  [
+    "wave-heading-79",
+    "Lesson 1.2 — Interactive examination",
+    3
+  ],
+  [
+    "section-16",
+    "16. Advanced mathematical homework",
+    2
+  ],
+  [
+    "wave-heading-81",
+    "Problem 1 — Verification of a wave equation solution",
+    3
+  ],
+  [
+    "wave-heading-82",
+    "Problem 2 — Dispersion in a discrete lattice",
+    3
+  ],
+  [
+    "wave-heading-83",
+    "Visual interpretation of Problem 2",
+    3
+  ],
+  [
+    "wave-heading-84",
+    "Problem 3 — Electromagnetic wavelength in tissue",
+    3
+  ],
+  [
+    "wave-heading-85",
+    "Problem 4 — Optical group velocity",
+    3
+  ],
+  [
+    "wave-heading-86",
+    "Problem 5 — Wave or diffusion regime?",
+    3
+  ],
+  [
+    "wave-heading-87",
+    "Interactive extension — Conduction versus displacement current",
+    3
+  ],
+  [
+    "section-17",
+    "17. Lesson summary",
+    2
+  ],
+  [
+    "wave-heading-89",
+    "Essential equations to retain",
+    3
+  ],
+  [
+    "section-18",
+    "18. Lesson completion checklist",
+    2
+  ],
+  [
+    "wave-heading-91",
+    "Lesson 1.2 progress",
+    3
+  ],
+  [
+    "wave-heading-92",
+    "Next lesson",
+    2
+  ]
+]

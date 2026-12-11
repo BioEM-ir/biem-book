@@ -1,6 +1,6 @@
 # BioEM Academy
 
-A bilingual Jupyter Book 2 companion to BioEM.ir. The book provides four chapter overviews, Lesson 1.1 in Persian and English, 26 planned lessons, and scaffolds for the atlas, laboratories, notebooks, assessments, glossary, and references. The course owner supplies and reviews each lesson before publication.
+A bilingual Jupyter Book 2 companion to BioEM.ir. The book provides four chapter overviews, Lessons 1.1 and 1.2 in Persian and English, 25 planned lessons, and scaffolds for the atlas, laboratories, notebooks, assessments, glossary, and references.
 
 The intended public site is [BioEM Academy](https://bioem-ir.github.io/biem-book/). The future link from BioEM.ir points to this project site.
 
@@ -37,6 +37,7 @@ The browser suite checks the home, chapter, lesson, atlas, and demo routes, inde
 - [Architecture and maintenance](docs/architecture.md)
 - [Content and image migration](docs/content-migration.md)
 - [Lesson 1.1 import and equation conventions](docs/lesson-1-1-import.md)
+- [Lesson 1.2 source and visual provenance](docs/lesson-1-2-import.md)
 - [Lecture colors and diagrams](docs/lecture-style.md)
 - [Pages deployment and recovery](docs/deployment.md)
 - [Third-party type and math assets](theme/static/THIRD_PARTY.md)

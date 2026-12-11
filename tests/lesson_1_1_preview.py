@@ -166,9 +166,9 @@ def check_lecture_colors(page):
         colors = callout.evaluate("""callout => {
             const box = getComputedStyle(callout);
             const label = getComputedStyle(callout.firstElementChild);
-            return [box.backgroundColor, box.borderInlineStartColor, label.backgroundColor];
+            return [box.backgroundColor, box.borderInlineStartColor, label.color];
         }""")
-        assert colors[0] != colors[1] and colors[1] == colors[2], (kind, colors)
+        assert colors[0] != colors[1] and colors[0] != colors[2], (kind, colors)
         results.append(colors[0])
     assert len(set(results)) == 3, results
     return results

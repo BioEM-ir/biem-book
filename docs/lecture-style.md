@@ -1,12 +1,12 @@
 # Lecture colors and figures
 
-The lecture palette adapts the amber, brick and navy accents from the Open-Photonics tutorial to BioEM's existing reader and dark theme. Use labeled callouts at points where readers need to recognize the role of the content at a glance. [Open-Photonics materials chapter](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch4/)
+The palette pairs navy text and links with blue example rules, orange cautions and gold key results. Use the book's justified paragraph style in both languages. English lesson prose and headings use KaTeX Main for the LaTeX-style Roman face, with Source Serif 4 as fallback. Persian prose uses Vazirmatn and headings use Playpen Sans Arabic. [Superconducting Quantum Circuits chapter](https://asipahigil.github.io/superconducting-quantum-circuits/notes/ch01-transmission-lines/) · [Metasurfaces book](https://metasurface-ir.github.io/metasurfaces-book/fa/)
 
 | Lecture element | Light accent | Light fill | MyST class or directive |
 | --- | --- | --- | --- |
-| Worked example with assumptions and calculations | Amber `#8d550a` | Cream `#faf1df` | `lecture-example` on an admonition |
-| Caution about an assumption, interpretation or exception | Brick `#a4352e` | Rose `#fae9e7` | `{caution}` or `{warning}` |
-| Equation that the reader should be able to find again | Navy `#17273a` | Pale cyan `#e3f3f5` | `lecture-equation` on an admonition |
+| Worked example with assumptions and calculations | Blue `#3b7ea1` | Pale blue `#f4f7fb` | `lecture-example` on an admonition |
+| Caution about an assumption, interpretation or exception | Orange `#d9661f` | Warm white `#fff5ec` | `{caution}` or `{warning}` |
+| Equation that the reader should be able to find again | Gold `#fdb515` | Pale gold `#fff5e0` | `lecture-equation` on an admonition |
 
 Use the shared styles in [site.css](../theme/static/site.css). The theme supplies the dark values automatically. Keep callout titles short, use the logical start edge for the colored rule, and allow labels and math to wrap or scroll at phone widths. Leave routine display equations in the main reading flow.
 

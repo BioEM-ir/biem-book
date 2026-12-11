@@ -339,14 +339,13 @@ async function mountReadingProgress() {
 
 root.dataset.enhanced = "";
 const language = document.querySelector(".language-switch");
-if (document.body.dataset.status === "published" && /^#(?:eq-1-1-|lesson-section-)/.test(location.hash)) {
-  language.hash = location.hash;
+function syncLanguageAnchor() {
+  if (document.body.dataset.status !== "published") return;
+  const fragment = location.hash.slice(1);
+  language.hash = document.getElementById(fragment)?.closest("article") ? location.hash : "";
 }
-window.addEventListener("hashchange", () => {
-  if (document.body.dataset.status === "published") {
-    language.hash = /^#(?:eq-1-1-|lesson-section-)/.test(location.hash) ? location.hash : "";
-  }
-});
+syncLanguageAnchor();
+window.addEventListener("hashchange", syncLanguageAnchor);
 mountTheme();
 mountSearch();
 const fieldPreview = document.querySelector("[data-field-preview]");

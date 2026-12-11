@@ -21,7 +21,7 @@ from serve import create_server
 AXE_VERSION = "4.14.1"
 AXE_SHA512 = "FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="
 CHAPTER = "chapters/electromagnetics/"
-LESSON = f"{CHAPTER}what-is-a-wave/"
+LESSON = f"{CHAPTER}wave-properties/"
 DEMO = "development-demo/"
 
 
@@ -94,7 +94,7 @@ def desktop(browser, origin, args, axe):
     expect(field).to_be_hidden()
     page.reload()
     ready(page)
-    assert page.evaluate("""() => ['Inter Variable', 'Source Serif 4 Variable'].every(
+    assert page.evaluate("""() => ['Inter Variable', 'BioEM Roman'].every(
         family => [...document.fonts].some(face => face.family.replaceAll('"', '') === family && face.status === 'loaded')
     )""")
     audit(page, "homepage light", axe)
@@ -108,15 +108,15 @@ def desktop(browser, origin, args, axe):
     expect(page.get_by_role("dialog")).to_be_visible()
     query = page.get_by_role("searchbox")
     expect(query).to_be_focused()
-    query.fill("what is a wave")
-    match = page.get_by_role("link", name="What is a wave? Lesson 1.2 · Planned", exact=True)
+    query.fill("frequency amplitude wave properties")
+    match = page.get_by_role("link", name="Frequency, amplitude and wave properties Lesson 1.3 · Planned", exact=True)
     expect(match).to_be_visible()
     audit(page, "search dialog", axe)
     page.keyboard.press("ArrowDown")
     expect(match).to_be_focused()
     page.keyboard.press("Enter")
     expect(page).to_have_url(f"{origin}{LESSON}")
-    expect(page.get_by_role("heading", level=1)).to_have_text("What is a wave?")
+    expect(page.get_by_role("heading", level=1)).to_have_text("Frequency, amplitude and wave properties")
     expect(page.locator("article")).to_contain_text("awaiting approved content")
     expect(page.locator("[data-mark-read]")).to_have_count(0)
     page.reload()
