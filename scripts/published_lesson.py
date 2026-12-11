@@ -18,6 +18,17 @@ ASSET_TOKEN = "__BIOEM_LESSON_1_1_ASSETS__/"
 WAVE_ROUTE = "chapters/electromagnetics/what-is-a-wave/"
 WAVE_IMPORT = Path("imports/lesson-1-2")
 WAVE_ASSET_TOKEN = "__BIOEM_LESSON_1_2_ASSETS__/"
+WAVE_ROUTES = {
+    WAVE_ROUTE: 2,
+    "chapters/electromagnetics/wave-properties/": 3,
+    "chapters/electromagnetics/electromagnetic-and-acoustic-waves/": 4,
+}
+WAVE_TITLES = {
+    2: ("What is a wave?", "موج چیست؟"),
+    3: ("Frequency, amplitude and wave properties", "بسامد، دامنه و ویژگی‌های موج"),
+    4: ("Electromagnetic and acoustic waves", "موج‌های الکترومغناطیسی و صوتی"),
+}
+ULTRASOUND_IMAGE = "fetal-ultrasound.jpg"
 
 
 def install_lesson(root, static, url, lang):
@@ -62,7 +73,7 @@ def _inline_styles(path):
     return "\n".join([*(_inline_styles(path.parent / match[1]) for match in imports.finditer(css)), rules])
 
 
-def _offline_wave(article, lang, destination, styles, runtime):
+def _offline_wave(article, lang, title, destination, styles, runtime):
     soup = BeautifulSoup(article, "html.parser")
     soup.select_one("#download-lesson").decompose()
     for node in soup.select("[src], [href]"):
@@ -71,44 +82,55 @@ def _offline_wave(article, lang, destination, styles, runtime):
             if value.startswith(WAVE_ASSET_TOKEN):
                 node[attribute] = _data_url(destination / value.removeprefix(WAVE_ASSET_TOKEN))
     direction = "rtl" if lang == "fa" else "ltr"
-    title = "موج چیست؟" if lang == "fa" else "What is a wave?"
     layout = ".document{width:min(980px,100%);margin:1rem auto}.wave-lesson{margin-block-start:1rem}"
     return (
         f'<!doctype html><html lang="{lang}" dir="{direction}" data-theme="light"><head>'
         f'<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{escape(title)} | BioEM Academy</title><style>{styles}\n{layout}</style></head>'
+        f'<title>{escape(title)} | BioEM Academy</title>'
+        f'<link rel="icon" href="{_data_url(destination / "citation.svg")}" type="image/svg+xml">'
+        f'<style>{styles}\n{layout}</style></head>'
         f'<body><main class="document"><article class="myst-content">{soup}</article></main>'
         f'<script>{runtime}</script></body></html>'
     )
 
 
-def install_wave_lesson(root, static, url, lang):
-    source = root / WAVE_IMPORT
-    library = root / "preview" / "lesson-1-2"
+def install_wave_lesson(root, static, url, lang, number=2):
+    name = f"lesson-1-{number}"
+    source = root / "imports" / name
+    library = root / "preview" / name
     katex = root / LIBRARY / "katex"
-    destination = static / "lesson-1-2"
-    asset_path = "_bioem/lesson-1-2/"
+    destination = static / name
+    asset_path = f"_bioem/{name}/"
     prefix = url(asset_path)
     katex_url = url(ASSET_PATH + "katex/")
     if not destination.exists():
         destination.mkdir()
         shutil.copytree(library / "media", destination / "media")
-        for name in ("image-inventory.csv", "lesson.mjs", "wave-equation-experiment.py"):
-            shutil.copyfile(source / name, destination / name)
-        shutil.copyfile(library / "lesson.css", destination / "lesson.css")
+        if number == 4:
+            shutil.copyfile(root / "preview" / "lesson-1-2" / "media" / ULTRASOUND_IMAGE,
+                            destination / "media" / ULTRASOUND_IMAGE)
+        for file in (source / "image-inventory.csv", source / "lesson.mjs", *source.glob("*.py")):
+            shutil.copyfile(file, destination / file.name)
         shutil.copyfile(static / "mark.svg", destination / "citation.svg")
-        styles = "\n".join(_inline_styles(path) for path in (katex / "katex.min.css", library / "lesson.css", static / "site.css"))
+        base_styles = root / "preview" / "lesson-1-2" / "lesson.css"
+        lesson_styles = base_styles if number == 2 else static / "compact-lesson.css"
+        shutil.copyfile(lesson_styles, destination / "lesson.css")
+        sources = [katex / "katex.min.css", base_styles, static / "site.css"]
+        if number != 2:
+            sources.append(lesson_styles)
+        styles = "\n".join(_inline_styles(path) for path in sources)
         runtime = (katex / "katex.min.js").read_text(encoding="utf-8") + "\n" + (source / "lesson.mjs").read_text(encoding="utf-8")
-        for edition, suffix in (("en", ""), ("fa", "-fa")):
+        for edition, suffix, title in zip(("en", "fa"), ("", "-fa"), WAVE_TITLES[number], strict=True):
             article = (source / f"article{suffix}.html").read_text(encoding="utf-8")
-            offline = _offline_wave(article, edition, destination, styles, runtime.replace("</script", r"<\/script"))
-            (destination / f"lesson-1-2-{edition}.html").write_text(offline, encoding="utf-8")
+            offline = _offline_wave(article, edition, title, destination, styles, runtime.replace("</script", r"<\/script"))
+            (destination / f"{name}-{edition}.html").write_text(offline, encoding="utf-8")
     suffix = "-fa" if lang == "fa" else ""
     return {
         "html": Markup((source / f"article{suffix}.html").read_text(encoding="utf-8").replace(WAVE_ASSET_TOKEN, prefix)),
         "outline": json.loads((source / f"outline{suffix}.json").read_text(encoding="utf-8")),
         "search": (source / f"search{suffix}.txt").read_text(encoding="utf-8"),
         "scripts": [(katex_url + "katex.min.js", False), (prefix + "lesson.mjs", True)],
-        "styles": [katex_url + "katex.min.css", prefix + "lesson.css"],
+        "styles": [katex_url + "katex.min.css", url("_bioem/lesson-1-2/lesson.css"),
+                   *([prefix + "lesson.css"] if number != 2 else [])],
         "asset_credit": prefix + "image-inventory.csv",
     }

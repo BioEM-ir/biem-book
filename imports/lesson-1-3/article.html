@@ -1,0 +1,428 @@
+<div class="wave-lesson compact-lesson" data-lesson="3"><details class="equation-index"><summary>Equation references</summary><ul><li>1. Anatomy of a harmonic wave  <a dir="ltr" href="#eq-1-3-1">(1.197)</a> <a dir="ltr" href="#eq-1-3-2">(1.198)</a> <a dir="ltr" href="#eq-1-3-3">(1.199)</a></li><li>2. Frequency and wavelength in different media  <a dir="ltr" href="#eq-1-3-4">(1.200)</a> <a dir="ltr" href="#eq-1-3-5">(1.201)</a></li><li>3. Amplitude, RMS, intensity and decibels  <a dir="ltr" href="#eq-1-3-6">(1.202)</a> <a dir="ltr" href="#eq-1-3-7">(1.203)</a> <a dir="ltr" href="#eq-1-3-8">(1.204)</a> <a dir="ltr" href="#eq-1-3-9">(1.205)</a> <a dir="ltr" href="#eq-1-3-10">(1.206)</a> <a dir="ltr" href="#eq-1-3-11">(1.207)</a> <a dir="ltr" href="#eq-1-3-12">(1.208)</a></li><li>4. Phase, phase difference and complex phasors  <a dir="ltr" href="#eq-1-3-13">(1.209)</a> <a dir="ltr" href="#eq-1-3-14">(1.210)</a> <a dir="ltr" href="#eq-1-3-15">(1.211)</a> <a dir="ltr" href="#eq-1-3-16">(1.212)</a></li><li>Interactive laboratory III — Phasor addition and interference  <a dir="ltr" href="#eq-1-3-17">(1.213)</a></li><li>5. Polarization — The vector nature of electromagnetic waves  <a dir="ltr" href="#eq-1-3-18">(1.214)</a> <a dir="ltr" href="#eq-1-3-19">(1.215)</a> <a dir="ltr" href="#eq-1-3-20">(1.216)</a></li><li>Interactive laboratory IV — Polarization ellipse  <a dir="ltr" href="#eq-1-3-21">(1.217)</a></li><li>6. Coherence, bandwidth and finite-duration waves  <a dir="ltr" href="#eq-1-3-22">(1.218)</a> <a dir="ltr" href="#eq-1-3-23">(1.219)</a> <a dir="ltr" href="#eq-1-3-24">(1.220)</a></li><li>Interactive laboratory V — Coherence and bandwidth  <a dir="ltr" href="#eq-1-3-25">(1.221)</a></li><li>7. Frequency-domain electromagnetics and material response  <a dir="ltr" href="#eq-1-3-26">(1.222)</a> <a dir="ltr" href="#eq-1-3-27">(1.223)</a> <a dir="ltr" href="#eq-1-3-28">(1.224)</a> <a dir="ltr" href="#eq-1-3-29">(1.225)</a> <a dir="ltr" href="#eq-1-3-30">(1.226)</a> <a dir="ltr" href="#eq-1-3-31">(1.227)</a> <a dir="ltr" href="#eq-1-3-32">(1.228)</a> <a dir="ltr" href="#eq-1-3-33">(1.229)</a></li><li>Interactive laboratory VI — Lossy dielectric propagation  <a dir="ltr" href="#eq-1-3-34">(1.230)</a> <a dir="ltr" href="#eq-1-3-35">(1.231)</a> <a dir="ltr" href="#eq-1-3-36">(1.232)</a></li><li>8. Biological and biomedical applications  <a dir="ltr" href="#eq-1-3-37">(1.233)</a></li><li>11. Advanced mathematical homework  <a dir="ltr" href="#eq-1-3-38">(1.234)</a> <a dir="ltr" href="#eq-1-3-39">(1.235)</a> <a dir="ltr" href="#eq-1-3-40">(1.236)</a> <a dir="ltr" href="#eq-1-3-41">(1.237)</a> <a dir="ltr" href="#eq-1-3-42">(1.238)</a></li></ul></details><p class="course-name">Bioelectromagnetics — Interactive academic course</p>
+<p>Chapter 1 — Introduction to electromagnetics · Lesson 3 of 9</p>
+<div class="progress"><i style="width:33.33%"></i></div>
+<h2 id="wave-heading-1">Lesson 1.3 — Frequency, amplitude and wave properties</h2>
+<p>فرکانس، دامنه و مشخصات موج</p>
+<div data-authored-widget="" id="hero"></div>
+<p>Fundamental review · Undergraduate to graduate level · Suggested study time: 3–4 hours</p>
+<p>In Lesson 1.1, we studied the concept of a field. In Lesson 1.2, we studied how disturbances propagate and derived the wave equation.</p>
+<p>Today we will investigate the quantities that characterize waves and determine how they interact with matter.</p>
+<p>Frequency is especially important in bioelectromagnetics. An electric field oscillating at 10 Hz can interact with biological matter very differently from one oscillating at 2.45 GHz or an optical field oscillating at 200 THz, even when their electric-field amplitudes are identical.</p>
+<p>Our objective is to understand why, rather than simply memorize the electromagnetic spectrum.</p>
+<h2 id="wave-heading-2">Learning objectives</h2>
+<ul>
+<li>Interpret frequency, period, amplitude, wavelength and phase.</li>
+<li>Distinguish peak, peak-to-peak and RMS field values.</li>
+<li>Use complex numbers, phasors and frequency-domain Maxwell equations.</li>
+<li>Analyze interference, phase differences and polarization.</li>
+<li>Understand coherence, bandwidth and pulse duration.</li>
+<li>Explain attenuation and frequency-dependent material response.</li>
+<li>Connect these properties to biological sensing, stimulation and imaging.</li>
+</ul>
+<hr/>
+<h2 data-section="" id="wave-heading-3">1. Anatomy of a harmonic wave</h2>
+<p>Recall the harmonic travelling wave:</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-1"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{u(x,t)=A\cos(kx-\omega t+\phi_0)}" dir="ltr" role="group" tabindex="0">\[\boxed{u(x,t)=A\cos(kx-\omega t+\phi_0)}\]</span><a aria-label="Permanent link to Equation 1.197" class="equation-number" href="#eq-1-3-1">(1.197)</a></span></p>
+<p>Although this equation looks simple, it contains a great deal of physical information.</p>
+<div class="card" data-authored-widget="" id="anatomy"></div>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Symbol</th>
+<th>Unit</th>
+<th>Physical meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amplitude</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="A" dir="ltr">\(A\)</span></td>
+<td>Field-dependent</td>
+<td>Maximum deviation from equilibrium</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="f" dir="ltr">\(f\)</span></td>
+<td>Hz</td>
+<td>Cycles per second</td>
+</tr>
+<tr>
+<td>Period</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="T" dir="ltr">\(T\)</span></td>
+<td>s</td>
+<td>Duration of one cycle</td>
+</tr>
+<tr>
+<td>Angular frequency</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\omega" dir="ltr">\(\omega\)</span></td>
+<td>rad/s</td>
+<td>Temporal phase-change rate in magnitude</td>
+</tr>
+<tr>
+<td>Wavelength</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\lambda" dir="ltr">\(\lambda\)</span></td>
+<td>m</td>
+<td>Spatial distance of one cycle</td>
+</tr>
+<tr>
+<td>Angular wavenumber</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="k" dir="ltr">\(k\)</span></td>
+<td>rad/m</td>
+<td>Spatial phase-change rate</td>
+</tr>
+<tr>
+<td>Initial phase</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="\phi_0" dir="ltr">\(\phi_0\)</span></td>
+<td>rad</td>
+<td>Phase at the chosen origin</td>
+</tr>
+<tr>
+<td>Phase velocity</td>
+<td><span class="math-inline" data-display="false" data-math="inline" data-tex="v_p" dir="ltr">\(v_p\)</span></td>
+<td>m/s</td>
+<td>Velocity of a constant-phase point</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fundamental relationships are</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-2"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{f=\frac1T,\qquad \omega=2\pi f}" dir="ltr" role="group" tabindex="0">\[\boxed{f=\frac1T,\qquad \omega=2\pi f}\]</span><a aria-label="Permanent link to Equation 1.198" class="equation-number" href="#eq-1-3-2">(1.198)</a></span></p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-3"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{k=\frac{2\pi}{\lambda},\qquad v_p=f\lambda.}" dir="ltr" role="group" tabindex="0">\[\boxed{k=\frac{2\pi}{\lambda},\qquad v_p=f\lambda.}\]</span><a aria-label="Permanent link to Equation 1.199" class="equation-number" href="#eq-1-3-3">(1.199)</a></span></p>
+<p>Amplitude, frequency and phase are different quantities. Increasing one does not automatically increase the others.</p>
+<h3 id="wave-heading-4">1.1 Spatial versus temporal measurements</h3>
+<p>A spatial snapshot tells us how a field varies with position at a fixed time. A temporal measurement tells us how it varies with time at a fixed location.</p>
+<p>The same wave can therefore be described by two different graphs. A spatial graph reveals wavelength; a time-domain graph reveals period.</p>
+<h2 id="wave-heading-5">Interactive laboratory I — Harmonic wave explorer</h2>
+<div class="card lab" data-authored-widget="" id="lab1"></div>
+<p>Try doubling the frequency while keeping the speed constant. Wavelength and period both decrease by a factor of two. Next, change only amplitude and observe that neither wavelength nor period changes.</p>
+<p>Academic visual resources: <a href="https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves">OpenStax — Mathematics of Waves</a>, <a href="https://phet.colorado.edu/en/simulations/wave-on-a-string">PhET — Wave on a String</a>, and <a href="https://www.acs.psu.edu/drussell/demos.html">Penn State — Acoustics and Vibration Animations</a>. The Penn State collection includes separate visualizations of wave motion in space and time.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-6">2. Frequency and wavelength in different media</h2>
+<p>Frequency specifies the time scale of an excitation. Wavelength specifies the spatial scale of a harmonic field. They are connected through the dispersion relation, not through a universal speed.</p>
+<p>For a lossless, nonmagnetic dielectric with refractive index <span class="math-inline" data-display="false" data-math="inline" data-tex="n" dir="ltr">\(n\)</span>,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-4"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="v_p=\frac{c}{n},\qquad \lambda=\frac{c}{nf}=\frac{\lambda_0}{n}." dir="ltr" role="group" tabindex="0">\[v_p=\frac{c}{n},\qquad \lambda=\frac{c}{nf}=\frac{\lambda_0}{n}.\]</span><a aria-label="Permanent link to Equation 1.200" class="equation-number" href="#eq-1-3-4">(1.200)</a></span></p>
+<p>At a stationary, linear, time-invariant interface, the incident, reflected and transmitted monochromatic waves share the same frequency. The transmitted wavelength generally changes because the phase velocity changes.</p>
+<div class="card" data-authored-widget="" id="interface"></div>
+<section aria-labelledby="wave-heading-7" class="lecture-callout lecture-example"><h3 class="lecture-callout-label" data-worked-example="" id="wave-heading-7">Worked example — RF versus optics</h3>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Excitation</th>
+<th style="text-align:right">Frequency</th>
+<th style="text-align:right">Vacuum wavelength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low-frequency stimulation</td>
+<td style="text-align:right">10 Hz</td>
+<td style="text-align:right">29,979 km</td>
+</tr>
+<tr>
+<td>RF example</td>
+<td style="text-align:right">2.45 GHz</td>
+<td style="text-align:right">12.24 cm</td>
+</tr>
+<tr>
+<td>Near-infrared light</td>
+<td style="text-align:right">193.4 THz</td>
+<td style="text-align:right">1550 nm</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the RF example, a hypothetical lossless medium with <span class="math-inline" data-display="false" data-math="inline" data-tex="n=7" dir="ltr">\(n=7\)</span> gives <span class="math-inline" data-display="false" data-math="inline" data-tex="\lambda\approx1.75\ \mathrm{cm}" dir="ltr">\(\lambda\approx1.75\ \mathrm{cm}\)</span>. For light at 1550 nm in a medium with <span class="math-inline" data-display="false" data-math="inline" data-tex="n=1.45" dir="ltr">\(n=1.45\)</span>, the wavelength is approximately 1069 nm.</p>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>These are idealized calculations. Real tissue is dispersive, absorbing and heterogeneous. The vacuum wavelength at 10 Hz does not imply that a biological stimulation electrode launches a freely propagating wave of that size.</p>
+</section><h3 id="wave-heading-8">Electrical size</h3>
+<p>A useful dimensionless quantity is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-5"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="kL=\frac{2\pi L}{\lambda}." dir="ltr" role="group" tabindex="0">\[kL=\frac{2\pi L}{\lambda}.\]</span><a aria-label="Permanent link to Equation 1.201" class="equation-number" href="#eq-1-3-5">(1.201)</a></span></p>
+<p>If <span class="math-inline" data-display="false" data-math="inline" data-tex="kL\ll1" dir="ltr">\(kL\ll1\)</span>, phase variation across a region of size <span class="math-inline" data-display="false" data-math="inline" data-tex="L" dir="ltr">\(L\)</span> is small for a propagating plane wave. Quasistatic approximations may then be appropriate, but geometry, conductivity, induction and source configuration also matter.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-9">3. Amplitude, RMS, intensity and decibels</h2>
+<p>For a zero-mean sinusoidal electric field,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-6"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="E(t)=E_0\cos(\omega t+\phi)," dir="ltr" role="group" tabindex="0">\[E(t)=E_0\cos(\omega t+\phi),\]</span><a aria-label="Permanent link to Equation 1.202" class="equation-number" href="#eq-1-3-6">(1.202)</a></span></p>
+<p>its peak amplitude is <span class="math-inline" data-display="false" data-math="inline" data-tex="E_0" dir="ltr">\(E_0\)</span>, and its peak-to-peak value is <span class="math-inline" data-display="false" data-math="inline" data-tex="2E_0" dir="ltr">\(2E_0\)</span>.</p>
+<p>The root-mean-square value is defined by</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-7"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="E_{\rm rms}=\sqrt{\frac1T\int_0^T E^2(t)\,dt}." dir="ltr" role="group" tabindex="0">\[E_{\rm rms}=\sqrt{\frac1T\int_0^T E^2(t)\,dt}.\]</span><a aria-label="Permanent link to Equation 1.203" class="equation-number" href="#eq-1-3-7">(1.203)</a></span></p>
+<p>Using <span class="math-inline" data-display="false" data-math="inline" data-tex="\cos^2\theta=(1+\cos2\theta)/2" dir="ltr">\(\cos^2\theta=(1+\cos2\theta)/2\)</span>,</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-8"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{E_{\rm rms}=\frac{E_0}{\sqrt2}.}" dir="ltr" role="group" tabindex="0">\[\boxed{E_{\rm rms}=\frac{E_0}{\sqrt2}.}\]</span><a aria-label="Permanent link to Equation 1.204" class="equation-number" href="#eq-1-3-8">(1.204)</a></span></p>
+<p>This relationship is specific to a sinusoid. For arbitrary signals, use the RMS integral or its discrete equivalent.</p>
+<p>In a lossless plane wave with real impedance <span class="math-inline" data-display="false" data-math="inline" data-tex="\eta" dir="ltr">\(\eta\)</span>, the time-averaged intensity is</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-9"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{I=\frac{E_0^2}{2\eta}=\frac{E_{\rm rms}^2}{\eta}.}" dir="ltr" role="group" tabindex="0">\[\boxed{I=\frac{E_0^2}{2\eta}=\frac{E_{\rm rms}^2}{\eta}.}\]</span><a aria-label="Permanent link to Equation 1.205" class="equation-number" href="#eq-1-3-9">(1.205)</a></span></p>
+<p>In a simple Ohmic conductor, local time-averaged dissipation is</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-10"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\langle p\rangle=\sigma E_{\rm rms}^2=\frac{\sigma E_0^2}{2}.}" dir="ltr" role="group" tabindex="0">\[\boxed{\langle p\rangle=\sigma E_{\rm rms}^2=\frac{\sigma E_0^2}{2}.}\]</span><a aria-label="Permanent link to Equation 1.206" class="equation-number" href="#eq-1-3-10">(1.206)</a></span></p>
+<p>Intensity is measured in W/m²; volumetric power density is measured in W/m³. Neither is interchangeable with field amplitude. Doubling a field amplitude quadruples these powers when the other parameters are fixed.</p>
+<h3 id="wave-heading-10">Decibels</h3>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-11"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="G_P=10\log_{10}(P_2/P_1)\ \mathrm{dB}." dir="ltr" role="group" tabindex="0">\[G_P=10\log_{10}(P_2/P_1)\ \mathrm{dB}.\]</span><a aria-label="Permanent link to Equation 1.207" class="equation-number" href="#eq-1-3-11">(1.207)</a></span></p>
+<p>For amplitudes at identical impedance (or another identical quadratic conversion factor),</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-12"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="G_A=20\log_{10}(A_2/A_1)\ \mathrm{dB}." dir="ltr" role="group" tabindex="0">\[G_A=20\log_{10}(A_2/A_1)\ \mathrm{dB}.\]</span><a aria-label="Permanent link to Equation 1.208" class="equation-number" href="#eq-1-3-12">(1.208)</a></span></p>
+<p>Doubling amplitude corresponds to about +6.02 dB in that case, while doubling power corresponds to +3.01 dB.</p>
+<h2 id="wave-heading-11">Interactive laboratory II — Amplitude and energy</h2>
+<div class="card lab" data-authored-widget="" id="lab2"></div>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>The laboratory calculates lossless plane-wave intensity and local Ohmic dissipation independently; it is not a self-consistent model of wave propagation in a lossy tissue.</p>
+<p>Academic reading: <a href="https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves">OpenStax — Energy Carried by Electromagnetic Waves</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-12">4. Phase, phase difference and complex phasors</h2>
+<p>Phase is the argument of a sinusoidal function. It determines where an oscillation is within its cycle relative to a reference.</p>
+<p>For two detectors separated by <span class="math-inline" data-display="false" data-math="inline" data-tex="\Delta x" dir="ltr">\(\Delta x\)</span> on a right-moving harmonic wave at the same instant, <span class="math-inline" data-display="false" data-math="inline" data-tex="\Delta\phi=k\Delta x" dir="ltr">\(\Delta\phi=k\Delta x\)</span>. At one detector, the signed phase change over a time interval <span class="math-inline" data-display="false" data-math="inline" data-tex="\Delta t" dir="ltr">\(\Delta t\)</span> is <span class="math-inline" data-display="false" data-math="inline" data-tex="-\omega\Delta t" dir="ltr">\(-\omega\Delta t\)</span> for the convention used in Section 1. A delay <span class="math-inline" data-display="false" data-math="inline" data-tex="\tau" dir="ltr">\(\tau\)</span> corresponds to a phase lag of magnitude <span class="math-inline" data-display="false" data-math="inline" data-tex="\omega\tau" dir="ltr">\(\omega\tau\)</span> modulo <span class="math-inline" data-display="false" data-math="inline" data-tex="2\pi" dir="ltr">\(2\pi\)</span>.</p>
+<h3 id="wave-heading-13">4.1 Complex representation</h3>
+<p>For the rest of the frequency-domain derivations, we choose the engineering convention <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{i\omega t}" dir="ltr">\(e^{i\omega t}\)</span>, explicitly switching from the real-wave expression in Section 1:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-13"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="E(z,t)=\operatorname{Re}\{\tilde E(z)e^{i\omega t}\},\qquad \tilde E(z)=E_0e^{i\phi}e^{-ikz}." dir="ltr" role="group" tabindex="0">\[E(z,t)=\operatorname{Re}\{\tilde E(z)e^{i\omega t}\},\qquad \tilde E(z)=E_0e^{i\phi}e^{-ikz}.\]</span><a aria-label="Permanent link to Equation 1.209" class="equation-number" href="#eq-1-3-13">(1.209)</a></span></p>
+<p>Euler's formula, <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{i\theta}=\cos\theta+i\sin\theta" dir="ltr">\(e^{i\theta}=\cos\theta+i\sin\theta\)</span>, turns oscillatory differential equations into algebraic equations in time:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-14"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\partial_t\rightarrow i\omega,\qquad \partial_t^2\rightarrow-\omega^2." dir="ltr" role="group" tabindex="0">\[\partial_t\rightarrow i\omega,\qquad \partial_t^2\rightarrow-\omega^2.\]</span><a aria-label="Permanent link to Equation 1.210" class="equation-number" href="#eq-1-3-14">(1.210)</a></span></p>
+<p>A phasor encodes peak amplitude and phase, not the instantaneous real field. A different sign convention changes the signs of imaginary terms consistently, without changing measurable physics.</p>
+<h3 id="wave-heading-14">4.2 Superposition and interference</h3>
+<p>For two same-frequency scalar fields with amplitudes <span class="math-inline" data-display="false" data-math="inline" data-tex="A_1,A_2" dir="ltr">\(A_1,A_2\)</span> and relative phase <span class="math-inline" data-display="false" data-math="inline" data-tex="\delta" dir="ltr">\(\delta\)</span>,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-15"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\tilde u_{\rm total}=A_1+A_2e^{i\delta}." dir="ltr" role="group" tabindex="0">\[\tilde u_{\rm total}=A_1+A_2e^{i\delta}.\]</span><a aria-label="Permanent link to Equation 1.211" class="equation-number" href="#eq-1-3-15">(1.211)</a></span></p>
+<p>Taking the magnitude squared gives</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-16"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{A_{\rm total}^2=A_1^2+A_2^2+2A_1A_2\cos\delta.}" dir="ltr" role="group" tabindex="0">\[\boxed{A_{\rm total}^2=A_1^2+A_2^2+2A_1A_2\cos\delta.}\]</span><a aria-label="Permanent link to Equation 1.212" class="equation-number" href="#eq-1-3-16">(1.212)</a></span></p>
+<p>For coherent waves with the same polarization and impedance, this produces the familiar intensity interference term. Phase is measurable through interference even when a detector cannot directly follow the optical carrier.</p>
+<h2 id="wave-heading-15">Interactive laboratory III — Phasor addition and interference</h2>
+<div class="card lab" data-authored-widget="" id="lab3"></div>
+<p>Set both amplitudes to one. At 0° the resultant amplitude is two; at 180° it is zero. At 90° it is <span class="math-inline" data-display="false" data-math="inline" data-tex="\sqrt2" dir="ltr">\(\sqrt2\)</span>. In an interferometer this phase sensitivity can reveal small optical path changes.</p>
+<h3 id="wave-heading-16">Photonics example — Optical phase sensing</h3>
+<p>For a single-pass optical path of length <span class="math-inline" data-display="false" data-math="inline" data-tex="L" dir="ltr">\(L\)</span>, <span class="math-inline" data-display="false" data-math="inline" data-tex="\phi=2\pi nL/\lambda_0" dir="ltr">\(\phi=2\pi nL/\lambda_0\)</span>. At constant vacuum wavelength and length,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-17"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\Delta\phi=\frac{2\pi L}{\lambda_0}\Delta n." dir="ltr" role="group" tabindex="0">\[\Delta\phi=\frac{2\pi L}{\lambda_0}\Delta n.\]</span><a aria-label="Permanent link to Equation 1.213" class="equation-number" href="#eq-1-3-17">(1.213)</a></span></p>
+<p>If <span class="math-inline" data-display="false" data-math="inline" data-tex="L=1\ \mathrm{cm}" dir="ltr">\(L=1\ \mathrm{cm}\)</span>, <span class="math-inline" data-display="false" data-math="inline" data-tex="\lambda_0=1550\ \mathrm{nm}" dir="ltr">\(\lambda_0=1550\ \mathrm{nm}\)</span> and <span class="math-inline" data-display="false" data-math="inline" data-tex="\Delta n=10^{-5}" dir="ltr">\(\Delta n=10^{-5}\)</span>, then <span class="math-inline" data-display="false" data-math="inline" data-tex="\Delta\phi\approx0.405\ \mathrm{rad}" dir="ltr">\(\Delta\phi\approx0.405\ \mathrm{rad}\)</span>. In a guided biosensor, the effective modal index and overlap with the biological sample must be considered instead of assuming the entire path experiences the bulk index change.</p>
+<p>Academic visual resources: <a href="https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-videos/">MIT 8.03 — Lectures 5 and 20</a> and <a href="https://phet.colorado.edu/en/simulations/wave-interference">PhET — Wave Interference</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-17">5. Polarization — The vector nature of electromagnetic waves</h2>
+<p>A scalar sinusoid cannot describe the complete polarization state of an electromagnetic wave. At a fixed position, consider two orthogonal electric-field components:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-18"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="E_x=A_x\cos\theta,\qquad E_y=A_y\cos(\theta+\delta)." dir="ltr" role="group" tabindex="0">\[E_x=A_x\cos\theta,\qquad E_y=A_y\cos(\theta+\delta).\]</span><a aria-label="Permanent link to Equation 1.214" class="equation-number" href="#eq-1-3-18">(1.214)</a></span></p>
+<p>The electric-field tip traces a curve in the transverse plane. Eliminating the time-dependent phase gives</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-19"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\left(\frac{E_x}{A_x}\right)^2+\left(\frac{E_y}{A_y}\right)^2-2\frac{E_xE_y}{A_xA_y}\cos\delta=\sin^2\delta.}" dir="ltr" role="group" tabindex="0">\[\boxed{\left(\frac{E_x}{A_x}\right)^2+\left(\frac{E_y}{A_y}\right)^2-2\frac{E_xE_y}{A_xA_y}\cos\delta=\sin^2\delta.}\]</span><a aria-label="Permanent link to Equation 1.215" class="equation-number" href="#eq-1-3-19">(1.215)</a></span></p>
+<p>This equation assumes both amplitudes are nonzero. Its special cases are linear polarization for <span class="math-inline" data-display="false" data-math="inline" data-tex="\delta=0,\pi" dir="ltr">\(\delta=0,\pi\)</span>, circular polarization for equal amplitudes and <span class="math-inline" data-display="false" data-math="inline" data-tex="\delta=\pm\pi/2" dir="ltr">\(\delta=\pm\pi/2\)</span>, and elliptical polarization in general. If one component vanishes, polarization is linear.</p>
+<div data-authored-widget="" id="poltypes"></div>
+<p>In the <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{i\omega t}" dir="ltr">\(e^{i\omega t}\)</span> convention, a Jones vector is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-20"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\mathbf J=\begin{pmatrix}A_x\\A_ye^{i\delta}\end{pmatrix}." dir="ltr" role="group" tabindex="0">\[\mathbf J=\begin{pmatrix}A_x\\A_ye^{i\delta}\end{pmatrix}.\]</span><a aria-label="Permanent link to Equation 1.216" class="equation-number" href="#eq-1-3-20">(1.216)</a></span></p>
+<p>Jones vectors describe fully polarized coherent fields. Partially polarized light requires a statistical description, such as Stokes parameters. Handedness labels depend on the viewing direction and convention.</p>
+<h2 id="wave-heading-18">Interactive laboratory IV — Polarization ellipse</h2>
+<div class="card lab" data-authored-widget="" id="lab4"></div>
+<p>Change the phase difference from 0° to 90° with equal amplitudes. Then reduce the y-component amplitude. Observe the transition from a line to a circle and then to an ellipse.</p>
+<h3 id="wave-heading-19">5.1 Polarizers and Malus's law</h3>
+<p>An ideal linear polarizer transmits the component along its transmission axis. For incident linearly polarized light at angle <span class="math-inline" data-display="false" data-math="inline" data-tex="\vartheta" dir="ltr">\(\vartheta\)</span> to that axis,</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-21"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{I_{\rm out}=I_{\rm in}\cos^2\vartheta.}" dir="ltr" role="group" tabindex="0">\[\boxed{I_{\rm out}=I_{\rm in}\cos^2\vartheta.}\]</span><a aria-label="Permanent link to Equation 1.217" class="equation-number" href="#eq-1-3-21">(1.217)</a></span></p>
+<div class="card lab" data-authored-widget="" id="malus"></div>
+<p>Polarization is useful in biomedical optics because oriented collagen, muscle fibers and other anisotropic structures can modify the polarization state. Multiple scattering can also depolarize light. Polarization-sensitive OCT uses these effects to gain information beyond ordinary intensity imaging.</p>
+<p>Academic resources: <a href="https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization">OpenStax — Polarization</a>, including linked animations, and <a href="https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-videos/">MIT 8.03 — Lectures 17–18: Polarization and wave plates</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-20">6. Coherence, bandwidth and finite-duration waves</h2>
+<p>Frequency alone cannot fully describe a finite-duration pulse or a fluctuating source. Real fields can contain a range of frequencies and their relative phases can change.</p>
+<p>Temporal coherence describes the persistence of phase correlation between a field and a delayed copy. Spatial coherence describes correlations between fields at different positions. For a stationary complex optical field, a normalized first-order temporal coherence function is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-22"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="g^{(1)}(\tau)=\frac{\langle E^*(t)E(t+\tau)\rangle}{\langle |E(t)|^2\rangle}." dir="ltr" role="group" tabindex="0">\[g^{(1)}(\tau)=\frac{\langle E^*(t)E(t+\tau)\rangle}{\langle |E(t)|^2\rangle}.\]</span><a aria-label="Permanent link to Equation 1.218" class="equation-number" href="#eq-1-3-22">(1.218)</a></span></p>
+<p>For equal-polarization fields at a common detector, fringe visibility is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-23"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\mathcal V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}=\frac{2\sqrt{I_1I_2}}{I_1+I_2}|g^{(1)}(\tau)|." dir="ltr" role="group" tabindex="0">\[\mathcal V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}=\frac{2\sqrt{I_1I_2}}{I_1+I_2}|g^{(1)}(\tau)|.\]</span><a aria-label="Permanent link to Equation 1.219" class="equation-number" href="#eq-1-3-23">(1.219)</a></span></p>
+<p>This assumes a stable interferometer and stationary mutually correlated fields with the indicated intensities.</p>
+<h3 id="wave-heading-21">6.1 Pulse duration and bandwidth</h3><figure class="media compact-figure"><img alt="A transform-limited Gaussian pulse of 1 ps intensity FWHM has a 0.441 THz spectral intensity FWHM." height="416" loading="lazy" src="__BIOEM_LESSON_1_2_ASSETS__/media/gaussian-bandwidth.webp" width="1000"/><figcaption>A transform-limited Gaussian pulse of 1 ps intensity FWHM has a 0.441 THz spectral intensity FWHM. <small>BioEM Academy · Illustrative model</small></figcaption></figure>
+<p>A transform-limited Gaussian pulse has an intensity full-width at half-maximum (FWHM) time-bandwidth product</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-24"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\Delta t\,\Delta\nu=\frac{2\ln2}{\pi}\approx0.441.}" dir="ltr" role="group" tabindex="0">\[\boxed{\Delta t\,\Delta\nu=\frac{2\ln2}{\pi}\approx0.441.}\]</span><a aria-label="Permanent link to Equation 1.220" class="equation-number" href="#eq-1-3-24">(1.220)</a></span></p>
+<p>To see why, take a field envelope <span class="math-inline" data-display="false" data-math="inline" data-tex="a(t)=e^{-t^2/(2s^2)}" dir="ltr">\(a(t)=e^{-t^2/(2s^2)}\)</span>. Its intensity is <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{-t^2/s^2}" dir="ltr">\(e^{-t^2/s^2}\)</span>, with FWHM <span class="math-inline" data-display="false" data-math="inline" data-tex="2s\sqrt{\ln2}" dir="ltr">\(2s\sqrt{\ln2}\)</span>. Its Fourier-domain intensity is proportional to <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{-4\pi^2s^2\nu^2}" dir="ltr">\(e^{-4\pi^2s^2\nu^2}\)</span>, with FWHM <span class="math-inline" data-display="false" data-math="inline" data-tex="\sqrt{\ln2}/(\pi s)" dir="ltr">\(\sqrt{\ln2}/(\pi s)\)</span>. Multiplying these widths gives the result. Chirped Gaussian pulses can have a larger time-bandwidth product.</p>
+<h2 id="wave-heading-22">Interactive laboratory V — Coherence and bandwidth</h2>
+<div class="card lab" data-authored-widget="" id="lab5"></div>
+<p>For a Gaussian stationary power spectrum of FWHM <span class="math-inline" data-display="false" data-math="inline" data-tex="\Delta\nu" dir="ltr">\(\Delta\nu\)</span>, the coherence magnitude is <span class="math-inline" data-display="false" data-math="inline" data-tex="|g^{(1)}(\tau)|=\exp[-\pi^2\Delta\nu^2\tau^2/(4\ln2)]" dir="ltr">\(|g^{(1)}(\tau)|=\exp[-\pi^2\Delta\nu^2\tau^2/(4\ln2)]\)</span>. This is a separate stationary-source model, not the temporal intensity profile of a single pulse.</p>
+<p>The broader the spectrum, the shorter the coherence time. This is the basic principle behind low-coherence interferometry and optical coherence tomography (OCT). For a Gaussian optical spectrum narrow relative to its center wavelength, the approximate OCT axial resolution in air is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-25"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\delta z\approx\frac{2\ln2}{\pi}\frac{\lambda_0^2}{\Delta\lambda}." dir="ltr" role="group" tabindex="0">\[\delta z\approx\frac{2\ln2}{\pi}\frac{\lambda_0^2}{\Delta\lambda}.\]</span><a aria-label="Permanent link to Equation 1.221" class="equation-number" href="#eq-1-3-25">(1.221)</a></span></p>
+<p>For <span class="math-inline" data-display="false" data-math="inline" data-tex="\lambda_0=850\ \mathrm{nm}" dir="ltr">\(\lambda_0=850\ \mathrm{nm}\)</span> and <span class="math-inline" data-display="false" data-math="inline" data-tex="\Delta\lambda=50\ \mathrm{nm}" dir="ltr">\(\Delta\lambda=50\ \mathrm{nm}\)</span>, this is about 6.37 µm in air, or approximately 4.62 µm in tissue with group index 1.38, neglecting dispersion mismatch and other instrument limitations.</p>
+<p>We will develop Fourier transforms and spectra systematically in Lesson 1.5. For now, see <a href="https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-videos/">MIT 8.03 — Lectures 14–15</a>.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-23">7. Frequency-domain electromagnetics and material response</h2>
+<p>This section is the most important bridge to bioelectromagnetics. We now use the engineering convention <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{i\omega t}" dir="ltr">\(e^{i\omega t}\)</span>.</p>
+<p>In a homogeneous linear isotropic medium with Ohmic conductivity <span class="math-inline" data-display="false" data-math="inline" data-tex="\sigma" dir="ltr">\(\sigma\)</span> and real nondispersive permittivity <span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon" dir="ltr">\(\varepsilon\)</span>, Maxwell's curl equations become</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-26"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\nabla\times\tilde{\mathbf E}=-i\omega\mu\tilde{\mathbf H}," dir="ltr" role="group" tabindex="0">\[\nabla\times\tilde{\mathbf E}=-i\omega\mu\tilde{\mathbf H},\]</span><a aria-label="Permanent link to Equation 1.222" class="equation-number" href="#eq-1-3-26">(1.222)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-27"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\nabla\times\tilde{\mathbf H}=(\sigma+i\omega\varepsilon)\tilde{\mathbf E}+\tilde{\mathbf J}_{\rm impressed}." dir="ltr" role="group" tabindex="0">\[\nabla\times\tilde{\mathbf H}=(\sigma+i\omega\varepsilon)\tilde{\mathbf E}+\tilde{\mathbf J}_{\rm impressed}.\]</span><a aria-label="Permanent link to Equation 1.223" class="equation-number" href="#eq-1-3-27">(1.223)</a></span></p>
+<p>The current response has both conduction and displacement terms. Their magnitude ratio is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-28"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="R=\frac{\sigma}{\omega\varepsilon}." dir="ltr" role="group" tabindex="0">\[R=\frac{\sigma}{\omega\varepsilon}.\]</span><a aria-label="Permanent link to Equation 1.224" class="equation-number" href="#eq-1-3-28">(1.224)</a></span></p>
+<p>At fixed conductivity and permittivity, increasing frequency reduces this ratio. In real biological media the material parameters themselves depend on frequency.</p>
+<h3 id="wave-heading-24">7.1 Complex permittivity and propagation</h3>
+<p>We can absorb Ohmic conduction into an effective complex permittivity:</p>
+<p class="lecture-callout lecture-equation" data-admonition="equation"><span class="lecture-callout-label">Key equation</span><span class="wave-equation" dir="ltr" id="eq-1-3-29"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\boxed{\varepsilon_{\rm eff}=\varepsilon-i\frac{\sigma}{\omega}.}" dir="ltr" role="group" tabindex="0">\[\boxed{\varepsilon_{\rm eff}=\varepsilon-i\frac{\sigma}{\omega}.}\]</span><a aria-label="Permanent link to Equation 1.225" class="equation-number" href="#eq-1-3-29">(1.225)</a></span></p>
+<p>In the absence of impressed sources, a plane-wave phasor in the +z direction is <span class="math-inline" data-display="false" data-math="inline" data-tex="\tilde E(z)=E_0e^{-\gamma z}" dir="ltr">\(\tilde E(z)=E_0e^{-\gamma z}\)</span>, where</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-30"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\gamma=\alpha+i\beta=\sqrt{i\omega\mu(\sigma+i\omega\varepsilon)}." dir="ltr" role="group" tabindex="0">\[\gamma=\alpha+i\beta=\sqrt{i\omega\mu(\sigma+i\omega\varepsilon)}.\]</span><a aria-label="Permanent link to Equation 1.226" class="equation-number" href="#eq-1-3-30">(1.226)</a></span></p>
+<p>The passive forward-wave branch has nonnegative attenuation <span class="math-inline" data-display="false" data-math="inline" data-tex="\alpha" dir="ltr">\(\alpha\)</span> and, for ordinary positive material parameters, positive phase constant <span class="math-inline" data-display="false" data-math="inline" data-tex="\beta" dir="ltr">\(\beta\)</span>. Squaring and matching real and imaginary parts gives</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-31"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\alpha^2-\beta^2=-\omega^2\mu\varepsilon,\qquad 2\alpha\beta=\omega\mu\sigma." dir="ltr" role="group" tabindex="0">\[\alpha^2-\beta^2=-\omega^2\mu\varepsilon,\qquad 2\alpha\beta=\omega\mu\sigma.\]</span><a aria-label="Permanent link to Equation 1.227" class="equation-number" href="#eq-1-3-31">(1.227)</a></span></p>
+<p>Hence</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-32"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\alpha=\omega\sqrt{\frac{\mu\varepsilon}{2}}\sqrt{\sqrt{1+R^2}-1}," dir="ltr" role="group" tabindex="0">\[\alpha=\omega\sqrt{\frac{\mu\varepsilon}{2}}\sqrt{\sqrt{1+R^2}-1},\]</span><a aria-label="Permanent link to Equation 1.228" class="equation-number" href="#eq-1-3-32">(1.228)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-33"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\beta=\omega\sqrt{\frac{\mu\varepsilon}{2}}\sqrt{\sqrt{1+R^2}+1}." dir="ltr" role="group" tabindex="0">\[\beta=\omega\sqrt{\frac{\mu\varepsilon}{2}}\sqrt{\sqrt{1+R^2}+1}.\]</span><a aria-label="Permanent link to Equation 1.229" class="equation-number" href="#eq-1-3-33">(1.229)</a></span></p>
+<p>The wavelength is <span class="math-inline" data-display="false" data-math="inline" data-tex="2\pi/\beta" dir="ltr">\(2\pi/\beta\)</span>, while the field amplitude falls by a factor of <span class="math-inline" data-display="false" data-math="inline" data-tex="e" dir="ltr">\(e\)</span> over distance <span class="math-inline" data-display="false" data-math="inline" data-tex="1/\alpha" dir="ltr">\(1/\alpha\)</span>. In this homogeneous plane-wave model, average forward power falls as <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{-2\alpha z}" dir="ltr">\(e^{-2\alpha z}\)</span>, giving a power e-folding distance <span class="math-inline" data-display="false" data-math="inline" data-tex="1/(2\alpha)" dir="ltr">\(1/(2\alpha)\)</span>.</p>
+<h2 id="wave-heading-25">Interactive laboratory VI — Lossy dielectric propagation</h2>
+<div class="card lab" data-authored-widget="" id="lab6"></div>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>The simulation assumes an infinite homogeneous medium, a prescribed forward plane wave and constant material parameters. It omits reflections, finite geometry, molecular resonances and spatial heterogeneity. Its adjustable parameters are hypothetical, not measured tissue data.</p>
+<h3 id="wave-heading-26">7.2 Dielectric relaxation — why frequency matters biologically</h3>
+<p>A molecule or a charge distribution cannot necessarily follow an arbitrarily fast applied field. A simple first-order polarization model is</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-34"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\tau\frac{dP}{dt}+P=\varepsilon_0\Delta\varepsilon_r E." dir="ltr" role="group" tabindex="0">\[\tau\frac{dP}{dt}+P=\varepsilon_0\Delta\varepsilon_r E.\]</span><a aria-label="Permanent link to Equation 1.230" class="equation-number" href="#eq-1-3-34">(1.230)</a></span></p>
+<p>For harmonic excitation, substituting <span class="math-inline" data-display="false" data-math="inline" data-tex="d/dt\to i\omega" dir="ltr">\(d/dt\to i\omega\)</span> gives the Debye model</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-35"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\varepsilon_r^*(\omega)=\varepsilon_\infty+\frac{\Delta\varepsilon_r}{1+i\omega\tau}." dir="ltr" role="group" tabindex="0">\[\varepsilon_r^*(\omega)=\varepsilon_\infty+\frac{\Delta\varepsilon_r}{1+i\omega\tau}.\]</span><a aria-label="Permanent link to Equation 1.231" class="equation-number" href="#eq-1-3-35">(1.231)</a></span></p>
+<p>Writing <span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon_r^*=\varepsilon_r'-i\varepsilon_r''" dir="ltr">\(\varepsilon_r^*=\varepsilon_r'-i\varepsilon_r''\)</span>,</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-36"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="\varepsilon_r'=\varepsilon_\infty+\frac{\Delta\varepsilon_r}{1+(\omega\tau)^2},\quad \varepsilon_r''=\frac{\Delta\varepsilon_r\omega\tau}{1+(\omega\tau)^2}." dir="ltr" role="group" tabindex="0">\[\varepsilon_r'=\varepsilon_\infty+\frac{\Delta\varepsilon_r}{1+(\omega\tau)^2},\quad \varepsilon_r''=\frac{\Delta\varepsilon_r\omega\tau}{1+(\omega\tau)^2}.\]</span><a aria-label="Permanent link to Equation 1.232" class="equation-number" href="#eq-1-3-36">(1.232)</a></span></p>
+<p>At low frequency the polarization follows the applied field; at high frequency its response is reduced. The dielectric-loss peak of this ideal relaxation occurs at <span class="math-inline" data-display="false" data-math="inline" data-tex="f_c=1/(2\pi\tau)" dir="ltr">\(f_c=1/(2\pi\tau)\)</span>. Conductivity adds a separate term <span class="math-inline" data-display="false" data-math="inline" data-tex="\sigma/(\omega\varepsilon_0)" dir="ltr">\(\sigma/(\omega\varepsilon_0)\)</span> to the effective relative loss factor if it has not already been included.</p>
+<h2 id="wave-heading-27">Interactive laboratory VII — Dielectric relaxation</h2>
+<div class="card lab" data-authored-widget="" id="lab7"></div>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>This is a single-relaxation educational model. Biological materials can exhibit several overlapping relaxation processes, including interfacial polarization associated with cell membranes and molecular polarization associated with water. We will examine these mechanisms in Sections 1.6 and 4.2 rather than assign a universal frequency boundary to all tissues.</p>
+<p><strong>Authentic research resource:</strong> <a href="https://itis.swiss/virtual-population/tissue-properties/database/dielectric-properties">IT’IS Foundation — Dielectric Properties</a>. Select several frequencies between 10 Hz and 100 GHz and compare muscle, fat and blood. The database uses Gabriel dispersion relationships; some entries are assigned from similar tissues where measurements are unavailable. Record the source for each value rather than treating every entry as directly measured.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-28">8. Biological and biomedical applications</h2>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequency</td>
+<td>Selects time scales of membrane charging, polarization, and other material processes.</td>
+</tr>
+<tr>
+<td>Amplitude</td>
+<td>Affects induced currents, energy deposition, stimulation and potentially nonlinear response.</td>
+</tr>
+<tr>
+<td>Phase</td>
+<td>Enables interferometric biosensing, beamforming and phase-sensitive imaging.</td>
+</tr>
+<tr>
+<td>Wavelength</td>
+<td>Influences resolution, scattering and electrical size.</td>
+</tr>
+<tr>
+<td>Polarization</td>
+<td>Can probe anisotropic structures and change optical coupling.</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>Influences pulse duration, time resolution and low-coherence imaging.</td>
+</tr>
+<tr>
+<td>Attenuation</td>
+<td>Limits penetration depth and changes delivered signal strength.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="wave-heading-29">Example — Membrane charging as a frequency filter</h3>
+<p>A simplified membrane with an effective charging time <span class="math-inline" data-display="false" data-math="inline" data-tex="\tau_m" dir="ltr">\(\tau_m\)</span> can be represented by a first-order low-pass response:</p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-37"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="H(\omega)=\frac{1}{1+i\omega\tau_m},\qquad |H|=\frac1{\sqrt{1+(\omega\tau_m)^2}},\quad \arg H=-\tan^{-1}(\omega\tau_m)." dir="ltr" role="group" tabindex="0">\[H(\omega)=\frac{1}{1+i\omega\tau_m},\qquad |H|=\frac1{\sqrt{1+(\omega\tau_m)^2}},\quad \arg H=-\tan^{-1}(\omega\tau_m).\]</span><a aria-label="Permanent link to Equation 1.233" class="equation-number" href="#eq-1-3-37">(1.233)</a></span></p>
+<p class="lecture-callout lecture-caution" data-admonition="caution"><span class="lecture-callout-label">Caution</span>This is a circuit analogy, not a universal model of induced transmembrane voltage in a real cell. For an illustrative <span class="math-inline" data-display="false" data-math="inline" data-tex="\tau_m=1\ \mathrm{ms}" dir="ltr">\(\tau_m=1\ \mathrm{ms}\)</span>, the cutoff is about 159 Hz. At 1 kHz, the magnitude is about 0.157 and the phase is about −81°. A real cell's response also depends on geometry, membrane conductance and capacitance, intra- and extracellular media, and ion-channel dynamics.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-30">9. Computational laboratory — Frequency-dependent response</h2>
+<p>The following Python code plots a hypothetical first-order membrane charging response and single-Debye relaxation. Run it in Jupyter or Google Colab and change the time constants. Notice how the curves move horizontally on the logarithmic frequency axis.</p>
+<div class="codewrap"><button data-copy-python="">Copy Python</button><a class="file-link" download="experiment.py" href="__BIOEM_LESSON_1_2_ASSETS__/experiment.py">Download Python</a><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+f = np.logspace(0, 10, 2000)
+w = 2*np.pi*f
+
+# Illustrative parameters, not measured tissue data
+tau_m = 1e-3
+tau_d = 1e-6
+eps_inf, delta_eps = 5, 75
+
+H = 1/(1 + 1j*w*tau_m)
+eps = eps_inf + delta_eps/(1 + 1j*w*tau_d)
+
+fig, ax = plt.subplots(2, 1, figsize=(8, 7), sharex=True)
+ax[0].semilogx(f, abs(H))
+ax[0].set_ylabel('Membrane response magnitude')
+ax[0].axvline(1/(2*np.pi*tau_m), ls='--')
+ax[1].semilogx(f, eps.real, label="Real permittivity")
+ax[1].semilogx(f, -eps.imag, label="Loss factor")
+ax[1].axvline(1/(2*np.pi*tau_d), ls='--')
+ax[1].set_xlabel('Frequency (Hz)')
+ax[1].set_ylabel('Relative permittivity')
+ax[1].legend()
+for a in ax:
+    a.grid(True, which='both', alpha=.2)
+plt.tight_layout()
+plt.show()
+</code></pre></div>
+<p><a href="https://colab.research.google.com/">Open Google Colab</a>.</p>
+<p><strong>Assignment:</strong> Increase both time constants by a factor of ten. Predict the new cutoff frequencies before plotting. Explain the difference between the maximum dielectric-loss factor and the frequency at which the membrane response is reduced by 3 dB.</p>
+<hr/>
+<h2 data-section="" id="wave-heading-31">10. Knowledge assessment</h2>
+<div class="card" data-authored-widget="" id="quiz"></div>
+<hr/>
+<h2 data-section="" id="wave-heading-32">11. Advanced mathematical homework</h2>
+<h3 id="wave-heading-33">Problem 1 — Harmonic wave parameters</h3>
+<p>For <span class="math-inline" data-display="false" data-math="inline" data-tex="E(z,t)=12\cos(40\pi z-2\pi\cdot10^9t+\pi/3)\ \mathrm{V/m}" dir="ltr">\(E(z,t)=12\cos(40\pi z-2\pi\cdot10^9t+\pi/3)\ \mathrm{V/m}\)</span>, calculate frequency, wavelength, phase velocity, RMS field and the phase difference between two points 1 cm apart at the same time.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-38"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="f=1\ \mathrm{GHz},\quad \lambda=0.05\ \mathrm m,\quad v_p=5\times10^7\ \mathrm{m/s}." dir="ltr" role="group" tabindex="0">\[f=1\ \mathrm{GHz},\quad \lambda=0.05\ \mathrm m,\quad v_p=5\times10^7\ \mathrm{m/s}.\]</span><a aria-label="Permanent link to Equation 1.234" class="equation-number" href="#eq-1-3-38">(1.234)</a></span></p>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-39"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="E_{\rm rms}=12/\sqrt2=8.49\ \mathrm{V/m},\quad \Delta\phi=40\pi(0.01)=0.4\pi=72^\circ." dir="ltr" role="group" tabindex="0">\[E_{\rm rms}=12/\sqrt2=8.49\ \mathrm{V/m},\quad \Delta\phi=40\pi(0.01)=0.4\pi=72^\circ.\]</span><a aria-label="Permanent link to Equation 1.235" class="equation-number" href="#eq-1-3-39">(1.235)</a></span></p>
+</div></details>
+<h3 id="wave-heading-34">Problem 2 — Phasor addition</h3>
+<p>Calculate the amplitude and phase of <span class="math-inline" data-display="false" data-math="inline" data-tex="3+4e^{i\pi/2}" dir="ltr">\(3+4e^{i\pi/2}\)</span>, and the ratio of resultant power to the power of the first component at equal impedance.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-40"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="3+4i=5e^{i\tan^{-1}(4/3)}." dir="ltr" role="group" tabindex="0">\[3+4i=5e^{i\tan^{-1}(4/3)}.\]</span><a aria-label="Permanent link to Equation 1.236" class="equation-number" href="#eq-1-3-40">(1.236)</a></span></p>
+<p>Amplitude = 5; phase = 53.13°; power ratio = 25/9 ≈ 2.778, or +4.44 dB.</p>
+</div></details>
+<h3 id="wave-heading-35">Problem 3 — Polarization analysis</h3>
+<p>Given <span class="math-inline" data-display="false" data-math="inline" data-tex="\mathbf J=(2,i)^T" dir="ltr">\(\mathbf J=(2,i)^T\)</span>, determine the polarization, major and minor semiaxes, and the transmitted intensity fraction through an ideal linear polarizer oriented at 45° to x.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div>
+<p>The components are in quadrature but their amplitudes differ. The polarization is elliptical, with semiaxes 2 and 1. The transmitted amplitude is <span class="math-inline" data-display="false" data-math="inline" data-tex="(2+i)/\sqrt2" dir="ltr">\((2+i)/\sqrt2\)</span>; its squared magnitude is <span class="math-inline" data-display="false" data-math="inline" data-tex="5/2" dir="ltr">\(5/2\)</span>. The incident squared vector magnitude is 5, so the fraction is 1/2.</p>
+</div></details>
+<h3 id="wave-heading-36">Problem 4 — Dielectric relaxation</h3>
+<p>For <span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon_\infty=5" dir="ltr">\(\varepsilon_\infty=5\)</span>, <span class="math-inline" data-display="false" data-math="inline" data-tex="\Delta\varepsilon_r=75" dir="ltr">\(\Delta\varepsilon_r=75\)</span> and <span class="math-inline" data-display="false" data-math="inline" data-tex="\tau=1\ \mu\mathrm{s}" dir="ltr">\(\tau=1\ \mu\mathrm{s}\)</span>, find the loss peak frequency, real relative permittivity and loss factor at the peak.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-41"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="f_c=\frac1{2\pi\tau}=159.15\ \mathrm{kHz}." dir="ltr" role="group" tabindex="0">\[f_c=\frac1{2\pi\tau}=159.15\ \mathrm{kHz}.\]</span><a aria-label="Permanent link to Equation 1.237" class="equation-number" href="#eq-1-3-41">(1.237)</a></span></p>
+<p>At <span class="math-inline" data-display="false" data-math="inline" data-tex="\omega\tau=1" dir="ltr">\(\omega\tau=1\)</span>, <span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon_r'=5+75/2=42.5" dir="ltr">\(\varepsilon_r'=5+75/2=42.5\)</span> and <span class="math-inline" data-display="false" data-math="inline" data-tex="\varepsilon_r''=75/2=37.5" dir="ltr">\(\varepsilon_r''=75/2=37.5\)</span>. These values exclude a separate Ohmic contribution.</p>
+</div></details>
+<h3 id="wave-heading-37">Problem 5 — Loss and penetration</h3>
+<p>Suppose a harmonic forward wave has <span class="math-inline" data-display="false" data-math="inline" data-tex="\alpha=20\ \mathrm{Np/m}" dir="ltr">\(\alpha=20\ \mathrm{Np/m}\)</span>. Calculate its field and power e-folding lengths, and the remaining fractions at 5 cm.</p>
+<details class="solution"><summary>Reveal solution</summary>
+<div>
+<p><span class="wave-equation" dir="ltr" id="eq-1-3-42"><span aria-label="Displayed equation" class="math-display" data-display="true" data-math="block" data-tex="d_E=1/\alpha=5\ \mathrm{cm},\qquad d_P=1/(2\alpha)=2.5\ \mathrm{cm}." dir="ltr" role="group" tabindex="0">\[d_E=1/\alpha=5\ \mathrm{cm},\qquad d_P=1/(2\alpha)=2.5\ \mathrm{cm}.\]</span><a aria-label="Permanent link to Equation 1.238" class="equation-number" href="#eq-1-3-42">(1.238)</a></span></p>
+<p>At 5 cm, the field fraction is <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{-1}=0.368" dir="ltr">\(e^{-1}=0.368\)</span> and the power fraction is <span class="math-inline" data-display="false" data-math="inline" data-tex="e^{-2}=0.135" dir="ltr">\(e^{-2}=0.135\)</span>.</p>
+</div></details>
+<hr/>
+<h2 data-section="" id="wave-heading-38">12. Study resources and completion checklist</h2>
+<div aria-label="Scrollable data table" class="table-wrap table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Academic resource</th>
+<th>What to study</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-videos/">MIT 8.03 lecture videos</a></td>
+<td>Lectures 5, 12, 14, 17, 18, 19, 20: beats, EM waves, Fourier transform, polarization, media, interference.</td>
+</tr>
+<tr>
+<td><a href="https://www.acs.psu.edu/drussell/demos.html">Penn State animations</a></td>
+<td>Wave motion in space and time; superposition and beats.</td>
+</tr>
+<tr>
+<td><a href="https://phet.colorado.edu/en/simulations/wave-on-a-string">PhET Wave on a String</a></td>
+<td>Experiment with amplitude and frequency.</td>
+</tr>
+<tr>
+<td><a href="https://phet.colorado.edu/en/simulations/wave-interference">PhET Wave Interference</a></td>
+<td>Water, sound and light interference.</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves">OpenStax Mathematics of Waves</a></td>
+<td>Mathematical definitions and worked problems.</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves">OpenStax Energy Carried by EM Waves</a></td>
+<td>Intensity and energy transport.</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization">OpenStax Polarization</a></td>
+<td>Polarizers, Malus's law and visual animations.</td>
+</tr>
+<tr>
+<td><a href="https://itis.swiss/virtual-population/tissue-properties/database/dielectric-properties">IT’IS dielectric properties</a></td>
+<td>Actual frequency-dependent tissue data and model assignments.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="card" data-authored-widget="" id="checklist"></div>
+<h2 id="wave-heading-39">Next lesson</h2>
+<p><strong>Lesson 1.4 — Electromagnetic and acoustic waves</strong></p>
+<p>امواج الکترومغناطیسی و صوتی</p>
+<p>We will compare Maxwell's equations with acoustic governing equations, impedance, reflection, refraction, attenuation, ultrasound, photoacoustics and their biological applications.</p>
+<p>The central takeaway of Lesson 1.3 is that the frequency and amplitude of an applied field do not by themselves determine the biological response. The medium, geometry, material relaxation, boundary conditions and measurement method are equally important.</p>
+<details class="export-note"><summary>HTML edition notes</summary><p>All interactive diagrams are locally generated teaching models, not measured data. Academic animations, videos and external interactive simulations are linked and require internet access. Mathematics and the built-in laboratories work offline. The HTML uses a chat-like layout rather than an exact copy of the interface.</p></details><button data-filename="lesson-1-3-en.html" data-original-url="__BIOEM_LESSON_1_2_ASSETS__/lesson-1-3-en.html" id="download-lesson" type="button">Download this lesson for offline use</button></div>

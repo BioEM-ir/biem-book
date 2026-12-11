@@ -1,0 +1,50 @@
+.compact-lesson {
+  overflow-wrap: anywhere;
+}
+.compact-lesson :is(.card, #hero, #poltypes) {
+  min-width: 0;
+  padding: clamp(.55rem, 3vw, 1.2rem);
+  margin-block: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--canvas);
+}
+.compact-lesson .card > h3:first-child { margin-block-start: 0; }
+.compact-lesson svg { display: block; width: 100%; height: auto; overflow: visible; }
+.compact-lesson svg text { direction: ltr; unicode-bidi: plaintext; }
+.compact-lesson :is(.viz, .three, .values) { margin-block: .65rem; }
+.compact-lesson :is(.three, .stats) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: .55rem;
+}
+.compact-lesson .three { text-align: center; }
+.compact-lesson :is(.three > div, .stats > div) {
+  min-width: 0;
+  padding: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.compact-lesson .controls { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+.compact-lesson .control { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .4rem; }
+.compact-lesson .control input { flex-basis: 100%; }
+.compact-lesson .stats strong { display: block; unicode-bidi: plaintext; }
+.compact-lesson .caption { display: block; margin-block: .45rem; color: var(--muted); }
+.compact-lesson .legend span::before { content: none; }
+.compact-lesson :is(.buttons, #quiz button, .codewrap button) { margin-block: .5rem; }
+.compact-lesson .buttons { display: flex; gap: .35rem; flex-wrap: wrap; }
+.compact-lesson .progress { height: .42rem; background: var(--line); border-radius: 2rem; overflow: hidden; }
+.compact-lesson .progress i { height: 100%; display: block; background: var(--accent); }
+.compact-lesson .float { float: inline-end; direction: ltr; }
+.compact-lesson .choice { display: flex; align-items: baseline; gap: .42rem; cursor: pointer; }
+.compact-lesson .choice input { flex-shrink: 0; }
+.compact-lesson #quiz fieldset { min-inline-size: 0; border: 1px solid var(--line); border-radius: .45rem; margin-block: 1rem; }
+.compact-lesson .wrong { color: var(--lecture-caution); }
+.compact-lesson .correct { color: var(--accent); }
+.compact-lesson pre { max-width: 100%; overflow-x: auto; white-space: pre; }
+.compact-lesson .compact-figure img { aspect-ratio: auto; object-fit: contain; background: #f5f8fc; }
+.compact-lesson .clinical-figure img { width: auto; max-width: 100%; margin-inline: auto; }
+.compact-lesson figcaption small { display: block; color: var(--muted); }
+@media (max-width: 520px) {
+  .compact-lesson #hero.three { grid-template-columns: 1fr !important; }
+}

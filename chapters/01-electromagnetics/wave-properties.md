@@ -1,6 +1,6 @@
 ---
 title: "Frequency, amplitude and wave properties"
-tags: [planned]
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+Explore harmonic waves, amplitude, phase, polarization, and the frequency-dependent response of materials.

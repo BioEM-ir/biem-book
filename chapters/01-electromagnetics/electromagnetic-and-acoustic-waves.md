@@ -1,6 +1,6 @@
 ---
 title: "Electromagnetic and acoustic waves"
-tags: [planned]
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+Compare how electromagnetic and acoustic waves propagate, reflect, attenuate, and support biomedical imaging.

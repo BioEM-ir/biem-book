@@ -19,7 +19,8 @@ def original_text(value):
 
 
 def opaque(element):
-    return element.name in OPAQUE or element.has_attr("data-math") or element.get("lang") == "fa"
+    return (element.name in OPAQUE or element.has_attr("data-display") and element.has_attr("data-tex")
+            or element.get("lang") == "fa")
 
 
 def preserve_only(element):

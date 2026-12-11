@@ -1,0 +1,197 @@
+[
+  [
+    "wave-heading-1",
+    "Lesson 1.3 — Frequency, amplitude and wave properties",
+    2
+  ],
+  [
+    "wave-heading-2",
+    "Learning objectives",
+    2
+  ],
+  [
+    "wave-heading-3",
+    "1. Anatomy of a harmonic wave",
+    2
+  ],
+  [
+    "wave-heading-4",
+    "1.1 Spatial versus temporal measurements",
+    3
+  ],
+  [
+    "wave-heading-5",
+    "Interactive laboratory I — Harmonic wave explorer",
+    2
+  ],
+  [
+    "wave-heading-6",
+    "2. Frequency and wavelength in different media",
+    2
+  ],
+  [
+    "wave-heading-7",
+    "Worked example — RF versus optics",
+    3
+  ],
+  [
+    "wave-heading-8",
+    "Electrical size",
+    3
+  ],
+  [
+    "wave-heading-9",
+    "3. Amplitude, RMS, intensity and decibels",
+    2
+  ],
+  [
+    "wave-heading-10",
+    "Decibels",
+    3
+  ],
+  [
+    "wave-heading-11",
+    "Interactive laboratory II — Amplitude and energy",
+    2
+  ],
+  [
+    "wave-heading-12",
+    "4. Phase, phase difference and complex phasors",
+    2
+  ],
+  [
+    "wave-heading-13",
+    "4.1 Complex representation",
+    3
+  ],
+  [
+    "wave-heading-14",
+    "4.2 Superposition and interference",
+    3
+  ],
+  [
+    "wave-heading-15",
+    "Interactive laboratory III — Phasor addition and interference",
+    2
+  ],
+  [
+    "wave-heading-16",
+    "Photonics example — Optical phase sensing",
+    3
+  ],
+  [
+    "wave-heading-17",
+    "5. Polarization — The vector nature of electromagnetic waves",
+    2
+  ],
+  [
+    "wave-heading-18",
+    "Interactive laboratory IV — Polarization ellipse",
+    2
+  ],
+  [
+    "wave-heading-19",
+    "5.1 Polarizers and Malus's law",
+    3
+  ],
+  [
+    "wave-heading-20",
+    "6. Coherence, bandwidth and finite-duration waves",
+    2
+  ],
+  [
+    "wave-heading-21",
+    "6.1 Pulse duration and bandwidth",
+    3
+  ],
+  [
+    "wave-heading-22",
+    "Interactive laboratory V — Coherence and bandwidth",
+    2
+  ],
+  [
+    "wave-heading-23",
+    "7. Frequency-domain electromagnetics and material response",
+    2
+  ],
+  [
+    "wave-heading-24",
+    "7.1 Complex permittivity and propagation",
+    3
+  ],
+  [
+    "wave-heading-25",
+    "Interactive laboratory VI — Lossy dielectric propagation",
+    2
+  ],
+  [
+    "wave-heading-26",
+    "7.2 Dielectric relaxation — why frequency matters biologically",
+    3
+  ],
+  [
+    "wave-heading-27",
+    "Interactive laboratory VII — Dielectric relaxation",
+    2
+  ],
+  [
+    "wave-heading-28",
+    "8. Biological and biomedical applications",
+    2
+  ],
+  [
+    "wave-heading-29",
+    "Example — Membrane charging as a frequency filter",
+    3
+  ],
+  [
+    "wave-heading-30",
+    "9. Computational laboratory — Frequency-dependent response",
+    2
+  ],
+  [
+    "wave-heading-31",
+    "10. Knowledge assessment",
+    2
+  ],
+  [
+    "wave-heading-32",
+    "11. Advanced mathematical homework",
+    2
+  ],
+  [
+    "wave-heading-33",
+    "Problem 1 — Harmonic wave parameters",
+    3
+  ],
+  [
+    "wave-heading-34",
+    "Problem 2 — Phasor addition",
+    3
+  ],
+  [
+    "wave-heading-35",
+    "Problem 3 — Polarization analysis",
+    3
+  ],
+  [
+    "wave-heading-36",
+    "Problem 4 — Dielectric relaxation",
+    3
+  ],
+  [
+    "wave-heading-37",
+    "Problem 5 — Loss and penetration",
+    3
+  ],
+  [
+    "wave-heading-38",
+    "12. Study resources and completion checklist",
+    2
+  ],
+  [
+    "wave-heading-39",
+    "Next lesson",
+    2
+  ]
+]

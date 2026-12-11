@@ -99,22 +99,22 @@ def apply_media(main, soup, media, label, lang):
         original_link["aria-label"] = f'{label("Original image from the supplied lesson")} · {image["alt"]}'
 
 
-def add_equations(main, soup, label):
+def add_equations(main, soup, label, lesson=2, previous_total=54):
     index = soup.new_tag("details", attrs={"class": "equation-index"})
     summary = soup.new_tag("summary")
     summary.string = label("Equation references")
     groups = soup.new_tag("ul")
     index.extend([summary, groups])
     main.insert(0, index)
-    section = label("Lesson 1.2")
+    section = label(f"Lesson 1.{lesson}")
     previous = ""
-    number = 54
+    number = previous_total
     for node in main.select("h2, [data-math=block]"):
         if node.name == "h2":
             section = node.get_text(" ", strip=True)
             continue
         number += 1
-        anchor = f"eq-1-2-{number - 54}"
+        anchor = f"eq-1-{lesson}-{number - previous_total}"
         node.wrap(soup.new_tag("span", attrs={"class": "wave-equation", "id": anchor, "dir": "ltr"}))
         node["tabindex"] = "0"
         node["role"] = "group"
@@ -143,15 +143,15 @@ def mark_callouts(main, soup, label):
         chip = soup.new_tag("span", attrs={"class": "lecture-callout-label"})
         chip.string = label({"example": "Worked example", "caution": "Caution", "equation": "Key equation"}[kind])
         paragraph.insert(0, chip)
-    heading = main.select_one("[data-worked-example]")
-    example = soup.new_tag("section", attrs={"class": "lecture-callout lecture-example",
-                                             "aria-labelledby": heading["id"]})
-    heading["class"] = ["lecture-callout-label"]
-    heading.insert_before(example)
-    for node in [heading, *heading.next_siblings]:
-        if node is not heading and getattr(node, "name", "") in {"h2", "h3"}:
-            break
-        example.append(node.extract())
+    for heading in main.select("[data-worked-example]"):
+        example = soup.new_tag("section", attrs={"class": "lecture-callout lecture-example",
+                                                 "aria-labelledby": heading["id"]})
+        heading["class"] = ["lecture-callout-label"]
+        heading.insert_before(example)
+        for node in [heading, *heading.next_siblings]:
+            if node is not heading and getattr(node, "name", "") in {"h2", "h3"}:
+                break
+            example.append(node.extract())
 
 
 def adapt_content(soup, translations, ui, media, lang):
