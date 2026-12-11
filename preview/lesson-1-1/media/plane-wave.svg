@@ -1,0 +1,3769 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   id="svg60883"
+   version="1.1"
+   viewBox="0 0 226.29271 200.45935"
+   height="200.45935mm"
+   width="226.29271mm">
+  <defs
+     id="defs60877">
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker71769"
+       style="overflow:visible">
+      <path
+         id="path71767"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow1Mstart"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(0.4,0,0,0.4,4,0)"
+         style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path827" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker70833"
+       style="overflow:visible">
+      <path
+         id="path70831"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker69869"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path69867" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker68989"
+       style="overflow:visible">
+      <path
+         id="path68987"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker68547"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path68545" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow1Mend"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path830" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker1721"
+       style="overflow:visible">
+      <path
+         id="path1719"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker46426"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path46424" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker48252"
+       style="overflow:visible">
+      <path
+         id="path48250"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker48570"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path48568" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker48834"
+       style="overflow:visible">
+      <path
+         id="path48832"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#ff0004;fill-opacity:1;fill-rule:evenodd;stroke:#ff0004;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker49882"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill:#ff0004;fill-opacity:1;fill-rule:evenodd;stroke:#ff0004;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path49880" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker49608"
+       style="overflow:visible">
+      <path
+         id="path49606"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#ff0004;fill-opacity:1;fill-rule:evenodd;stroke:#ff0004;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker49244"
+       style="overflow:visible">
+      <path
+         id="path49242"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#ff0004;fill-opacity:1;fill-rule:evenodd;stroke:#ff0004;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker52248"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path52246" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker14011"
+       style="overflow:visible">
+      <path
+         id="path14009"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker13183"
+       style="overflow:visible">
+      <path
+         id="path13181"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker13431"
+       style="overflow:visible">
+      <path
+         id="path13429"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker50720"
+       style="overflow:visible">
+      <path
+         id="path50718"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker53150"
+       refX="0"
+       refY="0"
+       orient="auto">
+      <path
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         id="path53148" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker52766"
+       style="overflow:visible">
+      <path
+         id="path52764"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#1ab111;fill-opacity:1;fill-rule:evenodd;stroke:#1ab111;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+  </defs>
+  <metadata
+     id="metadata60880">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     transform="translate(168.56354,-106.83233)"
+     id="layer1">
+    <g
+       style="stroke-width:1.29253411"
+       transform="matrix(0.59857143,-0.59857143,0,1,-111.7411,238.10854)"
+       id="g54901">
+      <rect
+         y="-115.11743"
+         x="-60.854164"
+         height="73.502464"
+         width="73.818748"
+         id="rect54755"
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68396592;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke" />
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-80.790214,-199.44486)"
+         id="g54763">
+        <g
+           style="stroke-width:1.13426459"
+           id="g54761">
+          <path
+             id="path54757"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54759" />
+        </g>
+      </g>
+      <g
+         id="g54771"
+         transform="matrix(1.1395349,0,0,1.1395349,-64.915214,-199.44486)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g54769"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54765" />
+          <path
+             id="path54767"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g54779"
+         transform="matrix(1.1395349,0,0,1.1395349,-49.040214,-199.44486)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g54777"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54773" />
+          <path
+             id="path54775"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-33.165214,-199.44486)"
+         id="g54787">
+        <g
+           style="stroke-width:1.13426459"
+           id="g54785">
+          <path
+             id="path54781"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54783" />
+        </g>
+      </g>
+      <path
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker46426)"
+         d="M 13.229167,-102.20455 H 5.2916667"
+         id="path54789" />
+      <g
+         id="g54797"
+         transform="matrix(1.1395349,0,0,1.1395349,-80.790214,-183.56986)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g54795"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54791" />
+          <path
+             id="path54793"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-64.915214,-183.56986)"
+         id="g54805">
+        <g
+           style="stroke-width:1.13426459"
+           id="g54803">
+          <path
+             id="path54799"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54801" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-49.040214,-183.56986)"
+         id="g54813">
+        <g
+           style="stroke-width:1.13426459"
+           id="g54811">
+          <path
+             id="path54807"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54809" />
+        </g>
+      </g>
+      <g
+         id="g54821"
+         transform="matrix(1.1395349,0,0,1.1395349,-33.165214,-183.56986)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g54819"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54815" />
+          <path
+             id="path54817"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <path
+         id="path54823"
+         d="M 13.229166,-86.329554 H 5.2916662"
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker48252)" />
+      <g
+         id="g54831"
+         transform="matrix(1.1395349,0,0,1.1395349,-80.790214,-167.69486)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g54829"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54825" />
+          <path
+             id="path54827"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-64.915214,-167.69486)"
+         id="g54839">
+        <g
+           style="stroke-width:1.13426459"
+           id="g54837">
+          <path
+             id="path54833"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54835" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-49.040214,-167.69486)"
+         id="g54847">
+        <g
+           style="stroke-width:1.13426459"
+           id="g54845">
+          <path
+             id="path54841"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54843" />
+        </g>
+      </g>
+      <g
+         id="g54855"
+         transform="matrix(1.1395349,0,0,1.1395349,-33.165214,-167.69486)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g54853"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54849" />
+          <path
+             id="path54851"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <path
+         id="path54857"
+         d="M 13.229167,-70.454553 H 5.2916669"
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker46426)" />
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-80.790214,-151.81986)"
+         id="g54865">
+        <g
+           style="stroke-width:1.13426459"
+           id="g54863">
+          <path
+             id="path54859"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54861" />
+        </g>
+      </g>
+      <g
+         id="g54873"
+         transform="matrix(1.1395349,0,0,1.1395349,-64.915214,-151.81986)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g54871"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54867" />
+          <path
+             id="path54869"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g54881"
+         transform="matrix(1.1395349,0,0,1.1395349,-49.040214,-151.81986)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g54879"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54875" />
+          <path
+             id="path54877"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-33.165214,-151.81986)"
+         id="g54889">
+        <g
+           style="stroke-width:1.13426459"
+           id="g54887">
+          <path
+             id="path54883"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54885" />
+        </g>
+      </g>
+      <path
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker48570)"
+         d="M 13.229166,-54.579554 H 5.2916664"
+         id="path54891" />
+      <path
+         id="path54893"
+         d="m 0.0207011,-41.350386 v -7.9375"
+         style="fill:none;stroke:#ff0004;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker48834)" />
+      <path
+         style="fill:none;stroke:#ff0004;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker49882)"
+         d="m -15.854298,-41.350387 v -7.9375"
+         id="path54895" />
+      <path
+         style="fill:none;stroke:#ff0004;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker49608)"
+         d="m -31.729299,-41.350386 v -7.9375"
+         id="path54897" />
+      <path
+         id="path54899"
+         d="m -47.604298,-41.350387 v -7.9375"
+         style="fill:none;stroke:#ff0004;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker49244)" />
+    </g>
+    <path
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -140.11118,196.45833 -4.54096,4.46359 0.88193,0.68252 -3.56359,1.74391 12.26598,3.61924 -0.13424,-8.3926 z"
+       id="path68957" />
+    <path
+       id="path68523"
+       d="m -139.96458,196.45833 v -7.9375 l 0.79375,0.52917 -1.05833,-4.49793 5.29166,3.02382 v 10.9991 z"
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <g
+       style="stroke-width:1.2925396"
+       id="g55049"
+       transform="matrix(0.59856637,-0.59856637,0,1,-93.919492,138.63408)">
+      <rect
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68396884;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke"
+         id="rect54903"
+         width="73.554169"
+         height="73.554169"
+         x="-68.527084"
+         y="-14.94375" />
+      <g
+         id="g54911"
+         transform="matrix(0.95323866,0,0,0.95348836,-35.680717,-83.343506)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g54909"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54905" />
+          <path
+             id="path54907"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-51.555717,-83.343506)"
+         id="g54919">
+        <g
+           style="stroke-width:1.35576773"
+           id="g54917">
+          <path
+             id="path54913"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54915" />
+        </g>
+      </g>
+      <g
+         id="g54927"
+         transform="matrix(0.95323866,0,0,0.95348836,-67.430717,-83.343506)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g54925"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54921" />
+          <path
+             id="path54923"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-83.308466,-83.343484)"
+         id="g54935">
+        <g
+           style="stroke-width:1.35576773"
+           id="g54933">
+          <path
+             id="path54929"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54931" />
+        </g>
+      </g>
+      <path
+         id="path54937"
+         d="M 5.2916667,-1.9791667 H -1.3211816"
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker52248)" />
+      <path
+         id="path54939"
+         d="M -15.875,58.875 V 52.26042"
+         style="fill:none;stroke:#ff0000;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker14011)" />
+      <path
+         style="fill:none;stroke:#ff0000;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker13183)"
+         d="M -29.100696,58.875 V 52.26042"
+         id="path54941" />
+      <path
+         style="fill:none;stroke:#ff0000;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker13431)"
+         d="M -42.326401,58.875 V 52.26042"
+         id="path54943" />
+      <path
+         id="path54945"
+         d="M -55.552107,58.875 V 52.26042"
+         style="fill:none;stroke:#ff0000;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker50720)" />
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-35.677968,-67.468528)"
+         id="g54953">
+        <g
+           style="stroke-width:1.35576773"
+           id="g54951">
+          <path
+             id="path54947"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54949" />
+        </g>
+      </g>
+      <g
+         id="g54961"
+         transform="matrix(0.95323866,0,0,0.95348836,-51.552968,-67.468528)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g54959"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54955" />
+          <path
+             id="path54957"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-67.427968,-67.468528)"
+         id="g54969">
+        <g
+           style="stroke-width:1.35576773"
+           id="g54967">
+          <path
+             id="path54963"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54965" />
+        </g>
+      </g>
+      <g
+         id="g54977"
+         transform="matrix(0.95323866,0,0,0.95348836,-83.305717,-67.468506)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g54975"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54971" />
+          <path
+             id="path54973"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <path
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker53150)"
+         d="M 5.2944153,13.895812 H -1.318433"
+         id="path54979" />
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-35.680717,-51.593506)"
+         id="g54987">
+        <g
+           style="stroke-width:1.35576773"
+           id="g54985">
+          <path
+             id="path54981"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54983" />
+        </g>
+      </g>
+      <g
+         id="g54995"
+         transform="matrix(0.95323866,0,0,0.95348836,-51.555717,-51.593506)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g54993"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path54989" />
+          <path
+             id="path54991"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-67.430717,-51.593506)"
+         id="g55003">
+        <g
+           style="stroke-width:1.35576773"
+           id="g55001">
+          <path
+             id="path54997"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path54999" />
+        </g>
+      </g>
+      <g
+         id="g55011"
+         transform="matrix(0.95323866,0,0,0.95348836,-83.308466,-51.593484)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g55009"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55005" />
+          <path
+             id="path55007"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <path
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker52248)"
+         d="M 5.2916663,29.770833 H -1.321182"
+         id="path55013" />
+      <g
+         id="g55021"
+         transform="matrix(0.95323866,0,0,0.95348836,-35.677968,-35.718528)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g55019"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55015" />
+          <path
+             id="path55017"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-51.552968,-35.718528)"
+         id="g55029">
+        <g
+           style="stroke-width:1.35576773"
+           id="g55027">
+          <path
+             id="path55023"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55025" />
+        </g>
+      </g>
+      <g
+         id="g55037"
+         transform="matrix(0.95323866,0,0,0.95348836,-67.427968,-35.718528)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g55035"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55031" />
+          <path
+             id="path55033"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-83.305717,-35.718506)"
+         id="g55045">
+        <g
+           style="stroke-width:1.35576773"
+           id="g55043">
+          <path
+             id="path55039"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55041" />
+        </g>
+      </g>
+      <path
+         id="path55047"
+         d="M 5.2944149,45.645812 H -1.3184334"
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker52766)" />
+    </g>
+    <path
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -126.92136,201.76966 -0.0213,-6.00902 0.79375,0.47019 -0.97968,-4.57658 5.40962,4.43943 -0.0393,7.755 z"
+       id="path68525" />
+    <path
+       id="path68961"
+       d="m -126.88059,201.77163 -3.62339,3.68504 0.77071,0.59911 -3.31334,1.60488 11.2928,1.66334 -0.0786,-5.51913 z"
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <g
+       style="stroke-width:1.29409039"
+       id="g55181"
+       transform="matrix(0.59713262,-0.59713262,0,1,-137.50747,203.6533)">
+      <rect
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68478942;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke"
+         id="rect55051"
+         width="73.818748"
+         height="73.502464"
+         x="26.458334"
+         y="-17.854166" />
+      <g
+         id="g55059"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-40.031982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55057"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55053" />
+          <path
+             id="path55055"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-40.031982)"
+         id="g55067">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55065">
+          <path
+             id="path55061"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55063" />
+        </g>
+      </g>
+      <g
+         id="g55075"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-40.031982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55073"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55069" />
+          <path
+             id="path55071"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-40.031982)"
+         id="g55083">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55081">
+          <path
+             id="path55077"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55079" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-24.156982)"
+         id="g55091">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55089">
+          <path
+             id="path55085"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55087" />
+        </g>
+      </g>
+      <g
+         id="g55099"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-24.156982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55097"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55093" />
+          <path
+             id="path55095"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-24.156982)"
+         id="g55107">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55105">
+          <path
+             id="path55101"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55103" />
+        </g>
+      </g>
+      <g
+         id="g55115"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-24.156982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55113"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55109" />
+          <path
+             id="path55111"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-8.2819818)"
+         id="g55123">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55121">
+          <path
+             id="path55117"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55119" />
+        </g>
+      </g>
+      <g
+         id="g55131"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-8.2819818)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55129"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55125" />
+          <path
+             id="path55127"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-8.2819818)"
+         id="g55139">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55137">
+          <path
+             id="path55133"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55135" />
+        </g>
+      </g>
+      <g
+         id="g55147"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-8.2819818)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55145"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55141" />
+          <path
+             id="path55143"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g55155"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,7.5930182)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55153"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55149" />
+          <path
+             id="path55151"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,7.5930182)"
+         id="g55163">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55161">
+          <path
+             id="path55157"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55159" />
+        </g>
+      </g>
+      <g
+         id="g55171"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,7.5930182)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55169"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55165" />
+          <path
+             id="path55167"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,7.5930182)"
+         id="g55179">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55177">
+          <path
+             id="path55173"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55175" />
+        </g>
+      </g>
+    </g>
+    <path
+       id="path68527"
+       d="m -113.6141,207.05038 0.0621,-0.72604 0.79375,0.498 -1.03529,-4.49317 5.24278,5.69066 0.0441,1.13738 z"
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <path
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -113.58973,207.11022 -0.50305,0.68208 0.79616,0.59391 -3.29368,1.68352 8.12398,-0.6853 -0.0752,-0.24097 z"
+       id="path68963" />
+    <g
+       style="stroke-width:1.29409039"
+       id="g55313"
+       transform="matrix(-0.59713262,0.59713262,0,-1,-48.600449,171.06125)">
+      <rect
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68478942;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke"
+         id="rect55183"
+         width="73.818748"
+         height="73.502464"
+         x="26.458334"
+         y="-17.854166" />
+      <g
+         id="g55191"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-40.031982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55189"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55185" />
+          <path
+             id="path55187"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-40.031982)"
+         id="g55199">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55197">
+          <path
+             id="path55193"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55195" />
+        </g>
+      </g>
+      <g
+         id="g55207"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-40.031982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55205"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55201" />
+          <path
+             id="path55203"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-40.031982)"
+         id="g55215">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55213">
+          <path
+             id="path55209"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55211" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-24.156982)"
+         id="g55223">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55221">
+          <path
+             id="path55217"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55219" />
+        </g>
+      </g>
+      <g
+         id="g55231"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-24.156982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55229"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55225" />
+          <path
+             id="path55227"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-24.156982)"
+         id="g55239">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55237">
+          <path
+             id="path55233"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55235" />
+        </g>
+      </g>
+      <g
+         id="g55247"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-24.156982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55245"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55241" />
+          <path
+             id="path55243"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-8.2819818)"
+         id="g55255">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55253">
+          <path
+             id="path55249"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55251" />
+        </g>
+      </g>
+      <g
+         id="g55263"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-8.2819818)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55261"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55257" />
+          <path
+             id="path55259"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-8.2819818)"
+         id="g55271">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55269">
+          <path
+             id="path55265"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55267" />
+        </g>
+      </g>
+      <g
+         id="g55279"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-8.2819818)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55277"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55273" />
+          <path
+             id="path55275"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g55287"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,7.5930182)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55285"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55281" />
+          <path
+             id="path55283"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,7.5930182)"
+         id="g55295">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55293">
+          <path
+             id="path55289"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55291" />
+        </g>
+      </g>
+      <g
+         id="g55303"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,7.5930182)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g55301"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55297" />
+          <path
+             id="path55299"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,7.5930182)"
+         id="g55311">
+        <g
+           style="stroke-width:3.11884928"
+           id="g55309">
+          <path
+             id="path55305"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55307" />
+        </g>
+      </g>
+    </g>
+    <path
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -100.10912,212.4513 -0.46648,4.45077 5.315824,5.88517 c -0.0084,-0.23393 -0.03455,-8.28218 -0.03455,-8.28218 z"
+       id="path68529" />
+    <path
+       id="path68967"
+       d="m -100.1645,212.62967 2.472101,-3.65553 2.408859,-0.0178 -0.02739,5.59535 z"
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <g
+       style="stroke-width:1.2941016"
+       transform="matrix(0.5971223,-0.5971223,0,1,-189.48561,292.14395)"
+       id="g56269">
+      <rect
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68479538;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke"
+         id="rect55315"
+         width="73.554169"
+         height="73.554169"
+         x="-231.37044"
+         y="-56.229164"
+         transform="scale(-1)" />
+      <g
+         id="g55323"
+         transform="matrix(-0.95323866,0,0,-0.95348836,198.52407,124.62892)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g55321"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55317" />
+          <path
+             id="path55319"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,214.39907,124.62892)"
+         id="g55331">
+        <g
+           style="stroke-width:1.35740614"
+           id="g55329">
+          <path
+             id="path55325"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55327" />
+        </g>
+      </g>
+      <g
+         id="g55339"
+         transform="matrix(-0.95323866,0,0,-0.95348836,230.27407,124.62892)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g55337"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55333" />
+          <path
+             id="path55335"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,246.15182,124.6289)"
+         id="g55347">
+        <g
+           style="stroke-width:1.35740614"
+           id="g55345">
+          <path
+             id="path55341"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55343" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,198.52133,108.75394)"
+         id="g55365">
+        <g
+           style="stroke-width:1.35740614"
+           id="g55363">
+          <path
+             id="path55359"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55361" />
+        </g>
+      </g>
+      <g
+         id="g55373"
+         transform="matrix(-0.95323866,0,0,-0.95348836,214.39633,108.75394)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g55371"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55367" />
+          <path
+             id="path55369"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,230.27133,108.75394)"
+         id="g55381">
+        <g
+           style="stroke-width:1.35740614"
+           id="g55379">
+          <path
+             id="path55375"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55377" />
+        </g>
+      </g>
+      <g
+         id="g55389"
+         transform="matrix(-0.95323866,0,0,-0.95348836,246.14907,108.75392)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g55387"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55383" />
+          <path
+             id="path55385"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,198.52407,92.87892)"
+         id="g55399">
+        <g
+           style="stroke-width:1.35740614"
+           id="g55397">
+          <path
+             id="path55393"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55395" />
+        </g>
+      </g>
+      <g
+         id="g55407"
+         transform="matrix(-0.95323866,0,0,-0.95348836,214.39907,92.87892)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g55405"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55401" />
+          <path
+             id="path55403"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,230.27407,92.87892)"
+         id="g55415">
+        <g
+           style="stroke-width:1.35740614"
+           id="g55413">
+          <path
+             id="path55409"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55411" />
+        </g>
+      </g>
+      <g
+         id="g55423"
+         transform="matrix(-0.95323866,0,0,-0.95348836,246.15182,92.878898)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g55421"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55417" />
+          <path
+             id="path55419"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g55433"
+         transform="matrix(-0.95323866,0,0,-0.95348836,198.52133,77.003942)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g55431"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55427" />
+          <path
+             id="path55429"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,214.39633,77.003942)"
+         id="g55441">
+        <g
+           style="stroke-width:1.35740614"
+           id="g55439">
+          <path
+             id="path55435"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55437" />
+        </g>
+      </g>
+      <g
+         id="g55449"
+         transform="matrix(-0.95323866,0,0,-0.95348836,230.27133,77.003942)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g55447"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path55443" />
+          <path
+             id="path55445"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,246.14907,77.00392)"
+         id="g55457">
+        <g
+           style="stroke-width:1.35740614"
+           id="g55455">
+          <path
+             id="path55451"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path55453" />
+        </g>
+      </g>
+    </g>
+    <path
+       id="path68531"
+       d="m -87.250691,217.68118 0.0054,5.11925 0.690995,-1.41203 -0.795753,6.26992 5.420582,2.87543 c -0.0084,-0.23393 -0.152518,-10.79881 -0.152518,-10.79881 z"
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <path
+       id="path68969"
+       d="m -87.202648,217.56496 3.083814,-3.016 -0.677513,1.98416 2.795651,-4.07214 -0.134152,7.87868 -0.0196,-0.74146 z"
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <g
+       style="stroke-width:1.29409039"
+       transform="matrix(0.59713262,-0.59713262,0,1,-189.8018,258.01258)"
+       id="g57251">
+      <rect
+         y="-109.14584"
+         x="-254.31628"
+         height="73.502464"
+         width="73.818748"
+         id="rect56271"
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68478942;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke"
+         transform="scale(-1)" />
+      <g
+         style="stroke-width:1.13563037"
+         transform="matrix(-1.1395349,0,0,-1.1395349,274.25233,193.47327)"
+         id="g56279">
+        <g
+           style="stroke-width:1.13563037"
+           id="g56277">
+          <path
+             id="path56273"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path56275" />
+        </g>
+      </g>
+      <g
+         id="g56287"
+         transform="matrix(-1.1395349,0,0,-1.1395349,258.37733,193.47327)"
+         style="stroke-width:1.13563037">
+        <g
+           id="g56285"
+           style="stroke-width:1.13563037">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path56281" />
+          <path
+             id="path56283"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g56295"
+         transform="matrix(-1.1395349,0,0,-1.1395349,242.50233,193.47327)"
+         style="stroke-width:1.13563037">
+        <g
+           id="g56293"
+           style="stroke-width:1.13563037">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path56289" />
+          <path
+             id="path56291"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13563037"
+         transform="matrix(-1.1395349,0,0,-1.1395349,226.62733,193.47327)"
+         id="g56303">
+        <g
+           style="stroke-width:1.13563037"
+           id="g56301">
+          <path
+             id="path56297"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path56299" />
+        </g>
+      </g>
+      <g
+         id="g56313"
+         transform="matrix(-1.1395349,0,0,-1.1395349,274.25233,177.59827)"
+         style="stroke-width:1.13563037">
+        <g
+           id="g56311"
+           style="stroke-width:1.13563037">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path56307" />
+          <path
+             id="path56309"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13563037"
+         transform="matrix(-1.1395349,0,0,-1.1395349,258.37733,177.59827)"
+         id="g56321">
+        <g
+           style="stroke-width:1.13563037"
+           id="g56319">
+          <path
+             id="path56315"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path56317" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13563037"
+         transform="matrix(-1.1395349,0,0,-1.1395349,242.50233,177.59827)"
+         id="g56329">
+        <g
+           style="stroke-width:1.13563037"
+           id="g56327">
+          <path
+             id="path56323"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path56325" />
+        </g>
+      </g>
+      <g
+         id="g56337"
+         transform="matrix(-1.1395349,0,0,-1.1395349,226.62733,177.59827)"
+         style="stroke-width:1.13563037">
+        <g
+           id="g56335"
+           style="stroke-width:1.13563037">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path56331" />
+          <path
+             id="path56333"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g56347"
+         transform="matrix(-1.1395349,0,0,-1.1395349,274.25233,161.72327)"
+         style="stroke-width:1.13563037">
+        <g
+           id="g56345"
+           style="stroke-width:1.13563037">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path56341" />
+          <path
+             id="path56343"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13563037"
+         transform="matrix(-1.1395349,0,0,-1.1395349,258.37733,161.72327)"
+         id="g56355">
+        <g
+           style="stroke-width:1.13563037"
+           id="g56353">
+          <path
+             id="path56349"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path56351" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13563037"
+         transform="matrix(-1.1395349,0,0,-1.1395349,242.50233,161.72327)"
+         id="g56363">
+        <g
+           style="stroke-width:1.13563037"
+           id="g56361">
+          <path
+             id="path56357"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path56359" />
+        </g>
+      </g>
+      <g
+         id="g56371"
+         transform="matrix(-1.1395349,0,0,-1.1395349,226.62733,161.72327)"
+         style="stroke-width:1.13563037">
+        <g
+           id="g56369"
+           style="stroke-width:1.13563037">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path56365" />
+          <path
+             id="path56367"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13563037"
+         transform="matrix(-1.1395349,0,0,-1.1395349,274.25233,145.84827)"
+         id="g56381">
+        <g
+           style="stroke-width:1.13563037"
+           id="g56379">
+          <path
+             id="path56375"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path56377" />
+        </g>
+      </g>
+      <g
+         id="g56389"
+         transform="matrix(-1.1395349,0,0,-1.1395349,258.37733,145.84827)"
+         style="stroke-width:1.13563037">
+        <g
+           id="g56387"
+           style="stroke-width:1.13563037">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path56383" />
+          <path
+             id="path56385"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g56397"
+         transform="matrix(-1.1395349,0,0,-1.1395349,242.50233,145.84827)"
+         style="stroke-width:1.13563037">
+        <g
+           id="g56395"
+           style="stroke-width:1.13563037">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path56391" />
+          <path
+             id="path56393"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13563037"
+         transform="matrix(-1.1395349,0,0,-1.1395349,226.62733,145.84827)"
+         id="g56405">
+        <g
+           style="stroke-width:1.13563037"
+           id="g56403">
+          <path
+             id="path56399"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60093772;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path56401" />
+        </g>
+      </g>
+    </g>
+    <path
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -74.03836,223.02903 0.04472,6.88876 0.612351,-1.45135 -0.795753,6.15195 5.341937,1.30253 c -0.0084,-0.23393 -0.07387,-10.87745 -0.07387,-10.87745 z"
+       id="path68533" />
+    <path
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -74.009107,222.90354 4.19602,-4.15601 -0.747026,2.09538 1.764268,-2.56787 -0.02604,6.55052 z"
+       id="path68971" />
+    <g
+       id="g57383"
+       transform="matrix(0.5971223,-0.5971223,0,1,-163.02728,302.72728)"
+       style="stroke-width:1.2941016">
+      <rect
+         transform="scale(-1)"
+         y="-56.229164"
+         x="-231.37044"
+         height="73.554169"
+         width="73.554169"
+         id="rect57253"
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68479538;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke" />
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,198.52407,124.62892)"
+         id="g57261">
+        <g
+           style="stroke-width:1.35740614"
+           id="g57259">
+          <path
+             id="path57255"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57257" />
+        </g>
+      </g>
+      <g
+         id="g57269"
+         transform="matrix(-0.95323866,0,0,-0.95348836,214.39907,124.62892)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g57267"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57263" />
+          <path
+             id="path57265"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,230.27407,124.62892)"
+         id="g57277">
+        <g
+           style="stroke-width:1.35740614"
+           id="g57275">
+          <path
+             id="path57271"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57273" />
+        </g>
+      </g>
+      <g
+         id="g57285"
+         transform="matrix(-0.95323866,0,0,-0.95348836,246.15182,124.6289)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g57283"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57279" />
+          <path
+             id="path57281"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g57293"
+         transform="matrix(-0.95323866,0,0,-0.95348836,198.52133,108.75394)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g57291"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57287" />
+          <path
+             id="path57289"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,214.39633,108.75394)"
+         id="g57301">
+        <g
+           style="stroke-width:1.35740614"
+           id="g57299">
+          <path
+             id="path57295"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57297" />
+        </g>
+      </g>
+      <g
+         id="g57309"
+         transform="matrix(-0.95323866,0,0,-0.95348836,230.27133,108.75394)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g57307"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57303" />
+          <path
+             id="path57305"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,246.14907,108.75392)"
+         id="g57317">
+        <g
+           style="stroke-width:1.35740614"
+           id="g57315">
+          <path
+             id="path57311"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57313" />
+        </g>
+      </g>
+      <g
+         id="g57325"
+         transform="matrix(-0.95323866,0,0,-0.95348836,198.52407,92.87892)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g57323"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57319" />
+          <path
+             id="path57321"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,214.39907,92.87892)"
+         id="g57333">
+        <g
+           style="stroke-width:1.35740614"
+           id="g57331">
+          <path
+             id="path57327"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57329" />
+        </g>
+      </g>
+      <g
+         id="g57341"
+         transform="matrix(-0.95323866,0,0,-0.95348836,230.27407,92.87892)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g57339"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57335" />
+          <path
+             id="path57337"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,246.15182,92.878898)"
+         id="g57349">
+        <g
+           style="stroke-width:1.35740614"
+           id="g57347">
+          <path
+             id="path57343"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57345" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,198.52133,77.003942)"
+         id="g57357">
+        <g
+           style="stroke-width:1.35740614"
+           id="g57355">
+          <path
+             id="path57351"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57353" />
+        </g>
+      </g>
+      <g
+         id="g57365"
+         transform="matrix(-0.95323866,0,0,-0.95348836,214.39633,77.003942)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g57363"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57359" />
+          <path
+             id="path57361"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35740614"
+         transform="matrix(-0.95323866,0,0,-0.95348836,230.27133,77.003942)"
+         id="g57373">
+        <g
+           style="stroke-width:1.35740614"
+           id="g57371">
+          <path
+             id="path57367"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57369" />
+        </g>
+      </g>
+      <g
+         id="g57381"
+         transform="matrix(-0.95323866,0,0,-0.95348836,246.14907,77.00392)"
+         style="stroke-width:1.35740614">
+        <g
+           id="g57379"
+           style="stroke-width:1.35740614">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57375" />
+          <path
+             id="path57377"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71829414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+    </g>
+    <path
+       id="path68535"
+       d="M -60.854167,228.20833 V 233.5 l 0.79375,-1.85208 -0.979688,6.45729 5.389193,-0.0918 c -0.0084,-0.23393 -0.07387,-7.79064 -0.07387,-7.79064 z"
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <path
+       id="path68973"
+       d="m -60.734536,228.13091 3.094993,-3.07464 -0.747026,2.03639 2.806312,-4.0228 -0.0064,7.10104 z"
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <g
+       transform="matrix(-0.59713262,0.59713262,0,-1,4.3162181,192.22792)"
+       id="g57515"
+       style="stroke-width:1.29409039">
+      <rect
+         y="-17.854166"
+         x="26.458334"
+         height="73.502464"
+         width="73.818748"
+         id="rect57385"
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68478942;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke" />
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-40.031982)"
+         id="g57393">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57391">
+          <path
+             id="path57387"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57389" />
+        </g>
+      </g>
+      <g
+         id="g57401"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-40.031982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57399"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57395" />
+          <path
+             id="path57397"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-40.031982)"
+         id="g57409">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57407">
+          <path
+             id="path57403"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57405" />
+        </g>
+      </g>
+      <g
+         id="g57417"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-40.031982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57415"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57411" />
+          <path
+             id="path57413"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g57425"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-24.156982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57423"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57419" />
+          <path
+             id="path57421"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-24.156982)"
+         id="g57433">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57431">
+          <path
+             id="path57427"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57429" />
+        </g>
+      </g>
+      <g
+         id="g57441"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-24.156982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57439"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57435" />
+          <path
+             id="path57437"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-24.156982)"
+         id="g57449">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57447">
+          <path
+             id="path57443"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57445" />
+        </g>
+      </g>
+      <g
+         id="g57457"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-8.2819818)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57455"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57451" />
+          <path
+             id="path57453"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-8.2819818)"
+         id="g57465">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57463">
+          <path
+             id="path57459"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57461" />
+        </g>
+      </g>
+      <g
+         id="g57473"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-8.2819818)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57471"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57467" />
+          <path
+             id="path57469"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-8.2819818)"
+         id="g57481">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57479">
+          <path
+             id="path57475"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57477" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,7.5930182)"
+         id="g57489">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57487">
+          <path
+             id="path57483"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57485" />
+        </g>
+      </g>
+      <g
+         id="g57497"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,7.5930182)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57495"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57491" />
+          <path
+             id="path57493"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,7.5930182)"
+         id="g57505">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57503">
+          <path
+             id="path57499"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57501" />
+        </g>
+      </g>
+      <g
+         id="g57513"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,7.5930182)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57511"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57507" />
+          <path
+             id="path57509"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+    </g>
+    <path
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -47.113808,233.65729 -0.688142,4.24963 5.458851,-1.69954 c -0.0084,-0.23393 -0.152515,-0.69294 -0.152515,-0.69294 z"
+       id="path68537" />
+    <path
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -47.13782,233.70584 2.208941,-3.499 2.583871,3.91557 0.04921,1.55391 z"
+       id="path68975" />
+    <g
+       transform="matrix(0.59713262,-0.59713262,0,1,-58.132468,235.4033)"
+       id="g57647"
+       style="stroke-width:1.29409039">
+      <rect
+         y="-17.854166"
+         x="26.458334"
+         height="73.502464"
+         width="73.818748"
+         id="rect57517"
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68478942;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke" />
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-40.031982)"
+         id="g57525">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57523">
+          <path
+             id="path57519"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57521" />
+        </g>
+      </g>
+      <g
+         id="g57533"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-40.031982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57531"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57527" />
+          <path
+             id="path57529"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-40.031982)"
+         id="g57541">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57539">
+          <path
+             id="path57535"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57537" />
+        </g>
+      </g>
+      <g
+         id="g57549"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-40.031982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57547"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57543" />
+          <path
+             id="path57545"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g57557"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-24.156982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57555"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57551" />
+          <path
+             id="path57553"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-24.156982)"
+         id="g57565">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57563">
+          <path
+             id="path57559"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57561" />
+        </g>
+      </g>
+      <g
+         id="g57573"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-24.156982)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57571"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57567" />
+          <path
+             id="path57569"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-24.156982)"
+         id="g57581">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57579">
+          <path
+             id="path57575"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57577" />
+        </g>
+      </g>
+      <g
+         id="g57589"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,-8.2819818)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57587"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57583" />
+          <path
+             id="path57585"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,-8.2819818)"
+         id="g57597">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57595">
+          <path
+             id="path57591"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57593" />
+        </g>
+      </g>
+      <g
+         id="g57605"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,-8.2819818)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57603"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57599" />
+          <path
+             id="path57601"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,-8.2819818)"
+         id="g57613">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57611">
+          <path
+             id="path57607"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57609" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,27.611437,7.5930182)"
+         id="g57621">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57619">
+          <path
+             id="path57615"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57617" />
+        </g>
+      </g>
+      <g
+         id="g57629"
+         transform="matrix(0.41492557,0,0,0.41492557,43.486437,7.5930182)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57627"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57623" />
+          <path
+             id="path57625"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:3.11884928"
+         transform="matrix(0.41492557,0,0,0.41492557,59.361437,7.5930182)"
+         id="g57637">
+        <g
+           style="stroke-width:3.11884928"
+           id="g57635">
+          <path
+             id="path57631"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57633" />
+        </g>
+      </g>
+      <g
+         id="g57645"
+         transform="matrix(0.41492557,0,0,0.41492557,75.236437,7.5930182)"
+         style="stroke-width:3.11884928">
+        <g
+           id="g57643"
+           style="stroke-width:3.11884928">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57639" />
+          <path
+             id="path57641"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:1.65039122;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+    </g>
+    <path
+       id="path68539"
+       d="m -34.173392,238.79166 v -0.69513 l 0.86246,0.53831 -1.146138,-4.54096 5.384742,-0.28264 -0.03184,7.09706 z"
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <path
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -34.315629,238.81334 -0.438275,0.8145 0.928,0.48115 -3.667242,1.91946 8.304297,7.09542 0.03937,-8.31661 z"
+       id="path68977" />
+    <g
+       transform="matrix(0.59856637,-0.59856637,0,1,11.913841,180.96741)"
+       id="g57795"
+       style="stroke-width:1.2925396">
+      <rect
+         y="-14.94375"
+         x="-68.527084"
+         height="73.554169"
+         width="73.554169"
+         id="rect57649"
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68396884;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke" />
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-35.680717,-83.343506)"
+         id="g57657">
+        <g
+           style="stroke-width:1.35576773"
+           id="g57655">
+          <path
+             id="path57651"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57653" />
+        </g>
+      </g>
+      <g
+         id="g57665"
+         transform="matrix(0.95323866,0,0,0.95348836,-51.555717,-83.343506)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g57663"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57659" />
+          <path
+             id="path57661"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-67.430717,-83.343506)"
+         id="g57673">
+        <g
+           style="stroke-width:1.35576773"
+           id="g57671">
+          <path
+             id="path57667"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57669" />
+        </g>
+      </g>
+      <g
+         id="g57681"
+         transform="matrix(0.95323866,0,0,0.95348836,-83.308466,-83.343484)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g57679"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57675" />
+          <path
+             id="path57677"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <path
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker52248)"
+         d="M 5.2916667,-1.9791667 H -1.3211816"
+         id="path57683" />
+      <path
+         style="fill:none;stroke:#ff0000;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker14011)"
+         d="M -15.875,58.875 V 52.26042"
+         id="path57685" />
+      <path
+         id="path57687"
+         d="M -29.100696,58.875 V 52.26042"
+         style="fill:none;stroke:#ff0000;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker13183)" />
+      <path
+         id="path57689"
+         d="M -42.326401,58.875 V 52.26042"
+         style="fill:none;stroke:#ff0000;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker13431)" />
+      <path
+         style="fill:none;stroke:#ff0000;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker50720)"
+         d="M -55.552107,58.875 V 52.26042"
+         id="path57691" />
+      <g
+         id="g57699"
+         transform="matrix(0.95323866,0,0,0.95348836,-35.677968,-67.468528)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g57697"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57693" />
+          <path
+             id="path57695"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-51.552968,-67.468528)"
+         id="g57707">
+        <g
+           style="stroke-width:1.35576773"
+           id="g57705">
+          <path
+             id="path57701"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57703" />
+        </g>
+      </g>
+      <g
+         id="g57715"
+         transform="matrix(0.95323866,0,0,0.95348836,-67.427968,-67.468528)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g57713"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57709" />
+          <path
+             id="path57711"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-83.305717,-67.468506)"
+         id="g57723">
+        <g
+           style="stroke-width:1.35576773"
+           id="g57721">
+          <path
+             id="path57717"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57719" />
+        </g>
+      </g>
+      <path
+         id="path57725"
+         d="M 5.2944153,13.895812 H -1.318433"
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker53150)" />
+      <g
+         id="g57733"
+         transform="matrix(0.95323866,0,0,0.95348836,-35.680717,-51.593506)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g57731"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57727" />
+          <path
+             id="path57729"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-51.555717,-51.593506)"
+         id="g57741">
+        <g
+           style="stroke-width:1.35576773"
+           id="g57739">
+          <path
+             id="path57735"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57737" />
+        </g>
+      </g>
+      <g
+         id="g57749"
+         transform="matrix(0.95323866,0,0,0.95348836,-67.430717,-51.593506)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g57747"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57743" />
+          <path
+             id="path57745"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-83.308466,-51.593484)"
+         id="g57757">
+        <g
+           style="stroke-width:1.35576773"
+           id="g57755">
+          <path
+             id="path57751"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57753" />
+        </g>
+      </g>
+      <path
+         id="path57759"
+         d="M 5.2916663,29.770833 H -1.321182"
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker52248)" />
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-35.677968,-35.718528)"
+         id="g57767">
+        <g
+           style="stroke-width:1.35576773"
+           id="g57765">
+          <path
+             id="path57761"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57763" />
+        </g>
+      </g>
+      <g
+         id="g57775"
+         transform="matrix(0.95323866,0,0,0.95348836,-51.552968,-35.718528)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g57773"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57769" />
+          <path
+             id="path57771"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.35576773"
+         transform="matrix(0.95323866,0,0,0.95348836,-67.427968,-35.718528)"
+         id="g57783">
+        <g
+           style="stroke-width:1.35576773"
+           id="g57781">
+          <path
+             id="path57777"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57779" />
+        </g>
+      </g>
+      <g
+         id="g57791"
+         transform="matrix(0.95323866,0,0,0.95348836,-83.305717,-35.718506)"
+         style="stroke-width:1.35576773">
+        <g
+           id="g57789"
+           style="stroke-width:1.35576773">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57785" />
+          <path
+             id="path57787"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.71742719;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <path
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396884;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker52766)"
+         d="M 5.2944149,45.645812 H -1.3184334"
+         id="path57793" />
+    </g>
+    <path
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -21.166666,244.08333 0.08341,-6.03372 0.86246,0.67734 -1.13356,-4.7056 5.420348,1.30315 -0.163439,10.87547 z"
+       id="path68541" />
+    <path
+       id="path68979"
+       d="m -21.103298,244.12187 -3.691477,3.70624 0.886292,0.55066 -3.361385,1.66921 11.404571,5.69126 -0.05795,-9.58174 z"
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <g
+       id="g57943"
+       transform="matrix(0.59857143,-0.59857143,0,1,20.550564,291.0252)"
+       style="stroke-width:1.29253411">
+      <rect
+         style="opacity:1;fill:#ececec;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.68396592;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke"
+         id="rect57797"
+         width="73.818748"
+         height="73.502464"
+         x="-60.854164"
+         y="-115.11743" />
+      <g
+         id="g57805"
+         transform="matrix(1.1395349,0,0,1.1395349,-80.790214,-199.44486)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g57803"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57799" />
+          <path
+             id="path57801"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-64.915214,-199.44486)"
+         id="g57813">
+        <g
+           style="stroke-width:1.13426459"
+           id="g57811">
+          <path
+             id="path57807"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57809" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-49.040214,-199.44486)"
+         id="g57821">
+        <g
+           style="stroke-width:1.13426459"
+           id="g57819">
+          <path
+             id="path57815"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57817" />
+        </g>
+      </g>
+      <g
+         id="g57829"
+         transform="matrix(1.1395349,0,0,1.1395349,-33.165214,-199.44486)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g57827"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57823" />
+          <path
+             id="path57825"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <path
+         id="path57831"
+         d="M 13.229167,-102.20455 H 5.2916667"
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker46426)" />
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-80.790214,-183.56986)"
+         id="g57839">
+        <g
+           style="stroke-width:1.13426459"
+           id="g57837">
+          <path
+             id="path57833"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57835" />
+        </g>
+      </g>
+      <g
+         id="g57847"
+         transform="matrix(1.1395349,0,0,1.1395349,-64.915214,-183.56986)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g57845"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57841" />
+          <path
+             id="path57843"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g57855"
+         transform="matrix(1.1395349,0,0,1.1395349,-49.040214,-183.56986)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g57853"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker68989)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57849" />
+          <path
+             id="path57851"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-33.165214,-183.56986)"
+         id="g57863">
+        <g
+           style="stroke-width:1.13426459"
+           id="g57861">
+          <path
+             id="path57857"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57859" />
+        </g>
+      </g>
+      <path
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker48252)"
+         d="M 13.229166,-86.329554 H 5.2916662"
+         id="path57865" />
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-80.790214,-167.69486)"
+         id="g57873">
+        <g
+           style="stroke-width:1.13426459"
+           id="g57871">
+          <path
+             id="path57867"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57869" />
+        </g>
+      </g>
+      <g
+         id="g57881"
+         transform="matrix(1.1395349,0,0,1.1395349,-64.915214,-167.69486)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g57879"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57875" />
+          <path
+             id="path57877"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         id="g57889"
+         transform="matrix(1.1395349,0,0,1.1395349,-49.040214,-167.69486)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g57887"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57883" />
+          <path
+             id="path57885"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-33.165214,-167.69486)"
+         id="g57897">
+        <g
+           style="stroke-width:1.13426459"
+           id="g57895">
+          <path
+             id="path57891"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57893" />
+        </g>
+      </g>
+      <path
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker46426)"
+         d="M 13.229167,-70.454553 H 5.2916669"
+         id="path57899" />
+      <g
+         id="g57907"
+         transform="matrix(1.1395349,0,0,1.1395349,-80.790214,-151.81986)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g57905"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57901" />
+          <path
+             id="path57903"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-64.915214,-151.81986)"
+         id="g57915">
+        <g
+           style="stroke-width:1.13426459"
+           id="g57913">
+          <path
+             id="path57909"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57911" />
+        </g>
+      </g>
+      <g
+         style="stroke-width:1.13426459"
+         transform="matrix(1.1395349,0,0,1.1395349,-49.040214,-151.81986)"
+         id="g57923">
+        <g
+           style="stroke-width:1.13426459"
+           id="g57921">
+          <path
+             id="path57917"
+             d="M 29.104167,85.333333 H 19.539199"
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)" />
+          <path
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)"
+             d="M 29.104167,85.333333 V 75.768365"
+             id="path57919" />
+        </g>
+      </g>
+      <g
+         id="g57931"
+         transform="matrix(1.1395349,0,0,1.1395349,-33.165214,-151.81986)"
+         style="stroke-width:1.13426459">
+        <g
+           id="g57929"
+           style="stroke-width:1.13426459">
+          <path
+             style="fill:none;stroke:#1ab111;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Mend)"
+             d="M 29.104167,85.333333 H 19.539199"
+             id="path57925" />
+          <path
+             id="path57927"
+             d="M 29.104167,85.333333 V 75.768365"
+             style="fill:none;stroke:#ff0000;stroke-width:0.60021502;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker1721)" />
+        </g>
+      </g>
+      <path
+         id="path57933"
+         d="M 13.229166,-54.579554 H 5.2916664"
+         style="fill:none;stroke:#1ab111;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker48570)" />
+      <path
+         style="fill:none;stroke:#ff0004;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker48834)"
+         d="m 0.0207011,-41.350386 v -7.9375"
+         id="path57935" />
+      <path
+         id="path57937"
+         d="m -15.854298,-41.350387 v -7.9375"
+         style="fill:none;stroke:#ff0004;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker49882)" />
+      <path
+         id="path57939"
+         d="m -31.729299,-41.350386 v -7.9375"
+         style="fill:none;stroke:#ff0004;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker49608)" />
+      <path
+         style="fill:none;stroke:#ff0004;stroke-width:0.68396598;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker49244)"
+         d="m -47.604298,-41.350387 v -7.9375"
+         id="path57941" />
+    </g>
+    <path
+       id="path68955"
+       d="m -7.6784205,249.28242 0.016177,-7.8056 0.8510477,0.52242 -1.0155927,-4.7056 c 9.6284431,5.60129 26.3332815,17.12932 32.9622055,25.31053 z"
+       style="fill:#ffafaf;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <path
+       style="fill:#92f48c;fill-opacity:1;stroke:none;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -7.6784205,249.28242 -4.7106975,4.59549 1.017878,0.63365 -3.684886,1.8008 c 10.4069869,3.43249 29.169406,7.00825 40.191543,6.29181 z"
+       id="path68981" />
+    <path
+       id="path68939"
+       d="M -7.9374999,249.375 29.104167,264.19167"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker68547)" />
+    <path
+       id="path68937"
+       d="m -21.166666,244.08333 5.15264,2.08886"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68935"
+       d="m -34.395833,238.79166 5.152641,2.11667"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68933"
+       d="m -47.624999,233.5 5.154038,2.05768"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68931"
+       d="m -60.854166,228.20833 5.1737,2.09701"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68929"
+       d="m -74.083332,222.91666 5.134376,2.07735"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68927"
+       d="m -87.312488,217.625 5.095044,2.03802"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68925"
+       d="m -100.54167,212.33333 5.095059,2.03802"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68923"
+       d="m -113.77082,207.04167 5.09504,2.07734"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68921"
+       d="m -127,201.74999 5.1737,2.03803"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68518"
+       d="m -140.22915,196.45833 5.29165,2.11666"
+       style="fill:none;stroke:#000000;stroke-width:0.66145831;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path68983"
+       d="m -140.30237,184.53789 c 34.13185,15.57168 35.49605,38.22482 66.218945,50.01812 30.722893,11.7933 35.15773,-9.29317 65.9504323,3.09972 15.4691255,6.22574 33.2684097,24.94844 33.2684097,24.94844"
+       style="fill:none;stroke:#fa0000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <path
+       style="fill:none;stroke:#1ab111;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m -147.3804,203.09807 c 38.92619,14.99976 47.832104,-1.62905 81.02884,12.23044 33.196736,13.85948 16.596518,27.08141 51.251754,40.77618 18.6464774,7.36856 40.23522,6.49948 40.23522,6.49948"
+       id="path68985" />
+    <path
+       id="path69854"
+       d="m -148.49636,294.35417 h 19.61929"
+       style="fill:none;stroke:#1ab111;stroke-width:0.95249981;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker70833)" />
+    <path
+       style="fill:none;stroke:#ff0000;stroke-width:0.95249981;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker69869)"
+       d="m -148.49636,278.47917 h 19.05"
+       id="path69856" />
+    <path
+       id="path71267"
+       d="m -148.16666,236.14583 -1e-5,13.22917"
+       style="fill:none;stroke:#000000;stroke-width:0.79374999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.79374999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m -15.87499,289.06249 -10e-6,13.22918"
+       id="path71269" />
+    <path
+       id="path71541"
+       d="m -146.84375,244.6125 51.5548,20.62192 m 26.328596,10.53144 51.762437,20.70497"
+       style="fill:none;stroke:#000000;stroke-width:0.79374999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#Arrow1Mstart);marker-end:url(#marker71769)" />
+    <text
+       id="text72433"
+       y="275.26682"
+       x="-84.666664"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.11111069px;line-height:1.25;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       xml:space="preserve"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.11111069px;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.26458332"
+         y="275.26682"
+         x="-84.666664"
+         id="tspan72431">λ</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.69999981px;line-height:1.25;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="-124.68462"
+       y="283.0563"
+       id="text72569"><tspan
+         id="tspan72567"
+         x="-124.68462"
+         y="283.0563"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.69999981px;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;fill:#f50000;fill-opacity:1;stroke:#fa0000;stroke-width:0.26458332;stroke-opacity:1">E</tspan></text>
+    <text
+       id="text72573"
+       y="299.71591"
+       x="-124.87215"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.69999981px;line-height:1.25;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#1ab111;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       xml:space="preserve"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.69999981px;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;fill:#1ab111;fill-opacity:1;stroke-width:0.26458332"
+         y="299.71591"
+         x="-124.87215"
+         id="tspan72571">H</tspan></text>
+    <path
+       id="path72597"
+       d="M 6.165049,227.23861 45.29942,242.89236"
+       style="fill:none;stroke:#000000;stroke-width:2.64583325;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       id="path72599"
+       d="m 49.624607,244.49514 -5.640955,-7.11012 c -3.622022,-0.50376 -6.274758,6.07709 -3.315919,8.22607 l 9.061424,-1.12871"
+       style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.17738496px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <text
+       id="text72603"
+       y="234.168"
+       x="39.631905"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.69999981px;line-height:1.25;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000004;fill-opacity:1;stroke:#000006;stroke-width:0.26458332;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.69999981px;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;fill:#000004;fill-opacity:1;stroke:#000006;stroke-width:0.26458332;stroke-opacity:1"
+         y="234.168"
+         x="39.631905"
+         id="tspan72601">S</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.28888893px;line-height:1.25;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000004;fill-opacity:1;stroke:#000006;stroke-width:0.26458332;stroke-opacity:1"
+       x="18.277554"
+       y="275.0972"
+       id="text76446"><tspan
+         id="tspan76444"
+         x="18.277554"
+         y="275.0972"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.28888893px;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;fill:#000004;fill-opacity:1;stroke:#000006;stroke-width:0.26458332;stroke-opacity:1">R</tspan></text>
+  </g>
+</svg>

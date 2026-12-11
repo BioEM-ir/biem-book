@@ -1,0 +1,157 @@
+.pilot-preview-label {
+  display: block;
+  margin-block: .6rem 0;
+  color: var(--muted);
+  font: 640 .78rem/1.5 var(--sans);
+}
+.pilot-lesson {
+  --pilot-secondary: var(--muted);
+  --pilot-line: var(--line);
+  overflow-wrap: anywhere;
+}
+#lesson {
+  --panel: var(--surface);
+  --border: var(--line);
+  --secondary: var(--pilot-secondary);
+  --muted: var(--pilot-line);
+  --success: #176848;
+  --danger: #a42f39;
+  min-width: 0;
+}
+[data-theme="dark"] #lesson {
+  --success: #8cdfb7;
+  --danger: #ffacac;
+}
+#lesson .part:empty { display: none; }
+#lesson hr { border: 0; border-top: 1px solid var(--border); margin-block: 1.25rem; }
+#lesson :is(h2,h3) { scroll-margin-block-start: .55rem; }
+#lesson p:empty { display: none; }
+#lesson :is(.ui-box,.ui-card) { display: flex; flex-direction: column; min-width: 0; gap: .45rem; }
+#lesson .ui-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(.85rem, 2.2vw, 1.45rem);
+  margin-block: 1rem;
+}
+#lesson .ui-card :is(h2,h3,p) { margin-block: .18rem; }
+#lesson .ui-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem; min-width: 0; }
+#lesson .ui-row > .ui-box { flex: 1 1 12rem; }
+#lesson .ui-row > .ui-box[style*="width:32px"] { flex: 0 0 2rem; }
+#lesson .ui-grid { display: grid; gap: .8rem; margin-block: .65rem; }
+#lesson .ui-grid-item { min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
+#lesson :is(.ui-title,.ui-badge,.ui-caption,.action,.segments,.check,.radio,.control-label,select) { font-family: var(--sans); }
+#lesson .ui-title { color: var(--heading); font-size: 1.03rem; font-weight: 680; line-height: 1.4; }
+#lesson .size-lg { font-size: 1.25rem; }
+#lesson .size-xl { font-size: 1.6rem; }
+#lesson .size-2xl { font-size: 2rem; font-variant-numeric: tabular-nums; }
+#lesson .ui-caption { font-size: .79rem; line-height: 1.5; color: var(--secondary); }
+#lesson .ui-badge { background: var(--soft); border-radius: 6px; padding: .18rem .45rem; font-size: .75rem; }
+#lesson .ui-pressable {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  text-align: start;
+  background: var(--soft);
+  color: var(--ink);
+  padding: .6rem .65rem;
+  font: inherit;
+  border-radius: 8px;
+}
+#lesson .ui-pressable:hover { border-color: var(--teal); }
+#lesson .ui-pressable .ui-row { flex-wrap: nowrap; align-items: center; }
+#lesson .ui-pressable .ico { flex-shrink: 0; }
+#lesson .spacer { flex: 1; }
+#lesson :is(.action,select,.segments button) {
+  max-width: 100%;
+  min-height: 42px;
+  padding: .42rem .68rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--surface);
+  font: 620 .84rem/1.35 var(--sans);
+}
+#lesson .action {
+  align-self: start;
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--on-teal);
+}
+#lesson .action.outline { background: var(--surface); color: var(--accent); }
+#lesson .action:disabled { opacity: .6; cursor: default; }
+#lesson :is(.action,select,.segments button):hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--accent); }
+#lesson .segments { display: flex; flex-wrap: wrap; gap: .35rem; }
+#lesson .segments button.selected { background: var(--soft); color: var(--accent); border-color: var(--teal); }
+#lesson :is(.check,.radio) {
+  display: flex; gap: .55rem; align-items: baseline; padding-block: .25rem;
+  font-size: .86rem; line-height: 1.45;
+}
+#lesson .check.done span { text-decoration: line-through; }
+#lesson input:is([type="range"],[type="checkbox"],[type="radio"]) { accent-color: var(--teal); }
+#lesson input[type="range"] { width: 100%; min-width: 0; max-width: 100%; margin-inline: 0; }
+#lesson .control-label { font-size: .86rem; font-weight: 630; }
+#lesson svg:not(.katex svg) { display: block; width: 100%; max-width: 680px; height: auto; margin-inline: auto; }
+#lesson .lesson-equation { display: grid; align-items: center; margin-block: .9rem; scroll-margin-block-start: .75rem; }
+#lesson .lesson-equation.is-numbered { grid-template-columns: 2.6rem minmax(0, 1fr) 2.6rem; }
+#lesson .is-numbered .tex { grid-column: 2; }
+#lesson p:has(> .lesson-equation) { max-width: none; }
+#lesson .tex.display { display: block; min-width: 0; overflow-x: auto; padding: .1rem 0; }
+#lesson .tex.display > .katex-display { margin: 0; }
+#lesson .tex.display .katex { font-size: 1.21rem; }
+#lesson .tex:not(.display) > .katex { font-size: 1.2342rem; }
+#lesson .lesson-equation-number { justify-self: end; padding-inline: .12rem; white-space: nowrap; font: .9rem/1.4 var(--serif); }
+.pilot-lesson .equation-index { margin-block: .8rem 1rem; }
+.pilot-lesson .equation-index li { font-size: .88rem; }
+.pilot-lesson .equation-index li a { margin-inline: .16rem; }
+[data-mode="lecture"] #lesson .tex.display .katex { font-size: 1.45rem; }
+@container (max-width: 390px) {
+  #lesson .lesson-equation.is-numbered { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  #lesson .is-numbered .tex { grid-column: 1; }
+}
+#lesson .reveal { margin-block: .5rem; border-inline-start: 3px solid var(--teal); }
+#lesson .reveal-body { padding-block-start: .45rem; }
+#lesson figure.visual { width: 100%; max-width: 100%; min-width: 0; align-self: start; margin-block: .45rem; }
+#lesson figure.visual .image-link {
+  position: relative; display: grid; place-items: center;
+  background: #eef4f7; border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
+}
+#lesson figure.visual img {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  max-height: none; object-fit: contain; background: #fff;
+}
+#lesson figure.visual .visual-fallback { width: 100%; height: 100%; display: grid; place-items: center; }
+#lesson figure.visual .visual-fallback svg { max-height: 100%; }
+#lesson .visual figcaption { font-size: .72rem; line-height: 1.4; margin-block-start: .25rem; }
+#lesson .pilot-visual-credit { display: block; color: var(--secondary); }
+#lesson .citation, #lesson .citations { font: .75rem/1.4 var(--sans); vertical-align: baseline; }
+#lesson .ico { font-family: var(--sans); }
+.pilot-lesson .export-note {
+  margin-block-start: 1.25rem;
+  color: var(--muted);
+  font: .84rem/1.55 var(--sans);
+}
+#copy-dialog {
+  width: min(620px, calc(100% - 2rem));
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: .9rem/1.5 var(--sans);
+}
+#copy-dialog::backdrop { background: var(--drawer-shadow); }
+#copy-dialog textarea { width: 100%; min-height: 8rem; margin-block: .6rem; font: inherit; }
+#copy-dialog button { min-height: 40px; margin-inline-end: .45rem; }
+[data-mode="lecture"] #lesson .ui-title { font-size: 1.3rem; }
+#lesson .ui-card > svg:not(.katex svg) { max-width: 530px; }
+@container (max-width: 540px) {
+  #lesson .ui-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+.pilot-lesson { container-type: inline-size; }
+@media (max-width: 480px) {
+  #lesson .ui-row > figure.visual { flex: 1 1 100% !important; max-width: 100% !important; }
+}
+@media print {
+  .pilot-preview-label, #copy-dialog { display: none !important; }
+}

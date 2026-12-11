@@ -1,7 +1,7 @@
 # BioEM Academy contributor instructions
 
 - Keep course prose in MyST Markdown or approved notebooks. Use the existing hierarchical TOC in `myst.yml`.
-- Phase 1 permits the planned curriculum and the labeled development demo. Promote a lesson from `planned` to `published` after the course owner reviews the actual content, references and asset rights.
+- Promote a lesson from `planned` to `published` after the course owner reviews the actual content, references and asset rights.
 - Write math in LaTeX markup. Prefer MyST citations and labeled cross-references. Give figures an informative caption, alt text and source credit. Include scale bars and specimen context for experimental microscopy.
 - Use explicit units, assumptions, and limitations in any simulation. Keep calculations testable without a browser. Use native input and disclosure elements for keyboard operation.
 - Retain the source originals outside this repository. Add approved assets and their rights record to `assets/image-provenance.csv`. Third-party material keeps its original terms.

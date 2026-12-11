@@ -1,6 +1,6 @@
 # BioEM Academy
 
-A Jupyter Book 2 course in bioelectromagnetics. Phase 1 provides four chapter overviews, 27 planned lesson routes, and scaffolds for the atlas, laboratories, notebooks, assessments, glossary, and references. The course owner will supply and review the academic lessons in a later phase.
+A Jupyter Book 2 course in bioelectromagnetics. The book provides four chapter overviews, a published Lesson 1.1, 26 planned lesson routes, and scaffolds for the atlas, laboratories, notebooks, assessments, glossary, and references. The course owner supplies and reviews each lesson before publication.
 
 The intended public site is [BioEM Academy](https://bioem-ir.github.io/biem-book/). The future link from BioEM.ir points to this project site.
 
@@ -36,6 +36,7 @@ The browser suite checks the home, chapter, lesson, atlas, and demo routes, inde
 
 - [Architecture and maintenance](docs/architecture.md)
 - [Content and image migration](docs/content-migration.md)
+- [Lesson 1.1 import and equation conventions](docs/lesson-1-1-import.md)
 - [Pages deployment and recovery](docs/deployment.md)
 - [Third-party type and math assets](theme/static/THIRD_PARTY.md)
 

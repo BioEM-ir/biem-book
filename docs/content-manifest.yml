@@ -1,3 +1,11 @@
-# Add records after the owner approves migration and publication.
 schema_version: 1
-lessons: []
+lessons:
+  - lesson_id: '1.1'
+    source: Bioelectromagnetics_Lesson_1.1_Revised.html
+    source_sha256: eebe29047be3e1ed3881249c8fcca635849460574a0a49aa0536612ab9a77c22
+    book_file: chapters/01-electromagnetics/what-is-a-field.md
+    status: published
+    review: The owner approved this lesson after reviewing its local preview. The release preserves the source wording and models and applies the approved equation treatment.
+    assets:
+      - imports/lesson-1-1/image-inventory.csv
+      - preview/lesson-1-1/media.json

@@ -38,6 +38,7 @@ jobs:
       - run: python tests/check_site.py --base-url "$BASE_URL"
       - run: node --test widgets/wave-model.test.mjs
       - run: python tests/browser_smoke.py --base-url "$BASE_URL"
+      - run: python tests/lesson_1_1_preview.py --published --base-url "$BASE_URL"
       - uses: actions/upload-pages-artifact@v4
         if: github.repository == 'BioEM-ir/biem-book' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

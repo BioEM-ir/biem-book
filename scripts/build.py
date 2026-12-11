@@ -15,6 +15,8 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
 
+from published_lesson import ROUTE as IMPORTED_LESSON_ROUTE, install_lesson
+
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "_build"
@@ -69,6 +71,7 @@ def load_pages(project):
             "description": row.get("description", ""), "breadcrumb": row["title"],
             "kind": "resource", "group": route.rstrip("/"), "status": "",
             "chapter": None, "previous": None, "next": None, "downloads": [],
+            "scripts": [], "asset_credit": "",
         }
         if not route:
             page.update(kind="home", group="learn", description=project["description"])
@@ -259,7 +262,12 @@ def build_shell(base, repository):
     search = []
 
     for page in pages:
-        styles, prose = extract_article(page, base, url, route_set, templates)
+        if page["route"] == IMPORTED_LESSON_ROUTE and page["status"] == "published":
+            lesson = install_lesson(ROOT, static, url)
+            styles, prose = lesson.pop("styles"), lesson.pop("search")
+            page.update(lesson)
+        else:
+            styles, prose = extract_article(page, base, url, route_set, templates)
         template = templates.get_template("home.html" if page["kind"] == "home" else "page.html")
         content = template.render(
             page=page, chapters=chapters, url=url, styles=styles, repository=repository,

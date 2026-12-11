@@ -17,6 +17,7 @@
   <link rel="icon" href="{{ url('_bioem/mark.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url('_bioem/site.css') }}">
   <script type="module" src="{{ url('_bioem/site.mjs') }}"></script>
+  {% for source, is_module in page.scripts %}<script {% if is_module %}type="module"{% else %}defer{% endif %} src="{{ source }}"></script>{% endfor %}
 </head>
 <body data-kind="{{ page.kind }}" data-route="{{ page.route }}" data-status="{{ page.status }}">
   <a class="skip-link" href="#main">Skip to content</a>

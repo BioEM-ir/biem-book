@@ -12,10 +12,10 @@ PUBLIC = Path(__file__).resolve().parents[1] / "_build" / "academy"
 class PagesHandler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".mjs": "text/javascript"}
 
-    def __init__(self, *args, base="", quiet=False):
+    def __init__(self, *args, base="", quiet=False, public=PUBLIC):
         self.base = base
         self.quiet = quiet
-        super().__init__(*args, directory=PUBLIC)
+        super().__init__(*args, directory=public)
 
     def send_head(self):
         path = urlsplit(self.path).path
@@ -32,19 +32,21 @@ class PagesHandler(SimpleHTTPRequestHandler):
             super().log_message(fmt, *args)
 
 
-def create_server(base, port=0, quiet=False):
-    return ThreadingHTTPServer(("127.0.0.1", port), partial(PagesHandler, base=base, quiet=quiet))
+def create_server(base, port=0, quiet=False, public=PUBLIC):
+    return ThreadingHTTPServer(("127.0.0.1", port), partial(PagesHandler, base=base, quiet=quiet, public=public))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--lesson-preview", action="store_true", help="Serve the unpublished Lesson 1.1 export")
     args = parser.parse_args()
     base = args.base_url.rstrip("/")
-    if not (PUBLIC / "index.html").is_file():
+    directory = PUBLIC.with_name("lesson-1-1-preview") if args.lesson_preview else PUBLIC
+    if not (directory / "index.html").is_file():
         parser.error("Build the academy before starting the preview")
-    with create_server(base, args.port) as server:
+    with create_server(base, args.port, public=directory) as server:
         print(f"Preview http://127.0.0.1:{server.server_port}{base}/", flush=True)
         try:
             server.serve_forever()

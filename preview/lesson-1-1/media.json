@@ -1,0 +1,106 @@
+{
+  "Gauss law electric field positive point charge spherical gaussian surface diagram": {
+    "file": "gauss-sphere.png",
+    "alt": "A positive point charge centered inside a spherical Gaussian surface.",
+    "source": "https://commons.wikimedia.org/wiki/File:Gauss%27_Law_point_charge.png",
+    "credit": "Sciencetalker · Gauss’ law for a point charge",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "magnetic dipole closed magnetic field lines bar magnet physics scientific diagram": {
+    "file": "bar-magnet.webp",
+    "alt": "Photograph of iron filings curving around the poles of a bar magnet.",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnetic_field_bar_magnet_(top).jpg",
+    "credit": "Maciej J. Mrowinski · Bar magnet and iron filings (resized, WebP)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "MIT Walter Lewin lecture electric fields dipoles electricity magnetism blackboard demonstrations": {
+    "file": "electric-dipole.svg",
+    "alt": "Computed electric field lines for two separated point charges of opposite sign.",
+    "source": "https://commons.wikimedia.org/wiki/File:VFPt_dipole_electric.svg",
+    "credit": "Geek3 · Electrostatic dipole field diagram",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "scientific three dimensional electromagnetic wave oscillating electric magnetic fields propagation illustration": {
+    "file": "plane-wave.svg",
+    "alt": "Illustration of a plane wave with perpendicular electric and magnetic fields.",
+    "source": "https://commons.wikimedia.org/wiki/File:Plane_electromagnetic_wave.svg",
+    "credit": "Chetvorno · Plane electromagnetic wave",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "magnetic field bar magnet iron filings laboratory experiment": {
+    "file": "bar-magnet.webp",
+    "alt": "Photograph of iron filings curving around the poles of a bar magnet.",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnetic_field_bar_magnet_(top).jpg",
+    "credit": "Maciej J. Mrowinski · Bar magnet and iron filings (resized, WebP)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "scientific oxygen concentration spatial distribution biological tissue diffusion simulation heatmap": {
+    "file": "oxygen-gradient.jpg",
+    "alt": "Four modeled slices of oxygen partial pressure around cells, with color scales in millimeters of mercury.",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9604273/figure/ijms-23-12597-f003/",
+    "credit": "Sedlack et al. · Computational Modeling and Imaging of the Intracellular Oxygen Gradient, Figure 3",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "cell membrane transmission electron microscopy trilaminar membrane high magnification": {
+    "file": "cell-membranes.jpg",
+    "alt": "Transmission electron micrograph of two mitochondria and adjacent membranes showing the dark–light–dark appearance of lipid bilayers.",
+    "source": "https://wellcomecollection.org/works/p22f272u",
+    "credit": "Mike Kayser · TEM - mitochondria and cell membranes, Wellcome Collection",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Paul Falstad 3D vector field simulator arrows educational applet": {
+    "file": "dipole-comparison.svg",
+    "alt": "Four electric dipole models drawn with their computed field lines.",
+    "source": "https://commons.wikimedia.org/wiki/File:VFPt_dipoles_electric.svg",
+    "credit": "Geek3 · Four electric dipole models",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Falstad 3D electric field vector field visualization software physics simulation": {
+    "file": "dipole-comparison.svg",
+    "alt": "Four electric dipole models drawn with their computed field lines.",
+    "source": "https://commons.wikimedia.org/wiki/File:VFPt_dipoles_electric.svg",
+    "credit": "Geek3 · Four electric dipole models",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "PhET Charges and Fields simulation positive negative charges voltage equipotential electric field sensors": {
+    "file": "phet-charges-and-fields.png",
+    "alt": "Official preview of the PhET Charges and Fields simulation.",
+    "source": "https://phet.colorado.edu/en/simulations/charges-and-fields",
+    "credit": "Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under CC BY-NC 4.0 (https://phet.colorado.edu).",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "PhET charges and fields simulation equipotential electric dipole interactive": {
+    "file": "phet-charges-and-fields.png",
+    "alt": "Official preview of the PhET Charges and Fields simulation.",
+    "source": "https://phet.colorado.edu/en/simulations/charges-and-fields",
+    "credit": "Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under CC BY-NC 4.0 (https://phet.colorado.edu).",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "cardiac muscle tissue aligned muscle fibers histology microscopy": {
+    "file": "cardiac-histology.jpg",
+    "alt": "Light micrograph of cardiac muscle in longitudinal section showing intercalated discs at 200× magnification.",
+    "source": "https://commons.wikimedia.org/wiki/File:Muscle_Tissue_Intercalated_Discs_in_Cardiac_Muscle_(41931906281).jpg",
+    "credit": "Berkshire Community College Bioscience Image Library · Intercalated discs in cardiac muscle",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "cardiac tissue histology cardiac muscle intercalated discs microscopy": {
+    "file": "cardiac-histology.jpg",
+    "alt": "Light micrograph of cardiac muscle in longitudinal section showing intercalated discs at 200× magnification.",
+    "source": "https://commons.wikimedia.org/wiki/File:Muscle_Tissue_Intercalated_Discs_in_Cardiac_Muscle_(41931906281).jpg",
+    "credit": "Berkshire Community College Bioscience Image Library · Intercalated discs in cardiac muscle",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

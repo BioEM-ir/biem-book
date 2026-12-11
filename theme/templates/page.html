@@ -56,6 +56,12 @@
           <button type="button" data-print hidden>Print / save PDF</button>
         </div>
         {% endif %}
+        {% if page.asset_credit %}
+        <div class="document-actions">
+          <a href="{{ page.asset_credit }}" download>Image inventory and credits</a>
+          <button type="button" data-print hidden>Print / save PDF</button>
+        </div>
+        {% endif %}
         {% if page.downloads %}
         <div class="document-actions">
           {% for label, href in page.downloads %}<a href="{{ href }}" download>{{ label }}</a>{% endfor %}

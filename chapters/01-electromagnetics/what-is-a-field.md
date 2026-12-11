@@ -1,6 +1,7 @@
 ---
 title: "What is a field?"
-tags: [planned]
+description: Scalar, vector, and tensor fields, Maxwell’s equations, biological examples, and three interactive field models.
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+The approved lesson import supplies the article and interactive models for this page.
