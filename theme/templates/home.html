@@ -15,8 +15,15 @@
       {% set hero = images.get('home-hero') %}
       {% if hero %}
       <figure class="image-slot hero-slot licensed-slot">
-        <img src="{{ hero.src }}" alt="{{ hero.alt_text }}" fetchpriority="high">
-        <figcaption class="slot-caption"><span>Eukaryotic cell cutaway</span><a href="{{ url('credits/') }}#home-hero">Image credit</a></figcaption>
+        <div class="hero-illustration">
+          <img src="{{ hero.src }}" alt="{{ hero.alt_text }}" fetchpriority="high">
+          <div class="applied-field" role="img" aria-label="Applied electric field E ext, in volts per metre, directed to the right">
+            <p aria-hidden="true">Applied electric field</p>
+            <span aria-hidden="true"><i>E</i><sub>ext</sub> <small>V/m</small></span>
+            <div class="field-arrows" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <figcaption class="slot-caption"><span>Illustrative cell cutaway and applied field</span><a href="{{ url('credits/') }}#home-hero">Image credit</a></figcaption>
       </figure>
       {% else %}
       <figure class="image-slot hero-slot" aria-label="Planned image: scientific cutaway of a eukaryotic cell">

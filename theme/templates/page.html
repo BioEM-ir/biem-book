@@ -80,7 +80,7 @@
       {% if images %}
       <ul class="image-credits">
         {% for slot, image in images.items() %}
-        <li id="{{ slot }}">{{ image.attribution }} ({{ image.license }}). <a href="{{ image.original_url }}">Source and license</a></li>
+        <li id="{{ slot }}">{{ image.attribution }}{% if image.license %} ({{ image.license }}){% endif %}{% if image.original_url %} <a href="{{ image.original_url }}">Source and license</a>{% endif %}</li>
         {% endfor %}
       </ul>
       {% endif %}

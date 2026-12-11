@@ -13,4 +13,4 @@ Course text and project code are awaiting owner-selected licenses. Third-party a
 
 ## Image record
 
-The original homepage and atlas image selections are awaiting identifiable source files and publication terms.
+The homepage banner is an original illustrative cell model for BioEM Academy. The earlier preview images are awaiting identifiable source files and publication terms.

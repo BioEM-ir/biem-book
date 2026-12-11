@@ -79,6 +79,11 @@ def desktop(browser, origin, args, axe):
     goto(page, origin)
     expect(page.get_by_role("heading", level=1)).to_have_text("Understand life through physics.")
     expect(page.locator(".chapter-card")).to_have_count(4)
+    banner = page.get_by_role("img", name="Illustrative cutaway", exact=False)
+    expect(banner).to_be_visible()
+    assert banner.evaluate("image => image.decode().then(() => image.naturalWidth >= 1200)")
+    expect(page.get_by_text("Illustrative cell cutaway and applied field", exact=True)).to_be_visible()
+    expect(page.get_by_role("img", name="Applied electric field", exact=False)).to_be_visible()
     assert page.evaluate("""() => ['Inter Variable', 'Source Serif 4 Variable'].every(
         family => [...document.fonts].some(face => face.family.replaceAll('"', '') === family && face.status === 'loaded')
     )""")

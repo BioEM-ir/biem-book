@@ -114,20 +114,23 @@ def make_environment():
     )
 
 
-def copy_licensed_images(static, url):
+def copy_approved_images(static, url):
     assets = ROOT / "assets"
     images = {}
     with (assets / "image-provenance.csv").open(newline="", encoding="utf-8") as manifest:
         for row in DictReader(manifest):
-            if row["status"] != "licensed":
+            if row["status"] not in {"licensed", "original_approved"}:
                 continue
             slot = row["slot"]
             path = (ROOT / row["file"]).resolve()
             source = urlsplit(row["original_url"])
-            required = ("author", "license", "attribution", "alt_text")
+            required = ("author", "attribution", "alt_text")
+            missing_license = row["status"] == "licensed" and (
+                source.scheme != "https" or not source.netloc or not row["license"].strip()
+            )
             if (not re.fullmatch(r"[a-z0-9-]+", slot) or slot in images or
                 not path.is_relative_to(assets) or path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg"} or
-                source.scheme != "https" or not source.netloc or not all(row[key].strip() for key in required)):
+                missing_license or not all(row[key].strip() for key in required)):
                 raise ValueError(f"Incomplete or invalid image rights record for {slot}")
             target = static / "images" / f"{slot}{path.suffix.lower()}"
             target.parent.mkdir(exist_ok=True)
@@ -252,7 +255,7 @@ def build_shell(base, repository):
     for name in ("development-demo.md", "references.bib"):
         shutil.copyfile(ROOT / name, static / "demo" / name)
     shutil.copyfile(ROOT / "assets" / "image-provenance.csv", static / "image-provenance.csv")
-    images = copy_licensed_images(static, url)
+    images = copy_approved_images(static, url)
     search = []
 
     for page in pages:
