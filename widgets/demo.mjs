@@ -1,5 +1,7 @@
 import { fieldAt, waveMetrics } from "./wave-model.mjs";
 
+const isPersian = document.documentElement.lang === "fa";
+
 function drawWave(canvas, parameters) {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -19,9 +21,10 @@ function drawWave(canvas, parameters) {
   const y = (field) => top + (2.2 - field) / 4.4 * (bottom - top);
 
   context.clearRect(0, 0, width, height);
-  context.font = "12px system-ui, sans-serif";
-  context.fillStyle = colors.getPropertyValue("--muted").trim();
-  context.strokeStyle = colors.getPropertyValue("--line").trim();
+  context.font = isPersian ? "12px Vazirmatn Variable, sans-serif" : "12px system-ui, sans-serif";
+  context.direction = "ltr";
+  context.fillStyle = colors.getPropertyValue("--plot-axis").trim();
+  context.strokeStyle = colors.getPropertyValue("--plot-grid").trim();
   context.lineWidth = 1;
   for (const tick of [-2, -1, 0, 1, 2]) {
     context.beginPath();
@@ -39,14 +42,21 @@ function drawWave(canvas, parameters) {
     context.stroke();
     context.fillText(tick.toFixed(1), x(tick), bottom + 15);
   }
-  context.fillText("Position (m)", (left + right) / 2, height - 6);
+  context.fillText(isPersian ? "موقعیت (m)" : "Position (m)", (left + right) / 2, height - 6);
   context.save();
   context.translate(12, (top + bottom) / 2);
   context.rotate(-Math.PI / 2);
-  context.fillText("Field (V/m)", 0, 0);
+  context.fillText(isPersian ? "میدان (V/m)" : "Field (V/m)", 0, 0);
   context.restore();
 
-  context.strokeStyle = colors.getPropertyValue("--teal").trim();
+  context.strokeStyle = colors.getPropertyValue("--plot-axis").trim();
+  context.beginPath();
+  context.moveTo(left, top);
+  context.lineTo(left, bottom);
+  context.lineTo(right, bottom);
+  context.stroke();
+
+  context.strokeStyle = colors.getPropertyValue("--plot-blue").trim();
   context.lineWidth = 2.5;
   context.beginPath();
   context.moveTo(x(0), y(fieldAt(0, 0, parameters)));
@@ -77,7 +87,12 @@ function mountWave(widget) {
       widget.querySelector(`[data-metric="${name}"]`).textContent =
         `${value.toFixed(3)} ${metricUnits[name]}`;
     }
-    canvas.setAttribute("aria-label", `Simulated field versus position from 0 to 2 m. Amplitude ${parameters.amplitude} V/m, wavelength ${metrics.wavelength.toFixed(3)} m, phase ${parameters.phase} degrees.`);
+    const amplitude = parameters.amplitude;
+    const wavelength = metrics.wavelength.toFixed(3);
+    const phase = parameters.phase;
+    canvas.setAttribute("aria-label", isPersian
+      ? `میدان شبیه‌سازی‌شده بر حسب موقعیت از صفر تا دو متر. دامنه ${amplitude} ولت بر متر، طول موج ${wavelength} متر، فاز ${phase} درجه.`
+      : `Simulated field versus position from 0 to 2 m. Amplitude ${amplitude} V/m, wavelength ${wavelength} m, phase ${phase} degrees.`);
     drawWave(canvas, parameters);
   }
   form.addEventListener("input", render);
@@ -96,7 +111,9 @@ function mountAssessment(form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const correct = new FormData(form).get("wavelength") === "half";
-    feedback.textContent = correct
+    feedback.textContent = isPersian
+      ? (correct ? "درست است. دو برابر شدن بسامد طول موج را نصف می‌کند." : "دوباره تلاش کنید. سرعت فاز ثابت است.")
+      : correct
       ? "Correct. Doubling frequency halves the wavelength at fixed velocity."
       : "Try again. Consider what happens to velocity divided by frequency.";
   });

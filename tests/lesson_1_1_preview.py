@@ -26,7 +26,7 @@ def lesson_content(page):
             }
             file.remove();
         }
-        for (const extra of copy.querySelectorAll('.pilot-visual-credit, img[data-supplement], .lesson-equation-number')) extra.remove();
+        for (const extra of copy.querySelectorAll('.pilot-visual-credit, img[data-supplement], .lesson-equation-number, .lecture-callout-label')) extra.remove();
         for (const math of copy.querySelectorAll('.tex')) math.textContent = math.dataset.tex;
         const clean = text => text.replace(/\\s+/g, ' ').trim();
         return {
@@ -158,6 +158,71 @@ def check_equations(page, folder):
     screenshot(page, folder, "lesson-1-1-equations")
 
 
+def check_lecture_colors(page):
+    results = []
+    for kind in ("example", "caution", "equation"):
+        callout = page.locator(f".lecture-callout.lecture-{kind}").first
+        expect(callout.locator(".lecture-callout-label")).to_be_visible()
+        colors = callout.evaluate("""callout => {
+            const box = getComputedStyle(callout);
+            const label = getComputedStyle(callout.firstElementChild);
+            return [box.backgroundColor, box.borderInlineStartColor, label.backgroundColor];
+        }""")
+        assert colors[0] != colors[1] and colors[1] == colors[2], (kind, colors)
+        results.append(colors[0])
+    assert len(set(results)) == 3, results
+    return results
+
+
+def check_persian_lesson(browser, origin, base_url, screenshots):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, color_scheme="dark")
+    page.route("http*/**", lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+    base = f"{origin}{base_url}"
+    page.goto(f"{base}/")
+    expect(page.locator("html")).to_have_attribute("lang", "fa")
+    expect(page.locator("html")).to_have_attribute("dir", "rtl")
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")
+    expect(page.locator(".chapter-card")).to_have_count(4)
+    page.get_by_role("button", name="جست‌وجو", exact=True).click()
+    page.get_by_role("searchbox").fill("ميدان چیست")
+    page.locator("[data-search-results] a").filter(has_text="میدان چیست؟").first.click()
+    expect(page).to_have_url(f"{base}/fa/{ROUTE}")
+    expect(page.locator("h1")).to_have_text("میدان چیست؟")
+    expect(page.locator("#lesson > .part")).to_have_count(75)
+    expect(page.locator("#lesson .katex")).to_have_count(89)
+    page.evaluate("document.fonts.ready")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    screenshot(page, screenshots, "lesson-1-1-persian-mobile")
+    page.get_by_text("ارجاع به معادلات", exact=True).click()
+    page.locator(".equation-index a[href='#eq-1-1-1']").click()
+    equation = page.locator("#eq-1-1-1")
+    assert equation.evaluate("node => getComputedStyle(node).direction") == "ltr"
+    expect(equation.locator(".lesson-equation-number")).to_have_text("(1.1)")
+    page.locator(".language-switch").click()
+    expect(page).to_have_url(f"{base}/{ROUTE}#eq-1-1-1")
+    expect(page.locator("html")).to_have_attribute("dir", "ltr")
+    page.locator(".language-switch").click()
+    expect(page).to_have_url(f"{base}/fa/{ROUTE}#eq-1-1-1")
+    page.get_by_role("button", name="در این صفحه", exact=True).click()
+    page.get_by_role("dialog", name="نوار کناری فهرست صفحه").get_by_role("link", name="نقشهٔ راه کتاب").click()
+    expect(page.get_by_role("heading", name="نقشهٔ راه کتاب")).to_be_focused()
+    roadmap = page.locator("#lesson > .part").nth(1)
+    roadmap.get_by_role("button", name="مقدمه‌ای بر زیست‌شناسی", exact=False).click()
+    expect(roadmap.get_by_text("۲٫۳ — میتوکندری و انرژی سلولی")).to_be_visible()
+    vector = page.locator("#lesson > .part").nth(27)
+    vector.get_by_role("combobox").select_option("rotation")
+    expect(vector.get_by_role("button", name="بازنشانی آزمایشگاه")).to_be_visible()
+    quiz = page.locator("#lesson > .part").nth(65)
+    answers = [0, 2, 2, 3, 2, 1, 1, 2]
+    for group, answer in zip(quiz.locator(".radio-group").all(), answers, strict=True):
+        group.get_by_role("radio").nth(answer).check()
+    quiz.get_by_role("button", name="ثبت پاسخ‌ها").click()
+    expect(quiz.get_by_text("پاسخ درست: اسکالر", exact=True)).to_be_visible()
+    expect(quiz.get_by_text("7/8", exact=True)).to_be_visible()
+    check_lecture_colors(page)
+    page.close()
+
+
 def run(args):
     directory = PUBLIC if args.published else OUTPUT
     with create_server(args.base_url, public=directory, quiet=True) as server:
@@ -188,6 +253,7 @@ def run(args):
                 if expected:
                     assert lesson_content(page) == expected
                 check_equations(page, args.screenshots)
+                light_colors = check_lecture_colors(page)
                 page.evaluate("scrollTo(0,0)")
                 page.evaluate("document.fonts.ready")
                 screenshot(page, args.screenshots, "lesson-1-1-desktop")
@@ -200,6 +266,7 @@ def run(args):
                 bridge_media(page, args.screenshots)
                 page.get_by_role("button", name="Dark theme").click()
                 expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+                assert check_lecture_colors(page) != light_colors
                 if args.published:
                     expect(page.locator("figure.visual img[src^='http']")).to_have_count(0)
                     read = page.get_by_role("button", name="Mark as read")
@@ -214,6 +281,7 @@ def run(args):
                 phone.route("http*/**", lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
                 phone.goto(location)
                 expect(phone.locator("#lesson > .part")).to_have_count(75)
+                check_lecture_colors(phone)
                 assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
                 phone.evaluate("document.fonts.ready")
                 screenshot(phone, args.screenshots, "lesson-1-1-mobile")
@@ -222,6 +290,8 @@ def run(args):
                 expect(panel).to_be_visible()
                 panel.get_by_role("link", name="Course roadmap").click()
                 expect(phone.get_by_role("heading", name="Course roadmap")).to_be_focused()
+                if args.published:
+                    check_persian_lesson(browser, origin, args.base_url, args.screenshots)
                 browser.close()
         finally:
             server.shutdown()

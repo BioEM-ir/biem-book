@@ -1,6 +1,6 @@
 # BioEM Academy
 
-A Jupyter Book 2 course in bioelectromagnetics. The book provides four chapter overviews, a published Lesson 1.1, 26 planned lesson routes, and scaffolds for the atlas, laboratories, notebooks, assessments, glossary, and references. The course owner supplies and reviews each lesson before publication.
+A bilingual Jupyter Book 2 companion to BioEM.ir. The book provides four chapter overviews, Lesson 1.1 in Persian and English, 26 planned lessons, and scaffolds for the atlas, laboratories, notebooks, assessments, glossary, and references. The course owner supplies and reviews each lesson before publication.
 
 The intended public site is [BioEM Academy](https://bioem-ir.github.io/biem-book/). The future link from BioEM.ir points to this project site.
 
@@ -14,7 +14,7 @@ python scripts/build.py --base-url /biem-book
 python scripts/serve.py --base-url /biem-book
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/biem-book/) or [the development demo](http://127.0.0.1:8000/biem-book/development-demo/). The same build and server commands with no base option serve the book at the root.
+Open [the Persian homepage](http://127.0.0.1:8000/biem-book/), [the English homepage](http://127.0.0.1:8000/biem-book/en/), or [the development demo](http://127.0.0.1:8000/biem-book/development-demo/). New readers start in light mode. The same build and server commands with no base option serve the book at the root.
 
 The demo exercises LaTeX equations, cross-references, BibTeX, a numbered figure, a responsive table, a harmonic-wave explorer and an assessment with feedback. It is an unlisted test page and contributes zero course progress.
 
@@ -37,6 +37,7 @@ The browser suite checks the home, chapter, lesson, atlas, and demo routes, inde
 - [Architecture and maintenance](docs/architecture.md)
 - [Content and image migration](docs/content-migration.md)
 - [Lesson 1.1 import and equation conventions](docs/lesson-1-1-import.md)
+- [Lecture colors and diagrams](docs/lecture-style.md)
 - [Pages deployment and recovery](docs/deployment.md)
 - [Third-party type and math assets](theme/static/THIRD_PARTY.md)
 

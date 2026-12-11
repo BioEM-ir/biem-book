@@ -15,6 +15,7 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
 
+from locale_fa import FA
 from published_lesson import ROUTE as IMPORTED_LESSON_ROUTE, install_lesson
 
 
@@ -63,24 +64,31 @@ def reset_output(path):
 
 
 def load_pages(project):
-    chapters, pages, lessons = [], [], []
+    chapters = {"en": [], "fa": []}
+    lessons = {"en": [], "fa": []}
+    pages = []
     for row in [{"slug": project["index"], "title": project["title"], "level": 1}, *project["pages"]]:
-        route = route_for(row["slug"])
+        source_route = route_for(row["slug"])
+        lang = "fa" if source_route.startswith("fa/") else "en"
+        relative = source_route.removeprefix("fa/") if lang == "fa" else source_route
+        route = source_route if relative else ("en/" if lang == "en" else "")
+        course = chapters[lang]
         page = {
-            "slug": row["slug"], "route": route, "title": row["title"],
+            "slug": row["slug"], "route": route, "source_route": source_route,
+            "lang": lang, "relative": relative, "title": row["title"],
             "description": row.get("description", ""), "breadcrumb": row["title"],
-            "kind": "resource", "group": route.rstrip("/"), "status": "",
+            "kind": "resource", "group": relative.rstrip("/"), "status": "",
             "chapter": None, "previous": None, "next": None, "downloads": [],
             "scripts": [], "asset_credit": "",
         }
-        if not route:
-            page.update(kind="home", group="learn", description=project["description"])
-        elif route.startswith("chapters/") and row["level"] == 1:
-            number = len(chapters) + 1
+        if not relative:
+            page.update(kind="home", group="learn", description=row.get("description", project["description"]))
+        elif relative.startswith("chapters/") and relative.count("/") == 2:
+            number = len(course) + 1
             page.update(kind="chapter", group="learn", number=number, chapter=number, lessons=[])
-            chapters.append(page)
-        elif route.startswith("chapters/"):
-            chapter = chapters[-1]
+            course.append(page)
+        elif relative.startswith("chapters/"):
+            chapter = course[-1]
             if not route.startswith(chapter["route"]):
                 raise ValueError(f"Lesson {route} is outside chapter {chapter['route']}")
             tags = set(row.get("tags", [])) & {"planned", "published"}
@@ -90,21 +98,39 @@ def load_pages(project):
             page.update(kind="lesson", group="learn", status=tags.pop(), parent=chapter,
                         chapter=chapter["number"], number=lesson_number, lesson_number=lesson_number)
             chapter["lessons"].append(page)
-            lessons.append(page)
-        elif route == "credits/":
+            lessons[lang].append(page)
+        elif relative == "credits/":
             page.update(kind="credits")
-        elif route == "development-demo/":
+        elif relative == "development-demo/":
             page.update(kind="demo", status="demo")
         pages.append(page)
 
-    for chapter in chapters:
-        chapter["planned_count"] = sum(lesson["status"] == "planned" for lesson in chapter["lessons"])
-        chapter["published_count"] = len(chapter["lessons"]) - chapter["planned_count"]
-        chapter["next"] = next(iter(chapter["lessons"]), None)
-    for position, lesson in enumerate(lessons):
-        lesson["previous"] = lessons[position - 1] if position else lesson["parent"]
-        lesson["next"] = next(iter(lessons[position + 1:position + 2]), None)
+    for lang in chapters:
+        for chapter in chapters[lang]:
+            chapter["planned_count"] = sum(lesson["status"] == "planned" for lesson in chapter["lessons"])
+            chapter["published_count"] = len(chapter["lessons"]) - chapter["planned_count"]
+            chapter["next"] = next(iter(chapter["lessons"]), None)
+        for position, lesson in enumerate(lessons[lang]):
+            lesson["previous"] = lessons[lang][position - 1] if position else lesson["parent"]
+            lesson["next"] = next(iter(lessons[lang][position + 1:position + 2]), None)
+    counterparts = {(page["lang"], page["relative"]): page["route"] for page in pages}
+    for page in pages:
+        other = "fa" if page["lang"] == "en" else "en"
+        page["alternate"] = counterparts[(other, page["relative"])]
     return pages, chapters, lessons
+
+
+def locale_context(page, url):
+    lang = page["lang"]
+    def translate(text):
+        return FA.get(text, text) if lang == "fa" else text
+
+    def local_url(route=""):
+        if not route or route.startswith("#"):
+            return url(("en/" if lang == "en" else "") + route)
+        return url(("fa/" if lang == "fa" else "") + route)
+
+    return {"t": translate, "local_url": local_url}
 
 
 def make_environment():
@@ -163,14 +189,14 @@ def copy_generated_assets(soup, url, routes, base):
                     if not destination.exists():
                         shutil.copyfile(EXPORT / relative, destination)
                 elif attribute == "href":
-                    route = f"{relative.rstrip('/')}/"
+                    route = relative.rstrip("/") + "/" if relative else ""
                     if route in routes:
-                        tokens[0] = urlunsplit(("", "", url(route), parts.query, parts.fragment))
+                        tokens[0] = urlunsplit(("", "", url(routes[route]), parts.query, parts.fragment))
             tag[attribute] = ", ".join(" ".join(tokens) for tokens in candidates)
 
 
 def extract_article(page, base, url, route_set, templates):
-    rendered = BeautifulSoup((EXPORT / page["route"] / "index.html").read_text(encoding="utf-8"), "html.parser")
+    rendered = BeautifulSoup((EXPORT / page["source_route"] / "index.html").read_text(encoding="utf-8"), "html.parser")
     marker = rendered.select_one("article #skip-to-article")
     if marker is None:
         raise ValueError(f"Pinned MyST theme article marker missing for {page['route']}")
@@ -187,7 +213,7 @@ def extract_article(page, base, url, route_set, templates):
             heading = fragment.find(id=anchor)
             if heading is None:
                 raise ValueError(f"Demo widget heading missing: {anchor}")
-            component = templates.get_template(f"{name}.html").render()
+            component = templates.get_template(f"{name}.html").render(**locale_context(page, url))
             heading.insert_after(BeautifulSoup(component, "html.parser"))
     for table in fragment.select("table"):
         wrapper = fragment.new_tag("div", attrs={"class": "table-scroll", "tabindex": "0", "role": "region", "aria-label": "Scrollable data table"})
@@ -235,7 +261,7 @@ def extract_article(page, base, url, route_set, templates):
             title = " ".join(text for text in heading.stripped_strings if text != "¶")
         outline.append((anchor, title, int(heading.name[1])))
     if page["kind"] == "chapter":
-        outline.append(("chapter-lessons", "Lessons", 2))
+        outline.append(("chapter-lessons", FA["Lessons"] if page["lang"] == "fa" else "Lessons", 2))
     styles = [url("_bioem/katex/katex.min.css")] if fragment.select_one(".katex") else []
     if page["kind"] == "demo":
         styles.append(url("_bioem/demo/demo.css"))
@@ -248,8 +274,9 @@ def build_shell(base, repository):
     templates = make_environment()
     project, = load_json(EXPORT / "config.json")["projects"]
     pages, chapters, lessons = load_pages(project)
-    route_set = {page["route"] for page in pages}
-    published = [{"route": lesson["route"], "title": lesson["title"]} for lesson in lessons if lesson["status"] == "published"]
+    route_set = {page["source_route"]: page["route"] for page in pages}
+    published = {lang: [lesson for lesson in track if lesson["status"] == "published"]
+                 for lang, track in lessons.items()}
     url = partial(site_url, base)
     reset_output(PUBLIC)
     static = PUBLIC / "_bioem"
@@ -259,32 +286,38 @@ def build_shell(base, repository):
         shutil.copyfile(ROOT / name, static / "demo" / name)
     shutil.copyfile(ROOT / "assets" / "image-provenance.csv", static / "image-provenance.csv")
     images = copy_approved_images(static, url)
-    search = []
+    search = {"en": [], "fa": []}
 
     for page in pages:
-        if page["route"] == IMPORTED_LESSON_ROUTE and page["status"] == "published":
-            lesson = install_lesson(ROOT, static, url)
+        lang = page["lang"]
+        context = locale_context(page, url)
+        if page["relative"] == IMPORTED_LESSON_ROUTE and page["status"] == "published":
+            lesson = install_lesson(ROOT, static, url, lang)
             styles, prose = lesson.pop("styles"), lesson.pop("search")
             page.update(lesson)
         else:
             styles, prose = extract_article(page, base, url, route_set, templates)
         template = templates.get_template("home.html" if page["kind"] == "home" else "page.html")
         content = template.render(
-            page=page, chapters=chapters, url=url, styles=styles, repository=repository,
-            description=project["description"], primary=PRIMARY, resources=RESOURCES, atlas=ATLAS, images=images,
-            planned_count=sum(chapter["planned_count"] for chapter in chapters), published=published,
+            page=page, chapters=chapters[lang], url=url, styles=styles, repository=repository,
+            description=page["description"], primary=PRIMARY, resources=RESOURCES, atlas=ATLAS, images=images,
+            planned_count=sum(chapter["planned_count"] for chapter in chapters[lang]), published=published[lang],
+            **context,
         )
         destination = PUBLIC / page["route"] / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(content, encoding="utf-8")
         if page["kind"] != "demo":
-            status = f"Lesson {page['number']} · {page['status'].capitalize()}" if page["kind"] == "lesson" else page["description"]
-            search.append({"title": page["title"], "route": url(page["route"]),
+            t = context["t"]
+            status = f"{t('Lesson')} {page['number']} · {t(page['status'].capitalize())}" if page["kind"] == "lesson" else page["description"]
+            search[lang].append({"title": page["title"], "route": url(page["route"]),
                            "description": status, "text": prose})
-    (static / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
-    (static / "progress.json").write_text(json.dumps(
-        [{"route": row["route"], "url": url(row["route"])} for row in published]
-    ), encoding="utf-8")
+    for lang in search:
+        suffix = "-fa" if lang == "fa" else ""
+        (static / f"search{suffix}.json").write_text(json.dumps(search[lang], ensure_ascii=False), encoding="utf-8")
+        (static / f"progress{suffix}.json").write_text(json.dumps(
+            [{"route": row["relative"], "url": url(row["route"])} for row in published[lang]]
+        ), encoding="utf-8")
     (PUBLIC / ".nojekyll").touch()
     print(f"BioEM Academy assembled {len(pages)} pages at {PUBLIC} (base {base or '/'})", flush=True)
 

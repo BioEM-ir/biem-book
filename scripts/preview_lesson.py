@@ -27,7 +27,7 @@ RUNTIME_FILES = ("katex/katex.min.js", "lesson.mjs")
 LIVE_FORMULA_PARTS = {27, 43, 55}
 
 
-def authored_runtime(source, supplements, equations, public):
+def authored_runtime(source, supplements, equations, public, translations):
     _, _, lesson = (str(tag.string) for tag in source.select("script"))
     if lesson.count(CONVERSION_POINT) != 1:
         raise ValueError("The reviewed lesson rendering boundary changed")
@@ -35,23 +35,30 @@ def authored_runtime(source, supplements, equations, public):
     renderer = lesson.replace(
         CONVERSION_POINT,
         "const parsed=document.createElement('template');parsed.innerHTML=s;"
-        "restoreProse(parsed.content);adaptLessonPart(parsed.content,i);temp.append(parsed.content);patch(block,temp);",
+        "restoreProse(parsed.content);temp.append(parsed.content);adaptLessonPart(temp,i);patch(block,temp);",
     )
+    renderer = renderer.replace("d.querySelector('textarea').value=t;", "d.querySelector('textarea').value=lessonText(t);")
+    renderer = renderer.replace('"My result for Lesson 1.1 is "+', 'lessonText("My result for Lesson 1.1 is")+" "+')
+    renderer = renderer.replace(
+        'q.q+" My answer: "+q.opts[answers[i]]',
+        'lessonText(document.documentElement.lang==="fa"?(i+1)+". "+q.q:q.q)+" "+lessonText("My answer:")+" "+lessonText(q.opts[answers[i]])',
+    ).replace('+" Please evaluate my understanding."', '+" "+lessonText("Please evaluate my understanding.")')
     renderer, count = re.subn(r"^function typeset\(root\).*?$",
                               "function typeset(root){typesetLessonMath(root);}", renderer, flags=re.M)
     startup = 'render(); MathJax.startup.promise.then(()=>typeset(document.getElementById("lesson")));'
     if count != 1 or renderer.count(startup) != 1:
         raise ValueError("The reviewed math rendering boundary changed")
-    renderer = renderer.replace(startup, "render(); revealReferencedEquation();")
+    renderer = renderer.replace(startup, "render(); localizeLesson(document.getElementById('lesson-extras')); revealReferencedEquation();")
     state = (
         f"const previewMedia = {json.dumps(supplements, ensure_ascii=False)};\n"
         f"const equationReferences = {json.dumps(equations, ensure_ascii=False)};\n"
         f"const publicEdition = {json.dumps(public)};\n"
+        f"const persianLesson = {json.dumps(translations, ensure_ascii=False)};\n"
     )
     return state + adapter + "\n" + renderer
 
 
-def snapshot(runtime, dialog, browser_path):
+def snapshot(runtime, dialog, browser_path, lang="en"):
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as playwright:
@@ -60,7 +67,7 @@ def snapshot(runtime, dialog, browser_path):
         page.route("http*/**", lambda route: route.abort())
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.set_content(f'<!doctype html><base href="http://127.0.0.1/"><div id="lesson"></div>{dialog}')
+        page.set_content(f'<!doctype html><html lang="{lang}"><base href="http://127.0.0.1/"><div id="lesson"></div>{dialog}')
         page.add_script_tag(path=PILOT / RUNTIME_FILES[0])
         page.add_script_tag(content=runtime, type="module")
         page.locator("#lesson > section.part").first.wait_for()
@@ -80,6 +87,7 @@ def snapshot(runtime, dialog, browser_path):
         }""")
         if errors:
             raise RuntimeError(f"Lesson renderer failed: {errors}")
+        payload["extras"] = page.locator("#lesson-extras").inner_html()
         browser.close()
     return payload
 
@@ -121,18 +129,20 @@ def inventory(part_html, media):
     return soup, figures
 
 
-def equation_index(equations):
+def equation_index(equations, translations):
     groups = {}
     for entry in equations.values():
         groups.setdefault(entry["title"], []).append(entry)
     paragraphs = []
     for heading, items in groups.items():
         links = " ".join(f'<a href="#{entry["anchor"]}">({entry["number"]})</a>' for entry in items)
-        paragraphs.append(f"<li>{escape(heading)} {links}</li>")
-    return '<details class="equation-index"><summary>Equation references</summary><ul>' + "".join(paragraphs) + "</ul></details>"
+        title = translations.get(heading, heading)
+        paragraphs.append(f"<li>{escape(title)} {links}</li>")
+    summary = translations.get("Equation references", "Equation references")
+    return f'<details class="equation-index"><summary>{summary}</summary><ul>' + "".join(paragraphs) + "</ul></details>"
 
 
-def compose(source_path, prefix, browser_path, public=False):
+def compose(source_path, prefix, browser_path, public=False, lang="en"):
     source_bytes = source_path.read_bytes()
     if sha256(source_bytes).hexdigest() != SOURCE_HASH:
         raise ValueError("Use the reviewed Bioelectromagnetics_Lesson_1.1_Revised.html export")
@@ -142,20 +152,23 @@ def compose(source_path, prefix, browser_path, public=False):
     for item in media.values():
         if not (PILOT / "media" / item["file"]).is_file():
             raise ValueError(f"Missing credited media: {item['file']}")
-    dialog = str(source.select_one("#copy-dialog"))
-    initial = snapshot(authored_runtime(source, supplements, {}, public), dialog, browser_path)
+    translations = build.load_json(PILOT / "fa.json")
+    note = str(source.select_one("details.export-note"))
+    dialog = f'<div id="lesson-extras">{note}{source.select_one("#copy-dialog")}</div>'
+    initial = snapshot(authored_runtime(source, supplements, {}, public, translations), dialog, browser_path)
     equations = index_equations(initial["html"])
-    runtime = authored_runtime(source, supplements, equations, public)
-    capture = snapshot(runtime, dialog, browser_path)
-    soup, figures = inventory(capture["html"], media)
+    runtime = authored_runtime(source, supplements, equations, public, translations)
+    capture = snapshot(runtime, dialog, browser_path, lang=lang)
+    soup, figures = inventory(initial["html"], media)
     if len(figures) != 34 or len(soup.select(".tex > .katex, .tex > .katex-display")) != 89 or len(soup.select("section.part")) != 75:
         raise ValueError("The adapted export is missing part of the reviewed lesson")
-    if len(soup.select(".lesson-equation-number")) != len(equations):
+    localized = BeautifulSoup(capture["html"], "html.parser")
+    if len(localized.select(".lesson-equation-number")) != len(equations):
         raise ValueError("One or more display equations lost their reference")
-    note = str(source.select_one("details.export-note"))
-    article = f'<div class="pilot-lesson">{equation_index(equations)}<div id="lesson">{capture["html"]}</div>{note}{dialog}</div>'
-    prose = " ".join(soup.stripped_strings)
-    print(f"Lesson contains {len(figures)} figure slots, 89 equations ({len(equations)} numbered), and 75 original content blocks.", flush=True)
+    index = equation_index(equations, translations if lang == "fa" else {})
+    article = f'<div class="pilot-lesson">{index}<div id="lesson">{capture["html"]}</div>{capture["extras"]}</div>'
+    prose = " ".join(localized.stripped_strings)
+    print(f"{lang}: {len(figures)} figure slots, 89 equations ({len(equations)} numbered) and 75 content blocks.", flush=True)
     return article, runtime, capture["outline"], prose, figures
 
 
@@ -165,7 +178,7 @@ def add_shell(page, chapters, article, outline, asset_url, styles):
     page.update(status="draft", html=Markup(article), outline=outline)
     html = book.render(
         page=page, chapters=chapters, url=asset_url, styles=styles,
-        repository=None, primary=build.PRIMARY, images={},
+        repository=None, primary=build.PRIMARY, images={}, **build.locale_context(page, asset_url),
     )
     scripts = "".join(
         f'<script {"type=module " if name.endswith(".mjs") else "defer "}src="{prefix}{name}"></script>\n'
@@ -212,19 +225,23 @@ def assemble(source, base, browser):
     pages, chapters, _ = build.load_pages(project)
     draft, = (page for page in pages if page["route"] == ROUTE)
     styles = [url(f"{ASSET_PATH}katex/katex.min.css"), url(f"{ASSET_PATH}lesson.css")]
-    (output / ROUTE / "index.html").write_text(add_shell(draft, chapters, article, outline, url, styles), encoding="utf-8")
+    (output / ROUTE / "index.html").write_text(add_shell(draft, chapters["en"], article, outline, url, styles), encoding="utf-8")
 
 
-def prepare_publication(source, browser):
-    article, runtime, outline, prose, figures = compose(source, ASSET_TOKEN, browser, public=True)
+def prepare_publication(source, browser, lang):
+    article, runtime, outline, prose, figures = compose(source, ASSET_TOKEN, browser, public=True, lang=lang)
     directory = build.ROOT / IMPORT
     directory.mkdir(parents=True, exist_ok=True)
+    suffix = "-fa" if lang == "fa" else ""
     for name, value in {
-        "article.html": article, "lesson.mjs": runtime,
-        "outline.json": json.dumps(outline, ensure_ascii=False, indent=2), "search.txt": prose,
+        f"article{suffix}.html": article,
+        f"outline{suffix}.json": json.dumps(outline, ensure_ascii=False, indent=2),
+        f"search{suffix}.txt": prose,
     }.items():
         (directory / name).write_text(value + "\n", encoding="utf-8")
-    write_inventory(directory / "image-inventory.csv", figures)
+    if lang == "en":
+        (directory / "lesson.mjs").write_text(runtime + "\n", encoding="utf-8")
+        write_inventory(directory / "image-inventory.csv", figures)
 
 
 def main():
@@ -239,7 +256,8 @@ def main():
     args = parser.parse_args()
     base = args.base_url.rstrip("/")
     if args.prepare_publication:
-        prepare_publication(args.source, args.browser)
+        prepare_publication(args.source, args.browser, "en")
+        prepare_publication(args.source, args.browser, "fa")
         return
     if not args.reuse_book:
         subprocess.run(

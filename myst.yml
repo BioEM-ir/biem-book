@@ -1,7 +1,7 @@
 version: 1
 project:
   title: BioEM Academy
-  description: An interactive academic journey through electromagnetics, biology and living systems.
+  description: This book is a companion to BioEM.ir. It goes deeper into the same topics with step-by-step derivations, worked examples, and interactive models.
   github: https://github.com/BioEM-ir/biem-book
   bibliography:
     - references.bib
@@ -50,6 +50,51 @@ project:
     - file: research/index.md
     - file: credits.md
     - file: development-demo.md
+    - file: fa/index.md
+      children:
+        - file: fa/chapters/01-electromagnetics/index.md
+          children:
+            - file: fa/chapters/01-electromagnetics/what-is-a-field.md
+            - file: fa/chapters/01-electromagnetics/what-is-a-wave.md
+            - file: fa/chapters/01-electromagnetics/wave-properties.md
+            - file: fa/chapters/01-electromagnetics/electromagnetic-and-acoustic-waves.md
+            - file: fa/chapters/01-electromagnetics/what-is-a-spectrum.md
+            - file: fa/chapters/01-electromagnetics/epsilon-and-mu.md
+            - file: fa/chapters/01-electromagnetics/wave-generation.md
+            - file: fa/chapters/01-electromagnetics/what-is-an-antenna.md
+            - file: fa/chapters/01-electromagnetics/what-is-a-waveguide.md
+        - file: fa/chapters/02-biology/index.md
+          children:
+            - file: fa/chapters/02-biology/cell-biology.md
+            - file: fa/chapters/02-biology/molecular-foundations.md
+            - file: fa/chapters/02-biology/mitochondria.md
+            - file: fa/chapters/02-biology/membranes-pumps-channels.md
+            - file: fa/chapters/02-biology/cells-to-organs.md
+            - file: fa/chapters/02-biology/magnetic-field-effects.md
+        - file: fa/chapters/03-bioelectromagnetics/index.md
+          children:
+            - file: fa/chapters/03-bioelectromagnetics/fields-and-living-systems.md
+            - file: fa/chapters/03-bioelectromagnetics/therapeutic-applications.md
+            - file: fa/chapters/03-bioelectromagnetics/imaging-and-diagnostics.md
+            - file: fa/chapters/03-bioelectromagnetics/agriculture-and-plants.md
+            - file: fa/chapters/03-bioelectromagnetics/future-directions.md
+        - file: fa/chapters/04-wave-interactions/index.md
+          children:
+            - file: fa/chapters/04-wave-interactions/biological-media.md
+            - file: fa/chapters/04-wave-interactions/electromagnetic-properties.md
+            - file: fa/chapters/04-wave-interactions/propagation-and-attenuation.md
+            - file: fa/chapters/04-wave-interactions/membrane-and-action-potentials.md
+            - file: fa/chapters/04-wave-interactions/cells-and-bacteria.md
+            - file: fa/chapters/04-wave-interactions/bioelectric-signals.md
+            - file: fa/chapters/04-wave-interactions/organs.md
+        - file: fa/atlas/index.md
+        - file: fa/laboratories/index.md
+        - file: fa/notebooks/index.md
+        - file: fa/assessments/index.md
+        - file: fa/glossary/index.md
+        - file: fa/research/index.md
+        - file: fa/credits.md
+        - file: fa/development-demo.md
 site:
   template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react@1.4.1/book-theme.zip
   options:

@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en" data-mode="standard">
+<html lang="{{ page.lang }}" dir="{{ 'rtl' if page.lang == 'fa' else 'ltr' }}" data-mode="standard" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }}{% if page.kind != 'home' %} | BioEM Academy{% endif %}</title>
   <meta name="description" content="{{ page.description | default('BioEM Academy course foundation', true) }}">
+  <link rel="alternate" hreflang="{{ 'en' if page.lang == 'fa' else 'fa' }}" href="{{ url(page.alternate) }}">
   {% if page.kind == 'demo' %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <script>
     try {
       const preference = JSON.parse(localStorage.getItem('bioem.preferences.v1') || '{}');
       document.documentElement.dataset.theme = ['light', 'dark'].includes(preference?.theme)
-        ? preference.theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        ? preference.theme : 'light';
     } catch { document.documentElement.dataset.theme = 'light'; }
   </script>
   {% for url in styles %}<link rel="stylesheet" href="{{ url }}">{% endfor %}
@@ -19,22 +20,24 @@
   <script type="module" src="{{ url('_bioem/site.mjs') }}"></script>
   {% for source, is_module in page.scripts %}<script {% if is_module %}type="module"{% else %}defer{% endif %} src="{{ source }}"></script>{% endfor %}
 </head>
-<body data-kind="{{ page.kind }}" data-route="{{ page.route }}" data-status="{{ page.status }}">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body data-kind="{{ page.kind }}" data-route="{{ page.relative }}" data-status="{{ page.status }}">
+  <a class="skip-link" href="#main">{{ t('Skip to content') }}</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="{{ url('') }}"><img src="{{ url('_bioem/mark.svg') }}" alt="" width="34" height="34"><span>BioEM <strong>Academy</strong></span></a>
-      <nav class="top-nav" aria-label="Main navigation">
+      <a class="wordmark" href="{{ local_url() }}"><img src="{{ url('_bioem/mark.svg') }}" alt="" width="34" height="34"><span lang="en" dir="ltr">BioEM <strong>Academy</strong></span></a>
+      <nav class="top-nav" aria-label="{{ t('Main navigation') }}">
         {% for label, route, group in primary %}
-        <a href="{{ url(route) }}"{% if page.group == group %} aria-current="{{ 'page' if page.route == route or (page.kind == 'home' and group == 'learn') else 'true' }}"{% endif %}>{{ label }}</a>
+        <a href="{{ local_url(route) }}"{% if page.group == group %} aria-current="{{ 'page' if page.relative == route or (page.kind == 'home' and group == 'learn') else 'true' }}"{% endif %}>{{ t(label) }}</a>
         {% endfor %}
       </nav>
       <div class="header-actions">
-        <button type="button" class="search-trigger" data-search-open hidden aria-label="Search">
+        {% set other = 'en' if page.lang == 'fa' else 'fa' %}
+        <a class="language-switch" href="{{ url(page.alternate) }}" lang="{{ other }}" hreflang="{{ other }}" dir="{{ 'ltr' if other == 'en' else 'rtl' }}">{{ 'English' if other == 'en' else 'فارسی' }}</a>
+        <button type="button" class="search-trigger" data-search-open hidden aria-label="{{ t('Search') }}">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg>
-          <span>Search</span><kbd aria-hidden="true">/</kbd>
+          <span>{{ t('Search') }}</span><kbd aria-hidden="true">/</kbd>
         </button>
-        <button type="button" class="appearance" data-theme-button hidden aria-label="Dark theme" aria-pressed="false">
+        <button type="button" class="appearance" data-theme-button hidden aria-label="{{ t('Dark theme') }}" aria-pressed="false">
           <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M20 15.1A8.9 8.9 0 0 1 8.9 4a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
           <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
         </button>
@@ -47,26 +50,26 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <a class="wordmark" href="{{ url('') }}"><img src="{{ url('_bioem/mark.svg') }}" alt="" width="30" height="30"><span>BioEM <strong>Academy</strong></span></a>
-        <p>A BioEM course in the physics of living systems.</p>
+        <a class="wordmark" href="{{ local_url() }}"><img src="{{ url('_bioem/mark.svg') }}" alt="" width="30" height="30"><span lang="en" dir="ltr">BioEM <strong>Academy</strong></span></a>
+        <p>{{ t('Companion book to BioEM.ir') }}</p>
       </div>
-      <nav aria-label="Project links">
-        <a href="{{ url('credits/') }}">Credits &amp; licensing</a>
+      <nav aria-label="{{ t('Project links') }}">
+        <a href="{{ local_url('credits/') }}">{{ t('Credits & licensing') }}</a>
         {% if repository %}<a href="{{ repository }}">GitHub repository <span aria-hidden="true">↗</span></a>
-        {% else %}<span>Repository publication pending</span>{% endif %}
+        {% else %}<span>{{ t('Repository publication pending') }}</span>{% endif %}
         <a href="https://bioem.ir/">BioEM.ir <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </footer>
 
-  <dialog class="search-dialog" aria-labelledby="search-title" data-search-dialog data-index="{{ url('_bioem/search.json') }}">
+  <dialog class="search-dialog" aria-labelledby="search-title" data-search-dialog data-index="{{ url('_bioem/search-fa.json' if page.lang == 'fa' else '_bioem/search.json') }}">
     <div class="dialog-heading">
-      <h2 id="search-title">Search the academy</h2>
-      <button type="button" data-search-close>Close</button>
+      <h2 id="search-title">{{ t('Search the academy') }}</h2>
+      <button type="button" data-search-close>{{ t('Close') }}</button>
     </div>
-    <label class="sr-only" for="site-query">Search lessons and resources</label>
-    <input id="site-query" type="search" placeholder="Search lessons and resources" autocomplete="off" autofocus>
-    <p role="status" data-search-status>Enter a topic or lesson title.</p>
+    <label class="sr-only" for="site-query">{{ t('Search lessons and resources') }}</label>
+    <input id="site-query" type="search" placeholder="{{ t('Search lessons and resources') }}" autocomplete="off" autofocus>
+    <p role="status" data-search-status>{{ t('Enter a topic or lesson title.') }}</p>
     <ol data-search-results></ol>
   </dialog>
 </body>

@@ -93,6 +93,9 @@
 #lesson .control-label { font-size: .86rem; font-weight: 630; }
 #lesson svg:not(.katex svg) { display: block; width: 100%; max-width: 680px; height: auto; margin-inline: auto; }
 #lesson .lesson-equation { display: grid; align-items: center; margin-block: .9rem; scroll-margin-block-start: .75rem; }
+#lesson :is(.lesson-equation, .tex, svg, input[type="range"]), .equation-index a { direction: ltr; unicode-bidi: isolate; }
+:root[lang="fa"] #lesson svg text { font-family: var(--sans); unicode-bidi: plaintext; }
+#lesson .lecture-equation > .lesson-equation { margin-block: .45rem 0; }
 #lesson .lesson-equation.is-numbered { grid-template-columns: 2.6rem minmax(0, 1fr) 2.6rem; }
 #lesson .is-numbered .tex { grid-column: 2; }
 #lesson p:has(> .lesson-equation) { max-width: none; }

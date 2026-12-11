@@ -4,28 +4,28 @@
   <div class="reader-toolbar">
     <div class="reader-tools">
       <button type="button" data-panel-toggle="course" aria-controls="course-panel" aria-expanded="true" hidden>
-        <span aria-hidden="true">☰</span> Course
+        <span aria-hidden="true">☰</span> {{ t('Course') }}
       </button>
       {% if page.outline %}<button type="button" data-panel-toggle="outline" aria-controls="outline-panel" aria-expanded="true" hidden>
-        <span aria-hidden="true">≡</span> On this page
+        <span aria-hidden="true">≡</span> {{ t('On this page') }}
       </button>{% endif %}
     </div>
-    <label class="mode-control" data-mode-control hidden>Reading mode
+    <label class="mode-control" data-mode-control hidden>{{ t('Reading mode') }}
       <select data-mode-select>
-        <option value="standard">Standard</option><option value="focus">Focus</option>
-        <option value="lab">Lab</option><option value="lecture">Lecture</option>
+        <option value="standard">{{ t('Standard') }}</option><option value="focus">{{ t('Focus') }}</option>
+        <option value="lab">{{ t('Lab') }}</option><option value="lecture">{{ t('Lecture') }}</option>
       </select>
     </label>
   </div>
   <div class="reader-grid"{% if not page.outline %} data-no-outline{% endif %}>
-    <aside class="reader-panel course-panel" id="course-panel" aria-label="Course sidebar">
-      <div class="panel-top"><span>Curriculum</span><button type="button" data-panel-close="course" aria-label="Close course navigation">×</button></div>
-      <nav aria-label="Course navigation">
+    <aside class="reader-panel course-panel" id="course-panel" aria-label="{{ t('Course sidebar') }}">
+      <div class="panel-top"><span>{{ t('Curriculum') }}</span><button type="button" data-panel-close="course" aria-label="{{ t('Close course navigation') }}">×</button></div>
+      <nav aria-label="{{ t('Course navigation') }}">
         {% for chapter in chapters %}
         <details{% if page.chapter == chapter.number %} open{% endif %}>
           <summary><span class="nav-number">{{ '%02d' | format(chapter.number) }}</span>{{ chapter.title }}</summary>
           <ul>
-            <li><a href="{{ url(chapter.route) }}"{% if page.route == chapter.route %} aria-current="page"{% endif %}>Chapter overview</a></li>
+            <li><a href="{{ url(chapter.route) }}"{% if page.route == chapter.route %} aria-current="page"{% endif %}>{{ t('Chapter overview') }}</a></li>
             {% for lesson in chapter.lessons %}
             <li><a href="{{ url(lesson.route) }}"{% if page.route == lesson.route %} aria-current="page"{% endif %}><span class="lesson-number">{{ lesson.number }}</span>{{ lesson.title }}</a></li>
             {% endfor %}
@@ -36,36 +36,36 @@
     </aside>
 
     <main id="main" class="document" tabindex="-1">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="{{ url('') }}">Home</a>
-        {% if page.chapter %}<a href="{{ url('') }}#curriculum">Learn</a>{% endif %}
-        {% if page.kind == 'lesson' %}<a href="{{ url(page.parent.route) }}">Chapter {{ page.chapter }}</a>{% endif %}
+      <nav class="breadcrumb" aria-label="{{ t('Breadcrumb') }}">
+        <a href="{{ local_url() }}">{{ t('Home') }}</a>
+        {% if page.chapter %}<a href="{{ local_url('#curriculum') }}">{{ t('Learn') }}</a>{% endif %}
+        {% if page.kind == 'lesson' %}<a href="{{ url(page.parent.route) }}">{{ t('Chapter') }} {{ page.chapter }}</a>{% endif %}
         <span aria-current="page">{{ page.breadcrumb }}</span>
       </nav>
       <header class="document-header">
-        {% if page.kind == 'chapter' %}<p class="eyebrow">Chapter {{ '%02d' | format(page.chapter) }}</p>{% endif %}
-        {% if page.kind == 'lesson' %}<p class="eyebrow">Lesson {{ page.lesson_number }}{% if page.status == 'planned' %} · Planned{% endif %}</p>{% endif %}
-        {% if page.kind == 'demo' %}<p class="eyebrow">Development demo</p>{% endif %}
-        {% if page.kind == 'resource' %}<p class="eyebrow">Forthcoming</p>{% endif %}
+        {% if page.kind == 'chapter' %}<p class="eyebrow">{{ t('Chapter') }} {{ '%02d' | format(page.chapter) }}</p>{% endif %}
+        {% if page.kind == 'lesson' %}<p class="eyebrow">{{ t('Lesson') }} {{ page.lesson_number }}{% if page.status == 'planned' %} · {{ t('Planned') }}{% endif %}</p>{% endif %}
+        {% if page.kind == 'demo' %}<p class="eyebrow">{{ t('Development demo') }}</p>{% endif %}
+        {% if page.kind == 'resource' %}<p class="eyebrow">{{ t('Forthcoming') }}</p>{% endif %}
         <h1>{{ page.title }}</h1>
         {% if page.kind == 'demo' %}
-        <p class="demo-meta">Layout and widget preview · ~5 min · No prerequisites</p>
+        <p class="demo-meta">{{ t('Layout and widget preview · ~5 min · No prerequisites') }}</p>
         <div class="document-actions">
-          <a href="{{ url('_bioem/demo/development-demo.md') }}" download>Download source</a>
-          <a href="{{ url('_bioem/demo/references.bib') }}" download>Download BibTeX</a>
-          <button type="button" data-print hidden>Print / save PDF</button>
+          <a href="{{ url('_bioem/demo/development-demo.md') }}" download>{{ t('Download source') }}</a>
+          <a href="{{ url('_bioem/demo/references.bib') }}" download>{{ t('Download BibTeX') }}</a>
+          <button type="button" data-print hidden>{{ t('Print / save PDF') }}</button>
         </div>
         {% endif %}
         {% if page.asset_credit %}
         <div class="document-actions">
-          <a href="{{ page.asset_credit }}" download>Image inventory and credits</a>
-          <button type="button" data-print hidden>Print / save PDF</button>
+          <a href="{{ page.asset_credit }}" download>{{ t('Image inventory and credits') }}</a>
+          <button type="button" data-print hidden>{{ t('Print / save PDF') }}</button>
         </div>
         {% endif %}
         {% if page.downloads %}
         <div class="document-actions">
-          {% for label, href in page.downloads %}<a href="{{ href }}" download>{{ label }}</a>{% endfor %}
-          <button type="button" data-print hidden>Print / save PDF</button>
+          {% for label, href in page.downloads %}<a href="{{ href }}" download>{{ t(label) }}</a>{% endfor %}
+          <button type="button" data-print hidden>{{ t('Print / save PDF') }}</button>
         </div>
         {% endif %}
       </header>
@@ -74,10 +74,10 @@
 
       {% if page.kind == 'chapter' %}
       <section class="lesson-list" aria-labelledby="chapter-lessons">
-        <h2 id="chapter-lessons">Lessons</h2>
+        <h2 id="chapter-lessons">{{ t('Lessons') }}</h2>
         <ol>
           {% for lesson in page.lessons %}
-          <li><a href="{{ url(lesson.route) }}"><span class="lesson-number">{{ lesson.number }}</span><strong>{{ lesson.title }}</strong><span class="lesson-status">{{ 'Planned' if lesson.status == 'planned' else 'Available' }}</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="{{ url(lesson.route) }}"><span class="lesson-number">{{ lesson.number }}</span><strong>{{ lesson.title }}</strong><span class="lesson-status">{{ t('Planned' if lesson.status == 'planned' else 'Available') }}</span><span aria-hidden="true">→</span></a></li>
           {% endfor %}
         </ol>
       </section>
@@ -86,30 +86,30 @@
       {% if images %}
       <ul class="image-credits">
         {% for slot, image in images.items() %}
-        <li id="{{ slot }}">{{ image.attribution }}{% if image.license %} ({{ image.license }}){% endif %}{% if image.original_url %} <a href="{{ image.original_url }}">Source and license</a>{% endif %}</li>
+        <li id="{{ slot }}">{{ image.attribution }}{% if image.license %} ({{ image.license }}){% endif %}{% if image.original_url %} <a href="{{ image.original_url }}">{{ t('Source and license') }}</a>{% endif %}</li>
         {% endfor %}
       </ul>
       {% endif %}
-      <p><a href="{{ url('_bioem/image-provenance.csv') }}" download>Download image provenance register</a></p>
+      <p><a href="{{ url('_bioem/image-provenance.csv') }}" download>{{ t('Download image provenance register') }}</a></p>
       {% endif %}
       {% if page.kind == 'lesson' and page.status == 'published' %}
-      <section class="lesson-progress" aria-label="Reading progress">
-        <button type="button" data-mark-read aria-pressed="false" hidden>Mark as read</button>
+      <section class="lesson-progress" aria-label="{{ t('Reading progress') }}">
+        <button type="button" data-mark-read aria-pressed="false" hidden>{{ t('Mark as read') }}</button>
         <span role="status" data-read-status></span>
       </section>
       {% endif %}
       {% if page.previous or page.next %}
-      <nav class="pagination" aria-label="Lesson navigation">
-        {% if page.previous %}<a href="{{ url(page.previous.route) }}"><small>← Previous</small><span>{{ page.previous.title }}</span></a>{% endif %}
-        {% if page.next %}<a class="next" href="{{ url(page.next.route) }}"><small>Next →</small><span>{{ page.next.title }}</span></a>{% endif %}
+      <nav class="pagination" aria-label="{{ t('Lesson navigation') }}">
+        {% if page.previous %}<a href="{{ url(page.previous.route) }}"><small>{{ '→' if page.lang == 'fa' else '←' }} {{ t('Previous') }}</small><span>{{ page.previous.title }}</span></a>{% endif %}
+        {% if page.next %}<a class="next" href="{{ url(page.next.route) }}"><small>{{ t('Next') }} {{ '←' if page.lang == 'fa' else '→' }}</small><span>{{ page.next.title }}</span></a>{% endif %}
       </nav>
       {% endif %}
     </main>
 
     {% if page.outline %}
-    <aside class="reader-panel outline-panel" id="outline-panel" aria-label="Page outline sidebar">
-      <div class="panel-top"><span>On this page</span><button type="button" data-panel-close="outline" aria-label="Close page outline">×</button></div>
-      <nav aria-label="Page outline">
+    <aside class="reader-panel outline-panel" id="outline-panel" aria-label="{{ t('Page outline sidebar') }}">
+      <div class="panel-top"><span>{{ t('On this page') }}</span><button type="button" data-panel-close="outline" aria-label="{{ t('Close page outline') }}">×</button></div>
+      <nav aria-label="{{ t('Page outline') }}">
         <ul>{% for anchor, label, level in page.outline %}<li data-level="{{ level }}"><a href="#{{ anchor }}">{{ label }}</a></li>{% endfor %}</ul>
       </nav>
     </aside>

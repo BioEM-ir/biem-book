@@ -1,7 +1,56 @@
 // The static export and the interactive renderer share the same presentation adapter.
+function lessonText(value) {
+  if (document.documentElement.lang !== "fa") return value;
+  const key = value.replace(/\s+/g, " ").trim();
+  const match = key.match(/^Permanent link to Equation ([\d.]+)$/);
+  const answered = key.match(/^(\d+\/\d+) answered$/);
+  const correct = key.match(/^Correct answer: (.+)$/);
+  const translation = Object.hasOwn(persianLesson, key) ? persianLesson[key]
+    : match ? "پیوند پایدار به معادلهٔ " + match[1]
+    : answered ? answered[1] + " پاسخ داده‌شده"
+    : correct ? "پاسخ درست: " + lessonText(correct[1])
+    : value;
+  return value.replace(/\S(?:[\s\S]*\S)?/, translation.trim());
+}
+
+function localizeLesson(root) {
+  if (!root || document.documentElement.lang !== "fa") return;
+  const textNodes = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (text) => text.parentElement.closest(".tex") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+  });
+  for (let text; (text = textNodes.nextNode());) {
+    const raw = text.data;
+    text.data = lessonText(raw);
+    if (text.data === raw && text.parentElement.matches(".radio span, .ui-title, .lesson-equation-number")
+      && /\d/.test(raw)) {
+      text.parentElement.dir = "ltr";
+    }
+  }
+  for (const element of root.querySelectorAll("[alt], [title], [aria-label], [placeholder]")) {
+    for (const attr of ["alt", "title", "aria-label", "placeholder"]) {
+      if (element.hasAttribute(attr)) element.setAttribute(attr, lessonText(element.getAttribute(attr)));
+    }
+  }
+}
+
+function markLectureCallout(element, kind, title) {
+  const label = document.createElement("span");
+  label.className = "lecture-callout-label";
+  label.textContent = title;
+  element.classList.add("lecture-callout", "lecture-" + kind);
+  element.prepend(label);
+}
+
 function adaptLessonPart(section, partIndex) {
   const syllabus = section.querySelector(".ui-card");
   if (partIndex === 1 && syllabus) syllabus.id = "syllabus-source";
+  const membraneExample = partIndex === 54;
+  if (membraneExample) markLectureCallout(section, "example", "Worked example · Membrane electric field");
+  for (const paragraph of section.querySelectorAll(":scope > p")) {
+    if (paragraph.textContent.startsWith("However, this does not mean magnetic fields")) {
+      markLectureCallout(paragraph, "caution", "Caution");
+    }
+  }
   [...section.querySelectorAll("h1, h2, h3")].forEach((original, index) => {
     let heading = original;
     if (original.tagName === "H1") {
@@ -41,6 +90,11 @@ function adaptLessonPart(section, partIndex) {
     link.setAttribute("aria-label", `Permanent link to Equation ${entry.number}`);
     link.textContent = `(${entry.number})`;
     row.append(link);
+
+    const paragraph = row.parentElement;
+    if (!membraneExample && paragraph.matches("p") && math.dataset.tex.trim().startsWith("\\boxed{")) {
+      markLectureCallout(paragraph, "equation", "Key equation");
+    }
   });
 
   for (const figure of section.querySelectorAll("figure.visual")) {
@@ -85,6 +139,7 @@ function adaptLessonPart(section, partIndex) {
     credit.append("Image credit · ", attribution, " · ", license);
     caption.append(credit);
   }
+  localizeLesson(section);
 }
 
 function typesetLessonMath(root) {

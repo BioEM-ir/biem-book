@@ -4,6 +4,8 @@ The original interactive HTML export remains in the source archive. The lesson r
 
 The 75 authored content blocks retain the nine-chapter roadmap, labs, quizzes, homework, solutions, progress checklist, and next-lesson prompt. KaTeX 0.16.11 renders the original LaTeX with MathML for assistive technology. Display equations use the reference tutorial’s 19.36 px display size in Standard mode. Static display equations have chapter-sequential numbers, fragment links and an equation index. Widget readouts retain their existing positions and update with the controls. [Open-Photonics design reference](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch2/) · [KaTeX release](https://github.com/KaTeX/KaTeX/releases/tag/v0.16.11).
 
+The Persian snapshot and English snapshot use the same authored calculations, figure files and equation anchors. Update Persian lesson strings in [the translation catalog](../preview/lesson-1-1/fa.json) before regenerating both snapshots. The catalog also covers controls, quiz feedback and the expanded roadmap. Formula layout and graph coordinates use left-to-right direction in both editions.
+
 The [image inventory](../imports/lesson-1-1/image-inventory.csv) preserves the image topics and original source URLs. Inline external previews are linked to their original files. The hosted figures carry individual citations and reuse terms, including the transmission electron micrograph of cell membranes from the Wellcome Collection and the published oxygen-gradient model. The same image may support more than one topic.
 
 ## Rebuild and compare

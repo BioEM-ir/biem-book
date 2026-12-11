@@ -1,21 +1,21 @@
-<section class="wave-widget" data-wave aria-label="Harmonic wave model" hidden>
+<section class="wave-widget" data-wave aria-label="{{ t('Harmonic wave model') }}" hidden>
   <div class="wave-display">
-    <canvas width="840" height="340" role="img" aria-label="Simulated field amplitude in volts per metre versus position in metres"></canvas>
+    <canvas width="840" height="340" role="img" aria-label="{{ t('Simulated field amplitude in volts per metre versus position in metres') }}"></canvas>
     <dl class="wave-metrics">
-      <div><dt>Wavelength</dt><dd data-metric="wavelength"></dd></div>
-      <div><dt>Period</dt><dd data-metric="period"></dd></div>
-      <div><dt>Angular frequency</dt><dd data-metric="angularFrequency"></dd></div>
+      <div><dt>{{ t('Wavelength') }}</dt><dd data-metric="wavelength"></dd></div>
+      <div><dt>{{ t('Period') }}</dt><dd data-metric="period"></dd></div>
+      <div><dt>{{ t('Angular frequency') }}</dt><dd data-metric="angularFrequency"></dd></div>
     </dl>
   </div>
   <form class="wave-controls">
-    <label for="wave-frequency">Frequency <output for="wave-frequency"></output></label>
+    <label for="wave-frequency">{{ t('Frequency') }} <output for="wave-frequency"></output></label>
     <input id="wave-frequency" type="range" name="frequency" min="0.5" max="5" step="0.1" value="1">
-    <label for="wave-amplitude">Field amplitude <output for="wave-amplitude"></output></label>
+    <label for="wave-amplitude">{{ t('Field amplitude') }} <output for="wave-amplitude"></output></label>
     <input id="wave-amplitude" type="range" name="amplitude" min="0.1" max="2" step="0.1" value="1">
-    <label for="wave-phase">Phase <output for="wave-phase"></output></label>
+    <label for="wave-phase">{{ t('Phase') }} <output for="wave-phase"></output></label>
     <input id="wave-phase" type="range" name="phase" min="0" max="360" step="5" value="0">
-    <button type="reset">Reset model</button>
-    <p>Simulated output · Fixed phase velocity of 1 m/s</p>
+    <button type="reset">{{ t('Reset model') }}</button>
+    <p>{{ t('Simulated output · Fixed phase velocity of 1 m/s') }}</p>
   </form>
 </section>
-<noscript><p>JavaScript is required for the controls. The figure above shows one cycle of the model.</p></noscript>
+<noscript><p>{{ t('JavaScript is required for the controls. The figure above shows one cycle of the model.') }}</p></noscript>

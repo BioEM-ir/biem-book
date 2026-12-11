@@ -39,6 +39,10 @@ def main(base):
         relative = file.parent.relative_to(PUBLIC).as_posix()
         origin = f"{base}/" if relative == "." else f"{base}/{relative}/"
         kind, state = page.body["data-kind"], page.body["data-status"]
+        lang = page.html["lang"]
+        assert page.html["dir"] == ("rtl" if lang == "fa" else "ltr")
+        if relative == ".":
+            assert lang == "fa" and page.html["data-theme"] == "light"
         counts[kind] += 1
         assert len(page.select("h1")) == 1, file
         ids = [tag["id"] for tag in page.select("[id]")]
@@ -51,7 +55,8 @@ def main(base):
             assert image.has_attr("alt") and image.get("src"), file
         if kind == "lesson" and state == "planned":
             counts["planned"] += 1
-            assert "awaiting approved content" in page.select_one("article").get_text(" ", strip=True)
+            pending = "محتوای آن در انتظار تأیید است" if lang == "fa" else "awaiting approved content"
+            assert pending in page.select_one("article").get_text(" ", strip=True)
             assert not page.select_one("[data-mark-read]")
         if kind != "demo":
             assert not any("development-demo" in a.get("href", "") for a in page.select("a[href]")), file
@@ -67,16 +72,18 @@ def main(base):
         for value in re.findall(r"url\(\s*['\"]?([^)'\"]+)", css):
             checks += check_link(origin, value.strip())
 
-    index = json.loads((PUBLIC / "_bioem" / "search.json").read_text(encoding="utf-8"))
-    assert len(index) == len(pages) - 1
-    for row in index:
-        assert "development-demo" not in row["route"]
-        checks += check_link(f"{base}/", row["route"])
+    for lang, suffix in (("en", ""), ("fa", "-fa")):
+        index = json.loads((PUBLIC / "_bioem" / f"search{suffix}.json").read_text(encoding="utf-8"))
+        language_pages = [page for page in pages.values() if page.html["lang"] == lang and page.body["data-kind"] != "demo"]
+        assert len(index) == len(language_pages)
+        for row in index:
+            assert "development-demo" not in row["route"]
+            checks += check_link(f"{base}/", row["route"])
     link_count = sum(len(page.select(".lesson-list li")) for page in pages.values())
     assert link_count == counts["lesson"]
     print(f"{len(pages)} routes, {counts['chapter']} chapters, {counts['planned']} planned lessons, {checks} local links/assets checked.")
     if counts["planned"] == counts["lesson"]:
-        assert (counts["chapter"], counts["lesson"], counts["demo"]) == (4, 27, 1)
+        assert (counts["chapter"], counts["lesson"], counts["demo"]) == (8, 54, 2)
 
 
 if __name__ == "__main__":

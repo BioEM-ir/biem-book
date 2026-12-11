@@ -26,10 +26,8 @@ const preferences = readState(preferenceKey);
 
 function mountTheme() {
   const button = document.querySelector("[data-theme-button]");
-  const system = matchMedia("(prefers-color-scheme: dark)");
   function apply() {
-    const theme = ["light", "dark"].includes(preferences.theme)
-      ? preferences.theme : (system.matches ? "dark" : "light");
+    const theme = preferences.theme === "dark" ? "dark" : "light";
     root.dataset.theme = theme;
     button.setAttribute("aria-pressed", String(theme === "dark"));
   }
@@ -39,7 +37,6 @@ function mountTheme() {
     saveState(preferenceKey, preferences);
     apply();
   });
-  system.addEventListener("change", apply);
   apply();
 }
 
@@ -178,7 +175,25 @@ function mountReader(reader) {
 }
 
 function normalize(text) {
-  return text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
+  return text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "")
+    .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, "");
+}
+
+const isPersian = root.lang === "fa";
+
+function mountFieldPreview(preview) {
+  const picture = preview.querySelector(".hero-illustration");
+  const button = preview.querySelector(".field-toggle");
+  const field = preview.querySelector(".applied-field");
+  function apply(on) {
+    field.hidden = !on;
+    button.setAttribute("aria-pressed", String(on));
+  }
+  button.hidden = false;
+  button.addEventListener("click", () => apply(field.hidden));
+  picture.addEventListener("wheel", (event) => {
+    if (!event.ctrlKey && event.deltaY) apply(event.deltaY > 0);
+  }, { passive: true });
 }
 
 function mountSearch() {
@@ -193,11 +208,13 @@ function mountSearch() {
     results.replaceChildren();
     const query = normalize(input.value.trim());
     if (!query) {
-      status.textContent = "Enter a topic or lesson title.";
+      status.textContent = isPersian ? "موضوع یا عنوان یک درس را وارد کنید." : "Enter a topic or lesson title.";
       return;
     }
     if (!Array.isArray(index)) {
-      status.textContent = index === false ? "Search is temporarily unavailable." : "Loading the search index…";
+      status.textContent = index === false
+        ? (isPersian ? "جست‌وجو موقتاً در دسترس نیست." : "Search is temporarily unavailable.")
+        : (isPersian ? "در حال بارگیری فهرست جست‌وجو…" : "Loading the search index…");
       return;
     }
     const words = query.split(/\s+/);
@@ -208,7 +225,9 @@ function mountSearch() {
       return { row, rank: Number(title.includes(query)) * 10 + words.filter((word) => title.includes(word)).length };
     }).filter(Boolean).sort((a, b) => b.rank - a.rank);
     const visible = matches.slice(0, 12);
-    status.textContent = !visible.length ? "No results found." : matches.length > visible.length
+    status.textContent = isPersian
+      ? (visible.length ? `${visible.length} نتیجه از ${matches.length} مورد` : "نتیجه‌ای یافت نشد.")
+      : !visible.length ? "No results found." : matches.length > visible.length
       ? `Showing ${visible.length} of ${matches.length} results. Refine your search to see others.`
       : `${visible.length} ${visible.length === 1 ? "result" : "results"}.`;
     for (const { row } of visible) {
@@ -278,7 +297,9 @@ async function mountReadingProgress() {
     function update() {
       const read = completed.has(route);
       mark.setAttribute("aria-pressed", String(read));
-      status.textContent = read ? "Read on this device." : "Awaiting completion.";
+      status.textContent = isPersian
+        ? (read ? "در این دستگاه خوانده شده است." : "در انتظار تکمیل.")
+        : (read ? "Read on this device." : "Awaiting completion.");
       saveState(progressKey, { ...state, completed: [...completed] });
     }
     mark.hidden = false;
@@ -291,13 +312,15 @@ async function mountReadingProgress() {
     return;
   }
   try {
-    const response = await fetch(new URL("progress.json", import.meta.url));
+    const response = await fetch(new URL(isPersian ? "progress-fa.json" : "progress.json", import.meta.url));
     if (!response.ok) return;
     const lessons = await response.json();
     const continueLink = document.querySelector("[data-continue]");
     function update() {
       const count = lessons.filter((lesson) => completed.has(lesson.route)).length;
-      summary.textContent = `${count} of ${lessons.length} lessons read on this device.`;
+      summary.textContent = isPersian
+        ? `${count} درس از ${lessons.length} درس در این دستگاه خوانده شده است.`
+        : `${count} of ${lessons.length} lessons read on this device.`;
       const next = lessons.find((lesson) => lesson.route === state.last && !completed.has(lesson.route)) ||
         lessons.find((lesson) => !completed.has(lesson.route)) || lessons[0];
       continueLink.href = next.url;
@@ -315,8 +338,19 @@ async function mountReadingProgress() {
 }
 
 root.dataset.enhanced = "";
+const language = document.querySelector(".language-switch");
+if (document.body.dataset.status === "published" && /^#(?:eq-1-1-|lesson-section-)/.test(location.hash)) {
+  language.hash = location.hash;
+}
+window.addEventListener("hashchange", () => {
+  if (document.body.dataset.status === "published") {
+    language.hash = /^#(?:eq-1-1-|lesson-section-)/.test(location.hash) ? location.hash : "";
+  }
+});
 mountTheme();
 mountSearch();
+const fieldPreview = document.querySelector("[data-field-preview]");
+if (fieldPreview) mountFieldPreview(fieldPreview);
 const reader = document.querySelector("[data-reader]");
 if (reader) mountReader(reader);
 mountReadingProgress();
