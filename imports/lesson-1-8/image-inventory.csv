@@ -1,0 +1,10 @@
+slot,alt,source,file,credit,license,license_url,status
+types,Real antenna structures and measurement systems,https://www.researchgate.net/publication/357312101/figure/fig6/AS%3A1104641924300801%401640378566586/Different-types-of-antennas-a-dipol-antena-b-Yagi-antena-c-parabolic-antena-d.png,,,,,source link
+nasa,"NASA Gateway antenna electromagnetic field testing, 2024",https://www.nasa.gov/missions/artemis/earth-to-gateway-electric-field-tests-enhance-lunar-communication/,nasa-gateway-antenna-test.jpg,NASA / Robert Markowitz,NASA educational reuse,https://www.nasa.gov/nasa-brand-center/images-and-media/,licensed original
+biotelemetry,"Experimental antenna characterization, Scientific Reports 2025, Figure 12",https://www.nature.com/articles/s41598-025-86235-0/figures/12,biotelemetry-measurement.png,"Yara A. Kamel et al., Scientific Reports 15, 4065, Fig. 12",CC BY 4.0,https://creativecommons.org/licenses/by/4.0/,licensed original
+mri,"Multichannel RF coil and brain MRI images, Max Planck Innovation",https://www.max-planck-innovation.de/assets/images/f/4677_2-78c71590.jpg,,,,,source link
+sem,"SEM of bowtie optical nanoantenna arrays, University of Chicago",https://news.uchicago.edu/sites/default/files/images/2026-02/SEM1.png,,,,,source link
+bowtie,"Bowtie nanoantenna characterization, Scientific Reports 2015, Figure 1",https://www.nature.com/articles/srep18567/figures/1,bowtie-nanoantennas.jpg,"Qiugu Wang et al., Scientific Reports 5, 18567, Fig. 1",CC BY 4.0,https://creativecommons.org/licenses/by/4.0/,licensed original
+vna,Vector network analyzer photograph,https://www.circuitspecialists.com/content/528416/SVA1032X-0.jpg,,,,,source link
+8,Computed plot from Python experiment 1,,experiment-840c23866f.png,BioEM Academy source export,,,original teaching plot
+9,Computed plot from Python experiment 3,,experiment-8fbd737183.png,BioEM Academy source export,,,original teaching plot

@@ -1,0 +1,74 @@
+{
+  "https://upload.wikimedia.org/wikipedia/commons/2/2e/DipoleRadiation.gif": {
+    "file": "dipole-radiation.gif",
+    "source": "https://commons.wikimedia.org/wiki/File:DipoleRadiation.gif",
+    "credit": "MyName (Geoemyda)",
+    "license": "CC BY-SA 1.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
+    "status": "licensed original"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/d/d9/Dipole_xmting_antenna_animation_4_408x318x400ms.gif": {
+    "file": "half-wave-dipole.gif",
+    "source": "https://commons.wikimedia.org/wiki/File:Dipole_xmting_antenna_animation_4_408x318x400ms.gif",
+    "credit": "Centoesettecento",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "status": "licensed original"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/d/d7/Electric_dipole_radiation.gif": {
+    "file": "dipole-poynting-flux.gif",
+    "source": "https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif",
+    "credit": "Jacopo Bertolotti",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "licensed original"
+  },
+  "https://www.nasa.gov/wp-content/uploads/2024/07/jsc2024e024305.jpg?w=1024": {
+    "file": "nasa-gateway-antenna-test.jpg",
+    "source": "https://www.nasa.gov/missions/artemis/earth-to-gateway-electric-field-tests-enhance-lunar-communication/",
+    "credit": "NASA / Robert Markowitz",
+    "license": "NASA educational reuse",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "status": "licensed original"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/3/39/EEG_recording.jpg": {
+    "file": "eeg-recording.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:EEG_recording.jpg",
+    "credit": "Petter Kallioinen",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "status": "licensed original"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/5/58/XEMU_Antenna_Testing_in_JSC%27s_Anechoic_Chamber_%28jsc2021e022488%29.jpg": {
+    "file": "nasa-anechoic-chamber.jpg",
+    "source": "https://images.nasa.gov/details/jsc2021e022488",
+    "credit": "NASA Johnson Space Center / Norah Moran",
+    "license": "NASA educational reuse",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "status": "licensed original, resized delivery copy"
+  },
+  "https://www.mdpi.com/sensors/sensors-22-06467/article_deploy/html/images/sensors-22-06467-g002.png": {
+    "file": "slot-microring-field.png",
+    "source": "https://www.mdpi.com/1424-8220/22/17/6467#fig_body_display_sensors-22-06467-f002",
+    "credit": "Bingyao Shi et al., Sensors 22, 6467, Fig. 2",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "licensed original"
+  },
+  "https://www.mdpi.com/applsci/applsci-14-06082/article_deploy/html/images/applsci-14-06082-g006.png": {
+    "file": "sin-ring-resonator-sem.png",
+    "source": "https://www.mdpi.com/2076-3417/14/14/6082#fig_body_display_applsci-14-06082-f006",
+    "credit": "Muhammad A. Butt et al., Applied Sciences 14, 6082, Fig. 6",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "licensed original"
+  },
+  "https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260209.222123/resources/1c250fd5f2d514878447e9749832819975a6c228": {
+    "file": "cardiac-conduction.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Conduction_System_of_Heart.jpg",
+    "credit": "OpenStax College, Anatomy & Physiology, Fig. 19.18",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "status": "licensed original illustration from first edition"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 title: "How electromagnetic waves are generated"
-tags: [planned]
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+Study the sources of electromagnetic waves, from accelerated charge and retarded fields to dipole radiation and biological signal models.

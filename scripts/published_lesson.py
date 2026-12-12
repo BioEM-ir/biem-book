@@ -24,6 +24,9 @@ WAVE_ROUTES = {
     "chapters/electromagnetics/electromagnetic-and-acoustic-waves/": 4,
     "chapters/electromagnetics/what-is-a-spectrum/": 5,
     "chapters/electromagnetics/epsilon-and-mu/": 6,
+    "chapters/electromagnetics/wave-generation/": 7,
+    "chapters/electromagnetics/what-is-an-antenna/": 8,
+    "chapters/electromagnetics/what-is-a-waveguide/": 9,
 }
 WAVE_TITLES = {
     2: ("What is a wave?", "موج چیست؟"),
@@ -31,6 +34,9 @@ WAVE_TITLES = {
     4: ("Electromagnetic and acoustic waves", "موج‌های الکترومغناطیسی و صوتی"),
     5: ("What is a spectrum?", "طیف چیست؟"),
     6: ("Material parameters epsilon and mu", "پارامترهای ماده: ε و μ"),
+    7: ("How electromagnetic waves are generated", "موج‌های الکترومغناطیسی چگونه تولید می‌شوند؟"),
+    8: ("What is an antenna?", "آنتن چیست؟"),
+    9: ("What is a waveguide?", "موج‌بر چیست؟"),
 }
 ULTRASOUND_IMAGE = "fetal-ultrasound.jpg"
 
@@ -61,6 +67,7 @@ def install_lesson(root, static, url, lang):
 
 def _data_url(path):
     kind = {".webp": "image/webp", ".jpg": "image/jpeg", ".svg": "image/svg+xml",
+            ".png": "image/png", ".gif": "image/gif",
             ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf",
             ".py": "text/x-python"}[path.suffix]
     return f"data:{kind};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
@@ -122,6 +129,8 @@ def install_wave_lesson(root, static, url, lang, number=2):
         sources = [katex / "katex.min.css", base_styles, static / "site.css"]
         if number != 2:
             sources.append(lesson_styles)
+        if number >= 7:
+            sources.append(static / "extended-lesson.css")
         styles = "\n".join(_inline_styles(path) for path in sources)
         runtime = (katex / "katex.min.js").read_text(encoding="utf-8") + "\n" + (source / "lesson.mjs").read_text(encoding="utf-8")
         for edition, suffix, title in zip(("en", "fa"), ("", "-fa"), WAVE_TITLES[number], strict=True):
@@ -135,6 +144,7 @@ def install_wave_lesson(root, static, url, lang, number=2):
         "search": (source / f"search{suffix}.txt").read_text(encoding="utf-8"),
         "scripts": [(katex_url + "katex.min.js", False), (prefix + "lesson.mjs", True)],
         "styles": [katex_url + "katex.min.css", url("_bioem/lesson-1-2/lesson.css"),
-                   *([prefix + "lesson.css"] if number != 2 else [])],
+                   *([prefix + "lesson.css"] if number != 2 else []),
+                   *([url("_bioem/extended-lesson.css")] if number >= 7 else [])],
         "asset_credit": prefix + "image-inventory.csv",
     }

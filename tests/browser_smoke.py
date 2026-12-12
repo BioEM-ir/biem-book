@@ -21,7 +21,7 @@ from serve import create_server
 AXE_VERSION = "4.14.1"
 AXE_SHA512 = "FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="
 CHAPTER = "chapters/electromagnetics/"
-LESSON = f"{CHAPTER}wave-generation/"
+LESSON = "chapters/biology/molecular-foundations/"
 DEMO = "development-demo/"
 
 
@@ -108,15 +108,15 @@ def desktop(browser, origin, args, axe):
     expect(page.get_by_role("dialog")).to_be_visible()
     query = page.get_by_role("searchbox")
     expect(query).to_be_focused()
-    query.fill("how electromagnetic waves are generated")
-    match = page.get_by_role("link", name="How electromagnetic waves are generated Lesson 1.7 · Planned", exact=True)
+    query.fill("molecular and submolecular foundations")
+    match = page.get_by_role("link", name="Molecular and submolecular foundations Lesson 2.2 · Planned", exact=True)
     expect(match).to_be_visible()
     audit(page, "search dialog", axe)
     page.keyboard.press("ArrowDown")
     expect(match).to_be_focused()
     page.keyboard.press("Enter")
     expect(page).to_have_url(f"{origin}{LESSON}")
-    expect(page.get_by_role("heading", level=1)).to_have_text("How electromagnetic waves are generated")
+    expect(page.get_by_role("heading", level=1)).to_have_text("Molecular and submolecular foundations")
     expect(page.locator("article")).to_contain_text("awaiting approved content")
     expect(page.locator("[data-mark-read]")).to_have_count(0)
     page.reload()

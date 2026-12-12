@@ -1,6 +1,6 @@
 ---
 title: "What is a waveguide?"
-tags: [planned]
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+Explore metallic and dielectric waveguides, cutoff, propagating modes, optical fibres, and integrated photonic biosensors.

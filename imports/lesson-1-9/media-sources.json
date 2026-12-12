@@ -1,0 +1,42 @@
+{
+  "4d3e93d5bf2c118fd282bb4c26ff9e1d2b86341470b7bd867274a06cbb55c4fc": {
+    "file": "tapered-fibre.png",
+    "credit": "Ye Tian et al., Sensors 11, 3780, Fig. 4",
+    "source": "https://www.mdpi.com/1424-8220/11/4/3780",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "status": "licensed original"
+  },
+  "e5c2a2f2f9e9c2884985e65713cf700866ac1b661860d85ff861654de189ebf6": {
+    "file": "microstructured-fibres.png",
+    "credit": "Diego Lopez-Torres et al., Sensors 20, 2555, Fig. 1",
+    "source": "https://www.mdpi.com/1424-8220/20/9/2555",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "licensed original"
+  },
+  "c0c8b9c251c1ea10f78aba5a2b1087730b0c295b801f065aa37ca274c34483a8": {
+    "file": "lithium-niobate-waveguides.png",
+    "credit": "Rongbo Wu et al., Micromachines 13, 378, Fig. 3",
+    "source": "https://www.mdpi.com/2072-666X/13/3/378",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "licensed original"
+  },
+  "5a61e87e9a4646904e9da68a0f86fd8bf089c2ba47305eeffea1efe4de869c7f": {
+    "file": "chalcogenide-mode-evolution.png",
+    "credit": "Xudong Zhao et al., Materials 15, 3834, Fig. 4",
+    "source": "https://www.mdpi.com/1996-1944/15/11/3834",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "licensed original"
+  },
+  "624c897652b35de6c66df487f8c54ce94af0fa1d40549d930ca99246a99cf3eb": {
+    "file": "nih-fibroblast-micrograph.jpg",
+    "credit": "Dylan Burnette and Jennifer Lippincott-Schwartz, NIH",
+    "source": "https://commons.wikimedia.org/wiki/File:Cells_with_nuclei_in_blue,_energy_factories_in_green_and_the_actin_cytoskeleton_in_red_%2820495441928%29.jpg",
+    "license": "Public Domain Mark 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "status": "licensed original"
+  }
+}

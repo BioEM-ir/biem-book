@@ -1,0 +1,26 @@
+{
+  "https://www.nasa.gov/wp-content/uploads/2024/07/jsc2024e024305.jpg?w=1024": {
+    "file": "nasa-gateway-antenna-test.jpg",
+    "source": "https://www.nasa.gov/missions/artemis/earth-to-gateway-electric-field-tests-enhance-lunar-communication/",
+    "credit": "NASA / Robert Markowitz",
+    "license": "NASA educational reuse",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "status": "licensed original"
+  },
+  "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41598-025-86235-0/MediaObjects/41598_2025_86235_Fig12_HTML.png": {
+    "file": "biotelemetry-measurement.png",
+    "source": "https://www.nature.com/articles/s41598-025-86235-0/figures/12",
+    "credit": "Yara A. Kamel et al., Scientific Reports 15, 4065, Fig. 12",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "licensed original"
+  },
+  "https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fsrep18567/MediaObjects/41598_2015_Article_BFsrep18567_Fig1_HTML.jpg": {
+    "file": "bowtie-nanoantennas.jpg",
+    "source": "https://www.nature.com/articles/srep18567/figures/1",
+    "credit": "Qiugu Wang et al., Scientific Reports 5, 18567, Fig. 1",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "licensed original"
+  }
+}

@@ -1,0 +1,84 @@
+.extended-lesson .part,
+.extended-lesson :is(.ui-grid, .ui-grid-item, .ui-card, .row, .box, .card, .region, .ui-row, .ui-box) {
+  min-inline-size: 0;
+}
+.extended-lesson :is(.row, .ui-row, .chapterline, .segments, .controls, .toolbar) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .75rem;
+}
+.extended-lesson :is(.ui-grid, .figgrid, .imagegroup, .metrics, .stats, .indexcard ol) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)) !important;
+  gap: .75rem;
+}
+.extended-lesson :is(.ui-grid-item, .ui-card, .indexcard) {
+  margin-block: .75rem;
+}
+.extended-lesson :is(.lab, .ui-card, .ui-box, .indexcard, .codewrap, .metrics > div) {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  padding: clamp(.55rem, 2.15vw, 1rem);
+  border-radius: .65rem;
+}
+.extended-lesson :is(.lab, .ui-card) :is(.card, .ui-card) {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.extended-lesson :is(.region, .part) > :first-child { margin-block-start: 0; }
+.extended-lesson :is(.secondary, .ui-caption, .caption, figcaption, .executed, .execution) { color: var(--muted); }
+.extended-lesson :is(.title, .ui-title) { color: var(--heading); font-weight: 650; margin-block: .35rem; }
+.extended-lesson :is(.metrics > div, .stats > div) { padding: .5rem; }
+.extended-lesson :is(.metrics strong, .stats strong, output) { unicode-bidi: plaintext; }
+.extended-lesson :is(.segments, .buttons) { margin-block: .6rem; }
+.extended-lesson .segments .selected { border-color: var(--accent); background: var(--soft); }
+.extended-lesson input[type="range"] { inline-size: 100%; }
+.extended-lesson :is(label,.control,.ui-row) > input[type="range"] { flex: 1 1 9rem; }
+.extended-lesson :is(.lab, [data-authored-widget]) select { max-inline-size: 100%; }
+.extended-lesson :is(.lab, [data-authored-widget]) textarea { max-inline-size: 100%; }
+.extended-lesson :is(.lab, [data-authored-widget]) fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  padding: .65rem;
+  margin-block: .8rem;
+  border-radius: .4rem;
+}
+.extended-lesson :is(.radio, .check, .choice, .option) { display: flex; align-items: baseline; gap: .4rem; }
+.extended-lesson :is(.radio,.check,.choice,.option) input { flex: 0 0 auto; }
+.extended-lesson .done { text-decoration: line-through; color: var(--muted); }
+.extended-lesson .progress > :is(i,div,span) { display: block; height: 100%; background: var(--accent); }
+.extended-lesson .extended-reference { margin-block: .75rem; border-inline-start: 2px solid var(--line); padding-inline-start: .65rem; }
+.extended-lesson .extended-figure { break-inside: avoid; }
+.extended-lesson .extended-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 36rem;
+  height: auto;
+  object-fit: contain;
+}
+.extended-lesson .media img { aspect-ratio: auto; }
+.extended-lesson :is(.extended-figure,.extended-reference) figcaption { overflow-wrap: anywhere; }
+.extended-lesson .extended-figure figcaption small { display: block; }
+.extended-lesson .table-scroll { position: relative; }
+.extended-lesson .source-notes { margin-block: 1.5rem; }
+.extended-lesson .extended-copy {
+  width: min(94vw, 45rem);
+  padding: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+}
+.extended-lesson .extended-copy form { margin-block-end: .6rem; }
+.extended-lesson .extended-copy textarea { display: block; width: 100%; margin-block: .5rem; }
+.extended-lesson .file-link { margin: .25rem .4rem .3rem 0; }
+.extended-lesson :is(.codewrap, .execution, .executed) pre { margin-block: .5rem; }
+.extended-lesson svg { max-height: 34rem; overflow: hidden; }
+@media (max-width: 500px) {
+  .extended-lesson :is(.ui-grid,.figgrid,.imagegroup,.metrics,.stats) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
