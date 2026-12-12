@@ -95,19 +95,26 @@ def quiz_and_checklist(root, lang, lesson):
     checks.first.uncheck()
 
 
+def verify_image(image):
+    image.locator("xpath=ancestor::figure[1]").scroll_into_view_if_needed()
+    source = image.get_attribute("src")
+    message = f"Image did not load at {image.page.url}: {source[:160]}"
+    expect(image, message).not_to_have_js_property("naturalWidth", 0, timeout=15000)
+    image.evaluate("node => node.decode()")
+
+
 def verify_figures(root, lesson):
     originals = root.locator("figure.extended-figure img")
     assert originals.count() >= {7: 9, 8: 5, 9: 7}[lesson]
     plain = root.locator("figure.extended-figure img:not(details img)").all()
     for image in plain[:3]:
-        image.scroll_into_view_if_needed()
-        assert image.evaluate("async image => {await image.decode(); return image.naturalWidth > 0}")
+        verify_image(image)
     animations = root.locator(".animated-reference")
     if lesson == 7:
         assert animations.count() >= 4
         details = animations.first
         details.locator("summary").click()
-        assert details.locator("img").evaluate("async image => {await image.decode(); return image.naturalWidth > 0}")
+        verify_image(details.locator("img"))
         details.locator("summary").click()
     assert root.locator("figure.extended-reference").count() > 0
 
