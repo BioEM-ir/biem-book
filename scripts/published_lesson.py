@@ -28,6 +28,12 @@ WAVE_ROUTES = {
     "chapters/electromagnetics/what-is-an-antenna/": 8,
     "chapters/electromagnetics/what-is-a-waveguide/": 9,
 }
+CELL_ROUTE = "chapters/biology/cell-biology/"
+CELL_TITLE = ("Cell biology and organization", "زیست‌شناسی سلول و سازمان‌یافتگی آن")
+INTERACTIVE_LESSON_ROUTES = {
+    **{route: (1, number) for route, number in WAVE_ROUTES.items()},
+    CELL_ROUTE: (2, 1),
+}
 WAVE_TITLES = {
     2: ("What is a wave?", "موج چیست؟"),
     3: ("Frequency, amplitude and wave properties", "بسامد، دامنه و ویژگی‌های موج"),
@@ -84,7 +90,7 @@ def _inline_styles(path):
     return "\n".join([*(_inline_styles(path.parent / match[1]) for match in imports.finditer(css)), rules])
 
 
-def _offline_wave(article, lang, title, destination, styles, runtime):
+def _offline_wave(article, lang, title, destination, styles, runtime, *, include_title=False):
     soup = BeautifulSoup(article, "html.parser")
     soup.select_one("#download-lesson").decompose()
     for node in soup.select("[src], [href]"):
@@ -94,19 +100,26 @@ def _offline_wave(article, lang, title, destination, styles, runtime):
                 node[attribute] = _data_url(destination / value.removeprefix(WAVE_ASSET_TOKEN))
     direction = "rtl" if lang == "fa" else "ltr"
     layout = ".document{width:min(980px,100%);margin:1rem auto}.wave-lesson{margin-block-start:1rem}"
+    heading = f'<h1>{escape(title)}</h1>' if include_title else ""
     return (
         f'<!doctype html><html lang="{lang}" dir="{direction}" data-theme="light"><head>'
         f'<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{escape(title)} | BioEM Academy</title>'
         f'<link rel="icon" href="{_data_url(destination / "citation.svg")}" type="image/svg+xml">'
         f'<style>{styles}\n{layout}</style></head>'
-        f'<body><main class="document"><article class="myst-content">{soup}</article></main>'
+        f'<body><main class="document"><article class="myst-content">{heading}{soup}</article></main>'
         f'<script>{runtime}</script></body></html>'
     )
 
 
-def install_wave_lesson(root, static, url, lang, number=2):
-    name = f"lesson-1-{number}"
+def install_wave_lesson(root, static, url, lang, number=2, *, chapter=1):
+    name = f"lesson-{chapter}-{number}"
+    is_cell_lesson = (chapter, number) == (2, 1)
+    first_wave_lesson = (chapter, number) == (1, 2)
+    extra_styles = ["extended-lesson.css"] if number >= 7 or is_cell_lesson else []
+    if is_cell_lesson:
+        extra_styles.append("cell-lesson.css")
+    titles = CELL_TITLE if is_cell_lesson else WAVE_TITLES[number]
     source = root / "imports" / name
     library = root / "preview" / name
     katex = root / LIBRARY / "katex"
@@ -117,25 +130,25 @@ def install_wave_lesson(root, static, url, lang, number=2):
     if not destination.exists():
         destination.mkdir()
         shutil.copytree(library / "media", destination / "media")
-        if number == 4:
+        if (chapter, number) == (1, 4):
             shutil.copyfile(root / "preview" / "lesson-1-2" / "media" / ULTRASOUND_IMAGE,
                             destination / "media" / ULTRASOUND_IMAGE)
         for file in (source / "image-inventory.csv", source / "lesson.mjs", *source.glob("*.py")):
             shutil.copyfile(file, destination / file.name)
         shutil.copyfile(static / "mark.svg", destination / "citation.svg")
         base_styles = root / "preview" / "lesson-1-2" / "lesson.css"
-        lesson_styles = base_styles if number == 2 else static / "compact-lesson.css"
+        lesson_styles = base_styles if first_wave_lesson else static / "compact-lesson.css"
         shutil.copyfile(lesson_styles, destination / "lesson.css")
         sources = [katex / "katex.min.css", base_styles, static / "site.css"]
-        if number != 2:
+        if not first_wave_lesson:
             sources.append(lesson_styles)
-        if number >= 7:
-            sources.append(static / "extended-lesson.css")
+        sources.extend(static / filename for filename in extra_styles)
         styles = "\n".join(_inline_styles(path) for path in sources)
         runtime = (katex / "katex.min.js").read_text(encoding="utf-8") + "\n" + (source / "lesson.mjs").read_text(encoding="utf-8")
-        for edition, suffix, title in zip(("en", "fa"), ("", "-fa"), WAVE_TITLES[number], strict=True):
+        for edition, suffix, title in zip(("en", "fa"), ("", "-fa"), titles, strict=True):
             article = (source / f"article{suffix}.html").read_text(encoding="utf-8")
-            offline = _offline_wave(article, edition, title, destination, styles, runtime.replace("</script", r"<\/script"))
+            offline = _offline_wave(article, edition, title, destination, styles,
+                                    runtime.replace("</script", r"<\/script"), include_title=is_cell_lesson)
             (destination / f"{name}-{edition}.html").write_text(offline, encoding="utf-8")
     suffix = "-fa" if lang == "fa" else ""
     return {
@@ -144,7 +157,7 @@ def install_wave_lesson(root, static, url, lang, number=2):
         "search": (source / f"search{suffix}.txt").read_text(encoding="utf-8"),
         "scripts": [(katex_url + "katex.min.js", False), (prefix + "lesson.mjs", True)],
         "styles": [katex_url + "katex.min.css", url("_bioem/lesson-1-2/lesson.css"),
-                   *([prefix + "lesson.css"] if number != 2 else []),
-                   *([url("_bioem/extended-lesson.css")] if number >= 7 else [])],
+                   *([prefix + "lesson.css"] if not first_wave_lesson else []),
+                   *(url(f"_bioem/{filename}") for filename in extra_styles)],
         "asset_credit": prefix + "image-inventory.csv",
     }

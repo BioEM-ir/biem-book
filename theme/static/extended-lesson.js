@@ -113,7 +113,8 @@ extendedRoot.dataset.mathReady = "true";
 
 function revealExtendedEquation() {
   const anchor = location.hash.slice(1);
-  if (!anchor.startsWith("eq-1-" + extendedRoot.dataset.lesson + "-")) return;
+  const chapter = extendedRoot.dataset.chapter || "1";
+  if (!anchor.startsWith(`eq-${chapter}-${extendedRoot.dataset.lesson}-`)) return;
   const equation = document.getElementById(anchor);
   if (!equation) return;
   let opened = false;

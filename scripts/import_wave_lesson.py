@@ -99,14 +99,14 @@ def apply_media(main, soup, media, label, lang):
         original_link["aria-label"] = f'{label("Original image from the supplied lesson")} · {image["alt"]}'
 
 
-def add_equations(main, soup, label, lesson=2, previous_total=54):
+def add_equations(main, soup, label, lesson=2, previous_total=54, *, chapter=1):
     index = soup.new_tag("details", attrs={"class": "equation-index"})
     summary = soup.new_tag("summary")
     summary.string = label("Equation references")
     groups = soup.new_tag("ul")
     index.extend([summary, groups])
     main.insert(0, index)
-    section = label(f"Lesson 1.{lesson}")
+    section = label(f"Lesson {chapter}.{lesson}")
     previous = ""
     number = previous_total
     for node in main.select("h2, [data-math=block]"):
@@ -114,14 +114,14 @@ def add_equations(main, soup, label, lesson=2, previous_total=54):
             section = node.get_text(" ", strip=True)
             continue
         number += 1
-        anchor = f"eq-1-{lesson}-{number - previous_total}"
+        anchor = f"eq-{chapter}-{lesson}-{number - previous_total}"
         node.wrap(soup.new_tag("span", attrs={"class": "wave-equation", "id": anchor, "dir": "ltr"}))
         node["tabindex"] = "0"
         node["role"] = "group"
         node["aria-label"] = label("Displayed equation")
         link = soup.new_tag("a", href=f"#{anchor}", attrs={"class": "equation-number"})
-        link.string = f"(1.{number})"
-        link["aria-label"] = f"{label('Permanent link to Equation')} 1.{number}"
+        link.string = f"({chapter}.{number})"
+        link["aria-label"] = f"{label('Permanent link to Equation')} {chapter}.{number}"
         node.parent.append(link)
         if section != previous:
             group = soup.new_tag("li")

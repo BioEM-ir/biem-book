@@ -42,6 +42,7 @@ jobs:
       - run: python tests/wave_lesson.py --base-url "$BASE_URL"
       - run: python tests/compact_lessons.py --base-url "$BASE_URL"
       - run: python tests/extended_lessons.py --base-url "$BASE_URL"
+      - run: python tests/cell_lesson.py --base-url "$BASE_URL"
       - uses: actions/upload-pages-artifact@v4
         if: github.repository == 'BioEM-ir/biem-book' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

@@ -1,6 +1,6 @@
 ---
 title: "Cell biology and organization"
-tags: [planned]
+tags: [published]
 ---
 
-This lesson is planned and awaiting approved content.
+Explore cellular structure, transport and organization, and connect them to electrical models, optics and microscopy.

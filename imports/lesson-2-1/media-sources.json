@@ -1,0 +1,108 @@
+{
+  "a4562169d5cd1761d71675f597a945131661d75f8207be099ddd7e34add5637f": {
+    "file": "hela-actin-tubulin.jpg",
+    "source": "https://wellcomecollection.org/works/cpsxmscf",
+    "credit": "Kevin Mackenzie, University of Aberdeen, Wellcome Collection",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "verified image in source export"
+  },
+  "b267d5c14779a10b102bddd20195aee4ac1ac7df8a91087658759d4cbd851903": {
+    "file": "pancreas-nuclear-pores-rough-er.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mammalian_pancreatic_tissue,_nuclear_pores_and_rough_endoplasmic_reticulum.jpg",
+    "credit": "Louisa Howard, Dartmouth Electron Microscope Facility",
+    "license": "Public Domain Mark 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "status": "verified image in source export"
+  },
+  "578620aabbab5b863726f969324f4522568643c6121f24a48b5847d60584057c": {
+    "file": "erythrocytes-sem.jpg",
+    "source": "https://www.cellimagelibrary.org/images/221",
+    "credit": "Tina Carvalho, Cell Image Library CIL:221 (DOI 10.7295/W9CIL221)",
+    "license": "Public Domain Mark 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "status": "verified image in source export"
+  },
+  "e8656f87df4075e7093b57afda0bad18fef1bc71c825de918345d6db6a01ced7": {
+    "file": "mitochondria-lung-tem.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mitochondria,_mammalian_lung_-_TEM.jpg",
+    "credit": "Louisa Howard, Dartmouth Electron Microscope Facility",
+    "license": "Public Domain Mark 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "status": "verified image in source export"
+  },
+  "738f0cb710ad84698cad2db5dcb84bd89c2c53d78b13dc1f2ac3f185f6988ff6": {
+    "file": "human-cell-fluorescence.jpg",
+    "source": "https://wellcomecollection.org/works/ap55rbmx",
+    "credit": "Matthew Daniels, Wellcome Collection",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "verified image in source export"
+  },
+  "ca70d9c9fc6cb396161d952ca1e3aafc34199a4637b85c1822a7d1fe6af72107": {
+    "file": "volume-correlative-microscopy.png",
+    "source": "https://www.nature.com/articles/s41592-025-02794-0/figures/1",
+    "credit": "Daniel Krentzel et al., Nature Methods (2025), Figure 1",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "verified image in source export"
+  },
+  "23c9b1689b0d43bde96479df67ecdb4ab36eef4a15c76621e0e35dd09bd9246c": {
+    "file": "optical-diffraction-tomography.jpg",
+    "source": "https://doi.org/10.3389/fphy.2021.666256",
+    "credit": "Juan M. Soto, José A. Rodrigo and Tatiana Alieva, Frontiers in Physics (2021)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "verified image in source export"
+  },
+  "394c05850b23ed80b7f032461fdc4ada7621ebe465059f2428db1acb29a93f20": {
+    "file": "refractive-index-thickness.jpg",
+    "source": "https://www.nature.com/articles/s42003-024-05839-w/figures/6",
+    "credit": "Arturo Burguete-Lopez et al., Communications Biology (2024), Figure 6",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "verified image in source export"
+  },
+  "822ed2551e815d90b6b3350a1bab0c656d0ee6d8305151e103a4ffc635073e88": {
+    "file": "circulating-tumor-cell-microscopy.jpg",
+    "source": "https://doi.org/10.3390/ijms18040622",
+    "credit": "Yu Xu et al., International Journal of Molecular Sciences (2017)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "verified image in source export"
+  },
+  "42ceff377338809fdd4643b6fc4d388546588b2d3e6242f72c9e5a103d55839b": {
+    "file": "human-ips-organelle-grid.jpg",
+    "source": "https://www.nature.com/articles/s41586-022-05563-7/figures/1",
+    "credit": "Matheus P. Viana et al., Nature (2023), cropped from Figure 1a",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "single-cell image grid cropped in the source export"
+  },
+  "f5e1d1be5072b42d426e465aacc3f353dd979faaddf0d35c2ad9bd4849607347": {
+    "file": "ecoli-sem-cdc.jpg",
+    "source": "https://wwwn.cdc.gov/phil/Details.aspx?pid=7139",
+    "credit": "Janice Haney Carr, CDC Public Health Image Library (PHIL 7139)",
+    "license": "CDC public domain with attribution",
+    "license_url": "https://www.cdc.gov/other/agencymaterials.html",
+    "status": "credited microscopy replacement",
+    "replacement": "526d98506822b23ec581e8071b0033209ec778e6f577e720ee9337777d410124",
+    "alt": "Scanning electron micrograph of rod-shaped Escherichia coli bacteria.",
+    "alt_fa": "میکروگراف الکترونی روبشی از باکتری‌های میله‌ای اشریشیا کلی.",
+    "caption": "Teaching micrograph. Rod-shaped Escherichia coli shown by scanning electron microscopy. The source reports 3,607× instrument magnification. This rendition carries no calibrated distance bar.",
+    "caption_fa": "میکروگراف آموزشی. شکل میله‌ای باکتری‌های اشریشیا کلی در تصویر میکروسکوپ الکترونی روبشی دیده می‌شود. بزرگ‌نمایی ثبت‌شدهٔ دستگاه ۳۶۰۷ برابر است. این نسخه نوار مقیاس کالیبره ندارد."
+  },
+  "a5b4d92253b852cd916952002c32343fadb1c43364ce4de1c2a4586f5cbcd9de": {
+    "file": "dielectrophoresis-field.png",
+    "source": "",
+    "credit": "BioEM Academy",
+    "license": "Original teaching illustration",
+    "license_url": "",
+    "status": "original, generalized teaching schematic",
+    "replacement": "6332806943f3c3ec05179f883621d8a18f1a4e7687c4e91aff06fd44f63aa331",
+    "alt": "Conceptual diagram of positive and negative dielectrophoresis in a nonuniform field.",
+    "alt_fa": "طرح مفهومی دی‌الکتروفورز مثبت و منفی در یک میدان ناهمگن.",
+    "caption": "Illustrative field map. Positive dielectrophoresis moves a particle toward stronger field intensity. Negative dielectrophoresis moves it toward weaker intensity.",
+    "caption_fa": "نقشهٔ شماتیک شدت میدان. دی‌الکتروفورز مثبت ذره را به‌سوی میدان قوی‌تر و دی‌الکتروفورز منفی آن را به‌سوی میدان ضعیف‌تر جابه‌جا می‌کند."
+  }
+}

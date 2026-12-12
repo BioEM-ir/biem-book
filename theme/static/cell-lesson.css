@@ -1,0 +1,106 @@
+.cell-lesson .hero {
+  padding-block: .7rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.cell-lesson :is(.meta, .image-grid, .visual-split, .lab .controls) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: .75rem;
+  align-items: start;
+}
+
+.cell-lesson .meta > div {
+  padding: .6rem .75rem;
+  border-inline-start: 2px solid var(--line);
+}
+
+.cell-lesson .meta dt { font-weight: 650; color: var(--heading); }
+.cell-lesson .meta dd { margin: .2rem 0 0; color: var(--muted); }
+
+.cell-lesson :is(.hero-links, .tools, .legend) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .8rem;
+  margin-block: .5rem;
+}
+
+.cell-lesson .image-grid figure { margin: 0; min-inline-size: 0; }
+.cell-lesson .image-grid { margin-block: 1rem; }
+.cell-lesson .figure-frame { padding: .55rem; background: var(--canvas); border: 1px solid var(--line); }
+.cell-lesson .figure-art { display: block; inline-size: 100%; block-size: auto; }
+.cell-lesson .image-button { display: block; inline-size: 100%; padding: 0; }
+.cell-lesson .image-button img { margin-inline: auto; max-block-size: 23rem; }
+
+.cell-lesson .lab .controls { align-items: stretch; margin-block: .65rem; }
+.cell-lesson .lab .control { display: block; min-inline-size: 0; }
+.cell-lesson .control label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .55rem; }
+.cell-lesson .control output { color: var(--accent); white-space: nowrap; }
+.cell-lesson .ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; }
+.cell-lesson .metric strong { display: block; font-size: clamp(1rem, 1.8vw, 1.3rem); color: var(--heading); }
+.cell-lesson .note { color: var(--muted); }
+
+.cell-lesson .chart {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--plot-axis);
+  font-size: 14px;
+  margin-block: .5rem;
+}
+
+.cell-lesson .chart text { fill: currentColor; }
+.cell-lesson .chart .grid { stroke: var(--plot-grid); }
+.cell-lesson .chart .axis { stroke: var(--plot-axis); }
+.cell-lesson .swatch-bar {
+  display: flex;
+  height: .8rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+.cell-lesson .swatch-bar i { display: block; height: 100%; }
+.cell-lesson .legend span { display: inline-flex; gap: .3rem; align-items: center; }
+.cell-lesson .legend i { width: .65em; height: .65em; background: var(--color); border-radius: .2rem; }
+.cell-lesson .canvas-frame {
+  background: var(--soft);
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+
+.cell-lesson .canvas-frame canvas { display: block; width: 100%; height: auto; touch-action: none; }
+.cell-lesson .table-wrap { min-inline-size: 0; position: relative; overflow-x: auto; }
+.cell-lesson .worksheet input { inline-size: 7em; max-inline-size: 100%; }
+.cell-lesson .check-item { display: flex; align-items: baseline; gap: .45rem; margin-block: .45rem; }
+.cell-lesson .check-item input { flex: 0 0 auto; }
+
+.cell-lesson :is(.choice, .check-item):has(input:checked) { background: var(--soft); }
+.cell-lesson .feedback { border-inline-start: 2px solid var(--accent); padding-inline-start: .55rem; }
+.cell-lesson .feedback.incorrect { border-inline-start-color: var(--warning); }
+.cell-lesson progress { width: 100%; accent-color: var(--accent); }
+.cell-lesson details.source-reference { margin-block: .45rem; }
+.cell-lesson details.code pre { overflow-x: auto; }
+.cell-lesson .source-note { color: var(--muted); }
+
+.cell-lesson .cell-expanded {
+  width: min(94vw, 68rem);
+  max-height: 92dvh;
+  overflow: auto;
+  background: var(--canvas);
+  color: var(--ink);
+  padding: clamp(.5rem, 3vw, 1.1rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+
+.cell-lesson .cell-expanded::backdrop { background: #071729b9; }
+.cell-lesson .cell-expanded img { max-width: 100%; max-height: 72dvh; margin-inline: auto; object-fit: contain; }
+.cell-lesson .cell-expanded .lab { margin-block: .5rem 0; }
+
+@media (max-width: 500px) {
+  .cell-lesson .chart { font-size: 19px; }
+  .cell-lesson :is(.lab .controls, .visual-split, .image-grid) { grid-template-columns: minmax(0, 1fr); }
+}
