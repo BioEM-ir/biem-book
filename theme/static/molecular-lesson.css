@@ -1,0 +1,82 @@
+.molecular-lesson { --paper: var(--canvas); --white: var(--surface); --berry: var(--plot-brick); }
+.molecular-lesson .hero-tools,
+.molecular-lesson .quiz-nav,
+.molecular-lesson .lab .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .65rem;
+}
+
+.molecular-lesson .lab .control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: .25rem .6rem;
+  margin-block: .6rem;
+}
+
+.molecular-lesson .lab input[type="range"] { grid-column: 1 / -1; }
+.molecular-lesson :is(input[type="number"], input[type="text"], select) {
+  max-inline-size: 100%;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: .3rem .45rem;
+  border-radius: .3rem;
+}
+
+.molecular-lesson .lab .metrics { margin-block: .6rem; }
+.molecular-lesson .metrics :is(dt,dd) { margin: 0; }
+.molecular-lesson .metrics dd { margin-block-start: .2rem; color: var(--heading); font-weight: 650; }
+.molecular-lesson .lab .field { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .6rem; margin-block: .5rem; }
+.molecular-lesson .toggle { display: inline-flex; gap: .35rem; align-items: baseline; }
+
+.molecular-lesson :is(svg.graphic, canvas.graphic, svg.diagram, video) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 100%;
+}
+
+.molecular-lesson :is(canvas.graphic, video) { border: 1px solid var(--line); border-radius: .45rem; }
+.molecular-lesson .model-canvas { touch-action: none; }
+.molecular-lesson svg :is(.label,.annotation) { fill: var(--ink); }
+.molecular-lesson svg :is(.grid,.axis,.stroke,.dashed,.curve) {
+  fill: none;
+  stroke: var(--plot-axis);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.molecular-lesson svg .node { fill: var(--soft); stroke: var(--accent); stroke-width: 1.6; }
+.molecular-lesson svg .dashed { stroke-dasharray: 6 5; }
+.molecular-lesson svg .curve { stroke: var(--plot-blue); stroke-width: 3; }
+.molecular-lesson svg .curve.uncatalyzed { stroke: var(--plot-brick); stroke-dasharray: 7 4; }
+.molecular-lesson svg .oxygen { fill: #bf4b5c; stroke: #873949; }
+.molecular-lesson svg .hydrogen { fill: var(--surface); stroke: var(--muted); }
+.molecular-lesson svg .polar { fill: #358f9e; stroke: #25606a; }
+.molecular-lesson svg .nonpolar { fill: #d59049; stroke: #975d29; }
+.molecular-lesson svg :is(.oxygen,.hydrogen,.polar,.nonpolar) { stroke-width: 1.4; }
+.molecular-lesson svg .base-letter { font-size: 13px; font-weight: 750; }
+.molecular-lesson .paired-media { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem,100%),1fr)); gap: .85rem; }
+.molecular-lesson .paired-media figure { margin: 0; }
+.molecular-lesson .image-button { display: block; width: 100%; }
+.molecular-lesson video { background: #101927; max-block-size: 32rem; }
+.molecular-lesson figure figcaption { overflow-wrap: anywhere; }
+.molecular-lesson .model-rule { border-inline-start: 2px solid var(--line); padding-inline-start: .65rem; }
+.molecular-lesson :is(.quiz-options label,.check-group label,.homework-check) {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  margin-block: .32rem;
+}
+.molecular-lesson :is(.quiz-options,.check-group) input { flex: 0 0 auto; }
+.molecular-lesson .quiz-nav .available { border-color: var(--accent); }
+.molecular-lesson .quiz-nav [aria-pressed="true"], .molecular-lesson .tools [aria-pressed="true"] { background: var(--soft); }
+.molecular-lesson .quiz-correct { color: var(--accent); }
+.molecular-lesson :is(.glossary,.summary-stats) dt { font-weight: 650; }
+.molecular-lesson :is(.glossary,.summary-stats) dd { margin-inline-start: 1rem; }
+.molecular-lesson .preface { margin-block-end: 1rem; }
+.molecular-lesson .edition-footer { margin-block: 1.25rem; }
+.molecular-lesson .expanded-art { margin-block: .5rem; }

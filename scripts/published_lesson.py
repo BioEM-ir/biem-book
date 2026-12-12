@@ -29,10 +29,15 @@ WAVE_ROUTES = {
     "chapters/electromagnetics/what-is-a-waveguide/": 9,
 }
 CELL_ROUTE = "chapters/biology/cell-biology/"
-CELL_TITLE = ("Cell biology and organization", "زیست‌شناسی سلول و سازمان‌یافتگی آن")
+MOLECULAR_ROUTE = "chapters/biology/molecular-foundations/"
+BIOLOGY_TITLES = {
+    1: ("Cell biology and organization", "زیست‌شناسی سلول و سازمان‌یافتگی آن"),
+    2: ("Molecular and submolecular foundations", "مبانی مولکولی و زیرمولکولی"),
+}
 INTERACTIVE_LESSON_ROUTES = {
     **{route: (1, number) for route, number in WAVE_ROUTES.items()},
     CELL_ROUTE: (2, 1),
+    MOLECULAR_ROUTE: (2, 2),
 }
 WAVE_TITLES = {
     2: ("What is a wave?", "موج چیست؟"),
@@ -75,7 +80,7 @@ def _data_url(path):
     kind = {".webp": "image/webp", ".jpg": "image/jpeg", ".svg": "image/svg+xml",
             ".png": "image/png", ".gif": "image/gif",
             ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf",
-            ".py": "text/x-python"}[path.suffix]
+            ".py": "text/x-python", ".webm": "video/webm"}[path.suffix]
     return f"data:{kind};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
@@ -114,12 +119,14 @@ def _offline_wave(article, lang, title, destination, styles, runtime, *, include
 
 def install_wave_lesson(root, static, url, lang, number=2, *, chapter=1):
     name = f"lesson-{chapter}-{number}"
-    is_cell_lesson = (chapter, number) == (2, 1)
+    is_biology_lesson = chapter == 2
     first_wave_lesson = (chapter, number) == (1, 2)
-    extra_styles = ["extended-lesson.css"] if number >= 7 or is_cell_lesson else []
-    if is_cell_lesson:
+    extra_styles = ["extended-lesson.css"] if number >= 7 or is_biology_lesson else []
+    if is_biology_lesson:
         extra_styles.append("cell-lesson.css")
-    titles = CELL_TITLE if is_cell_lesson else WAVE_TITLES[number]
+    if (chapter, number) == (2, 2):
+        extra_styles.append("molecular-lesson.css")
+    titles = BIOLOGY_TITLES[number] if is_biology_lesson else WAVE_TITLES[number]
     source = root / "imports" / name
     library = root / "preview" / name
     katex = root / LIBRARY / "katex"
@@ -148,7 +155,7 @@ def install_wave_lesson(root, static, url, lang, number=2, *, chapter=1):
         for edition, suffix, title in zip(("en", "fa"), ("", "-fa"), titles, strict=True):
             article = (source / f"article{suffix}.html").read_text(encoding="utf-8")
             offline = _offline_wave(article, edition, title, destination, styles,
-                                    runtime.replace("</script", r"<\/script"), include_title=is_cell_lesson)
+                                    runtime.replace("</script", r"<\/script"), include_title=is_biology_lesson)
             (destination / f"{name}-{edition}.html").write_text(offline, encoding="utf-8")
     suffix = "-fa" if lang == "fa" else ""
     return {

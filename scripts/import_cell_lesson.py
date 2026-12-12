@@ -172,10 +172,10 @@ def add_code_files(main, soup, lang):
         tools.extend([copy, download])
 
 
-def add_reader_controls(main, soup, lang):
+def add_reader_controls(main, soup, lang, *, name=NAME):
     offline = soup.new_tag("button", type="button", id="download-lesson", attrs={
-        "data-filename": f"{NAME}-{lang}.html",
-        "data-original-url": WAVE_ASSET_TOKEN + f"{NAME}-{lang}.html",
+        "data-filename": f"{name}-{lang}.html",
+        "data-original-url": WAVE_ASSET_TOKEN + f"{name}-{lang}.html",
     })
     offline.string = label("Download this lesson for offline use", lang)
     expanded = soup.new_tag("dialog", id="expanded", attrs={"class": "cell-expanded"})
