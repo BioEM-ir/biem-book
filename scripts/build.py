@@ -16,6 +16,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from locale_fa import FA
+from organs_lesson import ORGANS_ROUTE, install_organs_lesson
 from published_lesson import (
     INTERACTIVE_LESSON_ROUTES, ROUTE as IMPORTED_LESSON_ROUTE, install_lesson, install_wave_lesson,
 )
@@ -198,7 +199,9 @@ def copy_generated_assets(soup, url, routes, base):
 
 
 def extract_article(page, base, url, route_set, templates):
-    rendered = BeautifulSoup((EXPORT / page["source_route"] / "index.html").read_text(encoding="utf-8"), "html.parser")
+    # Lesson 2.5 has one shared source, with Persian headings and English prose.
+    source_route = ORGANS_ROUTE if page["relative"] == ORGANS_ROUTE else page["source_route"]
+    rendered = BeautifulSoup((EXPORT / source_route / "index.html").read_text(encoding="utf-8"), "html.parser")
     marker = rendered.select_one("article #skip-to-article")
     if marker is None:
         raise ValueError(f"Pinned MyST theme article marker missing for {page['route']}")
@@ -306,6 +309,8 @@ def build_shell(base, repository):
             page.update(lesson)
         else:
             styles, prose = extract_article(page, base, url, route_set, templates)
+            if route == ORGANS_ROUTE and page["status"] == "published":
+                styles, prose = install_organs_lesson(page, ROOT, static, url)
         template = templates.get_template("home.html" if page["kind"] == "home" else "page.html")
         content = template.render(
             page=page, chapters=chapters[lang], url=url, styles=styles, repository=repository,

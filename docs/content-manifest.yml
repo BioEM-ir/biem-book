@@ -18,3 +18,12 @@ lessons:
     assets:
       - imports/lesson-1-2/image-inventory.csv
       - preview/lesson-1-2/media.json
+  - lesson_id: '2.5'
+    source: Bioelectromagnetics_Lesson_2.5_From_Cells_to_Organs.html
+    source_sha256: 933222c6517cea0a528a4a62f36deec879b027d4f1c967b519bf24fc3a0b6daf
+    book_file: chapters/02-biology/cells-to-organs.md
+    status: published
+    review: The owner authorized publication using the book template, original interactive diagrams and links to the 65 third-party previews. No preview files are redistributed.
+    assets:
+      - imports/lesson-2-5/image-inventory.csv
+      - imports/lesson-2-5/data.json
