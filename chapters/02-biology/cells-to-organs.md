@@ -1931,7 +1931,7 @@ We have deliberately limited the mathematical content to relationships that illu
 
 **Notation clarification:** In the cable model, $r_m$, with units Ω·m, is the membrane resistance-length product, equivalently the inverse of membrane conductance per unit length. The axial resistance per unit length $r_i$ has units Ω/m. We will treat these distributed quantities rigorously in our future cable-theory derivation.
 
-(references)=
+(lesson-25-references)=
 ## Academic references and further learning resources
 
 (h2289)=
