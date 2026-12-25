@@ -1,5 +1,6 @@
 """Assemble reviewed interactive lessons inside the static book template."""
 import base64
+import csv
 from html import escape
 import re
 from pathlib import Path
@@ -117,6 +118,21 @@ def _offline_wave(article, lang, title, destination, styles, runtime, *, include
     )
 
 
+def add_molecular_gallery(source, static, destination):
+    """Keep the original export reproducible and attach the bilingual viewer at build time."""
+    with (source / "preview-labels.tsv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file, delimiter="\t"))
+    labels = {row["line"]: [row["en"], row["fa"]] for row in rows}
+    for locale in ("article.html", "article-fa.html"):
+        article = (source / locale).read_text(encoding="utf-8")
+        slots = re.findall(r'data-image-line="(\d+)"', article)
+        if slots != list(labels) or len(slots) != len(rows) or not all(all(pair) for pair in labels.values()):
+            raise ValueError(f"Missing, duplicate or out-of-order preview caption for {locale}")
+    script = (static / "molecular-gallery.js").read_text(encoding="utf-8")
+    with (destination / "lesson.mjs").open("a", encoding="utf-8") as file:
+        file.write("\n;(" + script + ")(" + json.dumps(labels, ensure_ascii=False) + ");\n")
+
+
 def install_wave_lesson(root, static, url, lang, number=2, *, chapter=1):
     name = f"lesson-{chapter}-{number}"
     is_biology_lesson = chapter == 2
@@ -142,6 +158,8 @@ def install_wave_lesson(root, static, url, lang, number=2, *, chapter=1):
                             destination / "media" / ULTRASOUND_IMAGE)
         for file in (source / "image-inventory.csv", source / "lesson.mjs", *source.glob("*.py")):
             shutil.copyfile(file, destination / file.name)
+        if (chapter, number) == (2, 2):
+            add_molecular_gallery(source, static, destination)
         shutil.copyfile(static / "mark.svg", destination / "citation.svg")
         base_styles = root / "preview" / "lesson-1-2" / "lesson.css"
         lesson_styles = base_styles if first_wave_lesson else static / "compact-lesson.css"
@@ -151,7 +169,7 @@ def install_wave_lesson(root, static, url, lang, number=2, *, chapter=1):
             sources.append(lesson_styles)
         sources.extend(static / filename for filename in extra_styles)
         styles = "\n".join(_inline_styles(path) for path in sources)
-        runtime = (katex / "katex.min.js").read_text(encoding="utf-8") + "\n" + (source / "lesson.mjs").read_text(encoding="utf-8")
+        runtime = (katex / "katex.min.js").read_text(encoding="utf-8") + "\n" + (destination / "lesson.mjs").read_text(encoding="utf-8")
         for edition, suffix, title in zip(("en", "fa"), ("", "-fa"), titles, strict=True):
             article = (source / f"article{suffix}.html").read_text(encoding="utf-8")
             offline = _offline_wave(article, edition, title, destination, styles,

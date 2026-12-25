@@ -80,3 +80,180 @@
 .molecular-lesson .preface { margin-block-end: 1rem; }
 .molecular-lesson .edition-footer { margin-block: 1.25rem; }
 .molecular-lesson .expanded-art { margin-block: .5rem; }
+
+/* Molecular image comparisons and linked source previews. */
+.molecular-lesson .hero {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.molecular-lesson .hero .eyebrow { margin: 0 0 .4rem; }
+.molecular-lesson .hero-tools { font: 600 .85rem/1.5 var(--sans); }
+.molecular-lesson .hero-tools .gallery-open {
+  color: var(--surface);
+  background: var(--heading);
+  border-color: var(--heading);
+  padding: .6rem .9rem;
+}
+.molecular-lesson .lab-menu { flex: 0 1 14rem; min-inline-size: 0; min-height: 2.65rem; }
+.molecular-lesson .molecular-intro { margin-block: 1.5rem; }
+.molecular-lesson .molecular-intro details { margin-block: .45rem; }
+.molecular-lesson .media a { display: inline; }
+.molecular-lesson .media img { margin: 0; }
+.molecular-lesson .image-button { overflow: hidden; cursor: zoom-in; min-height: 8rem; }
+.molecular-lesson .media .image-button img { inline-size: 100%; max-block-size: 30rem; background: var(--canvas); }
+.molecular-lesson .view-original { margin: .35rem .5rem; }
+.molecular-lesson .preview-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  margin-block: 1.25rem;
+}
+.molecular-lesson .preview-row figure { margin: 0; min-inline-size: 0; }
+.molecular-lesson .preview-row :is(.preview-button, .image-button) {
+  height: clamp(10rem, 27cqi, 18rem);
+  aspect-ratio: auto;
+  min-height: 0;
+}
+.molecular-lesson .preview-row .image-button img { height: 100%; }
+.molecular-lesson .preview-cover { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: .85rem 1rem; }
+.molecular-lesson .preview-cover figure:first-child { grid-row: span 2; }
+.molecular-lesson .preview-cover .image-button { height: auto; aspect-ratio: 1; }
+.molecular-lesson .preview-cover .image-button img { max-block-size: none; }
+.molecular-lesson .preview-cover .preview-button { height: clamp(9rem, 27cqi, 24rem); background: #13171d; }
+.molecular-lesson .preview-button {
+  display: grid;
+  position: relative;
+  place-items: center;
+  inline-size: 100%;
+  block-size: clamp(12rem, 49cqi, 26rem);
+  padding: 0;
+  background: var(--canvas);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.molecular-lesson .preview-button img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+  color: transparent;
+}
+.molecular-lesson .preview-button.missing {
+  height: auto;
+  min-height: 2.75rem;
+  padding: .4rem;
+  font-size: .82rem;
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+}
+.molecular-lesson .preview-cover .preview-button:not(.missing) .preview-hint { color: #fff; }
+.molecular-lesson .preview-button:hover, .molecular-lesson .image-button:hover { border-color: var(--accent); }
+.molecular-lesson :is(.linked-figure,.preview-row figure) figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .65rem;
+  align-items: baseline;
+  margin-block-start: .45rem;
+  font: .81rem/1.45 var(--sans);
+}
+.molecular-lesson .preview-title { flex: 1 1 8rem; color: var(--heading); font-weight: 630; }
+.molecular-lesson figcaption details.source-reference,
+.molecular-lesson figcaption details.source-reference summary {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+}
+.molecular-lesson figcaption details.source-reference summary { cursor: pointer; color: var(--accent); }
+.molecular-lesson figcaption details.source-reference[open] { width: 100%; }
+.molecular-lesson figcaption details.source-reference[open] summary { margin-block-end: .45rem; }
+.molecular-lesson figcaption details p { text-align: start; font: inherit; margin: .3rem 0; }
+.molecular-lesson .molecular-viewer {
+  width: min(96vw, 78rem);
+  height: 94dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  padding: .85rem;
+  border-radius: .75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: .9rem/1.5 var(--sans);
+  overscroll-behavior: contain;
+}
+.molecular-lesson .molecular-viewer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(9rem, 1fr) auto auto auto;
+  gap: .6rem;
+}
+.molecular-viewer::backdrop { background: #031b35d9; }
+html:has(.molecular-viewer[open]) { overflow: hidden; }
+.molecular-viewer .viewer-head, .molecular-viewer .viewer-controls, .molecular-viewer .viewer-footer {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.molecular-viewer .viewer-footer { flex-wrap: wrap; gap: .45rem 1rem; }
+.molecular-viewer .viewer-count { font-variant-numeric: tabular-nums; min-width: 4.7rem; text-align: center; }
+.molecular-lesson .molecular-viewer .viewer-head select { flex: 1; min-inline-size: 0; width: 0; font: inherit; height: 2.75rem; }
+.molecular-lesson .molecular-viewer button { min-width: 2.75rem; min-height: 2.75rem; }
+.molecular-viewer .viewer-controls button { font-size: 1.12rem; }
+.molecular-viewer .viewer-controls[dir] button:nth-child(2) { font-size: .86rem; min-width: 4.2rem; }
+.molecular-viewer .viewer-stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  touch-action: none;
+  user-select: none;
+  direction: ltr;
+}
+.molecular-viewer .viewer-stage.magnified { cursor: grab; }
+.molecular-viewer .viewer-stage.magnified:active { cursor: grabbing; }
+.molecular-lesson .molecular-viewer .viewer-stage img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  background: white;
+  margin: 0;
+}
+.molecular-viewer .viewer-description { font-weight: 650; color: var(--heading); }
+.molecular-viewer .viewer-credit { font-size: .81rem; color: var(--muted); max-height: 10dvh; overflow-y: auto; }
+.molecular-viewer .viewer-status { text-align: center; padding: 1rem; }
+.molecular-viewer .viewer-status button { display: block; margin: 1rem auto 0; }
+@container (max-width: 38rem) {
+  .molecular-lesson .preview-row { grid-auto-flow: row; grid-template-columns: minmax(0,1fr); }
+  .molecular-lesson .preview-row :is(.preview-button,.image-button):not(.missing) { height: clamp(11rem, 62cqi, 22rem); }
+  .molecular-lesson .preview-cover { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .molecular-lesson .preview-cover figure:first-child { grid-row: auto; grid-column: span 2; }
+  .molecular-lesson .preview-cover .image-button:not(.missing) { aspect-ratio: auto; height: min(98cqi, 23rem); }
+  .molecular-lesson .preview-cover .preview-button:not(.missing) { height: 44cqi; }
+}
+@media (max-width: 41rem), (max-height: 32rem) {
+  .molecular-lesson .molecular-viewer { padding: .5rem; width: 100vw; height: 100dvh; border-radius: 0; font-size: .81rem; }
+  .molecular-lesson .molecular-viewer[open] { gap: .4rem; }
+  .molecular-viewer .viewer-footer { justify-content: center; gap: .35rem; }
+  .molecular-viewer .viewer-controls { gap: .15rem; }
+  .molecular-viewer .viewer-count, .molecular-viewer .viewer-controls[dir] button:nth-child(2) { min-width: 3.2rem; }
+  .molecular-lesson .molecular-viewer button { padding: .32rem; font-size: .81rem; }
+  .molecular-viewer .viewer-description { max-height: 9dvh; overflow-y: auto; }
+}
+@media print {
+  .molecular-lesson :is(.hero-tools, .view-original, .missing, .preview-hint, .molecular-viewer) { display:none !important; }
+}

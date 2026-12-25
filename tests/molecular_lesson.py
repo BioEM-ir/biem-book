@@ -65,6 +65,31 @@ def verify_media(root):
     assert 38 <= duration <= 42, duration
 
 
+def exercise_gallery(root, lang):
+    page = root.page
+    expect(root.locator("[data-image-line]")).to_have_count(151)
+    expect(root.locator(".linked-figure")).to_have_count(109)
+    expect(root.locator(".lab-menu option")).to_have_count(12)
+    dialog = root.locator(".molecular-viewer")
+    root.locator(".gallery-open").click()
+    expect(dialog.locator("option")).to_have_count(151)
+    picture = dialog.locator(".viewer-stage img")
+    expect(picture).to_be_visible()
+    page.keyboard.press("+")
+    expect(dialog.locator(".viewer-stage")).to_have_class(re.compile("magnified"))
+    page.keyboard.press("0")
+    expect(dialog.locator(".viewer-stage")).not_to_have_class(re.compile("magnified"))
+    # External traffic is blocked in this suite. Network failures must leave navigation usable.
+    page.keyboard.press("ArrowRight" if lang == "en" else "ArrowLeft")
+    expect(dialog.locator(".viewer-status button")).to_be_visible()
+    dialog.locator("select").select_option(index=0)
+    expect(picture).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(dialog).not_to_be_visible()
+    root.locator(".lab-menu").select_option("virtual-lab-3")
+    expect(page).to_have_url(re.compile("#virtual-lab-3$"))
+
+
 def exercise_labs(root, lang):
     page = root.page
     ph = root.locator("#lab-ph-pH")
@@ -148,12 +173,18 @@ def verify_online(browser, origin, base):
         try:
             root = verify_lesson(page, address, lang)
             verify_media(root)
+            exercise_gallery(root, lang)
             exercise_labs(root, lang)
             exercise_study(root, lang)
             with page.expect_download() as offline:
                 root.locator("#download-lesson").click()
             assert offline.value.suggested_filename == f"lesson-2-2-{lang}.html"
             page.set_viewport_size({"width": 320, "height": 740})
+            root.locator(".gallery-open").click()
+            viewer = root.locator(".molecular-viewer")
+            expect(viewer.locator("img")).to_be_visible()
+            assert viewer.evaluate("element => element.scrollWidth <= element.clientWidth + 1"), lang
+            viewer.locator(".viewer-head button").click()
             for mode in ("focus", "lab", "lecture", "standard"):
                 page.locator("[data-mode-select]").select_option(mode)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (lang, mode)
