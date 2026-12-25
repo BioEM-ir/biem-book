@@ -55,6 +55,7 @@ function molecularGallery(captions) {
   modal.setAttribute("aria-label", t("Lesson image gallery", "نگارخانهٔ درس"));
   const head = create("div", "viewer-head");
   const close = button(t("Close", "بستن"), () => modal.close());
+  close.autofocus = true;
   const picker = create("select");
   picker.setAttribute("aria-label", t("Choose image", "انتخاب تصویر"));
   const count = create("span", "viewer-count");
