@@ -1640,7 +1640,7 @@ pip install wfdb numpy matplotlib
 
 bioem25-activity18
 
-G. Moody, [MIT-BIH Normal Sinus Rhythm Database](https://doi.org/10.13026/C2NK5R), v1.0.0 (1999). ECG1, record 16265, first 10 seconds, digital counts at 128 Hz. The header does not specify a calibrated gain. Data from [PhysioNet](https://doi.org/10.1038/s44360-026-00096-z) under the [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/).
+G. Moody, [MIT-BIH Normal Sinus Rhythm Database](https://physionet.org/content/nsrdb/1.0.0/), v1.0.0 (1999). ECG1, record 16265, first 10 seconds, digital counts at 128 Hz. The header does not specify a calibrated gain. Data from [PhysioNet](https://www.research-collection.ethz.ch/entities/publication/1e35dfeb-62e4-4c0a-8010-36ea7651f762) under the [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/).
 
 bioem25-code18
 
@@ -1689,7 +1689,7 @@ pip install mne matplotlib numpy
 
 bioem25-activity19
 
-G. Schalk, [EEG Motor Movement/Imagery Dataset](https://doi.org/10.13026/C28G6P), v1.0.0 (2009). See also [Schalk et al., BCI2000 (2004)](https://pubmed.ncbi.nlm.nih.gov/15188875/). Oz, runs 1 and 2, 160 Hz. Welch spectra use non-overlapping 512-sample Hamming windows with the mean removed, without artifact rejection. Band power sums the 8–13 Hz bins times the bin width. Data from [PhysioNet](https://doi.org/10.1038/s44360-026-00096-z) under the [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/).
+G. Schalk, [EEG Motor Movement/Imagery Dataset](https://physionet.org/content/eegmmidb/1.0.0/), v1.0.0 (2009). See also [Schalk et al., BCI2000 (2004)](https://pubmed.ncbi.nlm.nih.gov/15188875/). Oz, runs 1 and 2, 160 Hz. Welch spectra use non-overlapping 512-sample Hamming windows with the mean removed, without artifact rejection. Band power sums the 8–13 Hz bins times the bin width. Data from [PhysioNet](https://www.research-collection.ethz.ch/entities/publication/1e35dfeb-62e4-4c0a-8010-36ea7651f762) under the [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/).
 
 bioem25-code19
 
@@ -1993,7 +1993,7 @@ Do not read the entire anatomy and physiology textbook. Concentrate on the assig
 
 Buzsáki, G., Anastassiou, C. A., and Koch, C. (2012). *The origin of extracellular fields and currents — EEG, ECoG, LFP and spikes*. Nature Reviews Neuroscience, 13, 407–420.
 
-[DOI: 10.1038/nrn3241](https://doi.org/10.1038/nrn3241?utm_source=chatgpt.com) · [Open-access article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4907333/?utm_source=chatgpt.com)
+[DOI: 10.1038/nrn3241](https://www.nature.com/articles/nrn3241) · [Open-access article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4907333/?utm_source=chatgpt.com)
 
 **Image previews** · [Open and closed fields ↗](https://images.openai.com/static-rsc-4/UvFbOsKgomSh-y2J7zJ8ra5Xtq_PrnnWMJoq6t57JzLHtxqdANwxLm62Tm1_f0rnoODery050pjI4Ou5Q_tHH3JP5EH2W3luOIzP3wjgQJDgRAZ7gF99A9IO1Z1wWg5ZafUhvIr0O0onWi99nNB_Z6BCDCM-JySPUy-VwQVmA50?purpose=inline)
 
@@ -2015,7 +2015,7 @@ Ahlfors et al. (2010). *Sensitivity of MEG and EEG to source orientation*.
 
 Gouwens et al. (2019). *Classification of electrophysiological and morphological neuron types in the mouse visual cortex*. Nature Neuroscience.
 
-[DOI: 10.1038/s41593-019-0417-0](https://doi.org/10.1038/s41593-019-0417-0?utm_source=chatgpt.com)
+[DOI: 10.1038/s41593-019-0417-0](https://www.nature.com/articles/s41593-019-0417-0)
 
 **What to learn:** How experimentally measured electrical properties and three-dimensional cellular architecture can be studied together.
 
@@ -2023,7 +2023,7 @@ Gouwens et al. (2019). *Classification of electrophysiological and morphological
 
 *Getting to the heart of rhythm: a century of progress* (2022). Physiological Reviews.
 
-[DOI: 10.1152/physrev.00043.2021](https://doi.org/10.1152/physrev.00043.2021?utm_source=chatgpt.com)
+[DOI: 10.1152/physrev.00043.2021](https://pure.amsterdamumc.nl/en/publications/getting-to-the-heart-of-rhythm-a-century-of-progress/)
 
 **What to learn:** The interacting molecular electrical mechanisms responsible for cardiac rhythm and excitation.
 
@@ -2047,7 +2047,7 @@ Gouwens et al. (2019). *Classification of electrophysiological and morphological
 
 Gabriel, S., Lau, R. W., and Gabriel, C. (1996). *The dielectric properties of biological tissues: II. Measurements in the frequency range 10 Hz to 20 GHz*. Physics in Medicine & Biology, 41, 2251–2269.
 
-[DOI: 10.1088/0031-9155/41/11/002](https://doi.org/10.1088/0031-9155/41/11/002?utm_source=chatgpt.com)
+[DOI: 10.1088/0031-9155/41/11/002](https://iopscience.iop.org/article/10.1088/0031-9155/41/11/002)
 
 **What to learn:** The relationship between experimentally measured tissue composition and effective electromagnetic parameters. Full treatment is reserved for our later dielectric-properties chapter.
 
