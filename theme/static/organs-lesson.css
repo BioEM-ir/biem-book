@@ -9,13 +9,36 @@
   font-family: var(--serif);
   overflow-wrap: anywhere;
 }
-:root[lang="fa"] .myst-content .organs-lesson :is(h2,h3,h4) {
-  font-family: var(--serif);
-  letter-spacing: -.025em;
+.organs-lesson[lang="fa"] {
+  --ui: "Vazirmatn Variable", Tahoma, sans-serif;
+  font-family: var(--ui);
 }
 .organs-lesson p[lang="fa"] { text-align: start; font-family: "Vazirmatn Variable", Tahoma, sans-serif; }
-.organs-lesson :is(svg,canvas) { display: block; width: 100%; height: auto; }
+.organs-lesson :is(.plot, [data-figure]) :is(svg,canvas) { display: block; width: 100%; height: auto; }
 .organs-lesson svg text { font-family: var(--ui); }
+.organs-lesson svg { direction: ltr; }
+.organs-lesson a > svg { display: inline-block; width: .9em; height: .9em; vertical-align: -.1em; }
+.organs-lesson .organs-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-block: 1rem 1.5rem;
+}
+.organs-lesson figure.organs-preview { margin: 0; min-width: 0; text-align: center; }
+.organs-lesson .organs-preview a { display: block; }
+.organs-lesson .organs-preview img {
+  display: block;
+  width: 100%;
+  max-height: 24rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+.organs-lesson .organs-preview figcaption { margin-top: .35rem; }
+.organs-lesson[dir="rtl"] :is(.metric b, output) { direction: ltr; text-align: right; }
 .organs-lesson figure [data-figure] { background: var(--soft); border-radius: .5rem; padding: .6rem; }
 .organs-lesson :is(.lab,.assignment) {
   padding: clamp(.85rem, 2vw, 1.3rem);

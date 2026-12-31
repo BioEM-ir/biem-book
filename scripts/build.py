@@ -199,9 +199,7 @@ def copy_generated_assets(soup, url, routes, base):
 
 
 def extract_article(page, base, url, route_set, templates):
-    # Lesson 2.5 has one shared source, with Persian headings and English prose.
-    source_route = ORGANS_ROUTE if page["relative"] == ORGANS_ROUTE else page["source_route"]
-    rendered = BeautifulSoup((EXPORT / source_route / "index.html").read_text(encoding="utf-8"), "html.parser")
+    rendered = BeautifulSoup((EXPORT / page["source_route"] / "index.html").read_text(encoding="utf-8"), "html.parser")
     marker = rendered.select_one("article #skip-to-article")
     if marker is None:
         raise ValueError(f"Pinned MyST theme article marker missing for {page['route']}")

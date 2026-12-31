@@ -3,6 +3,12 @@ import { chain, dipole } from "./models.mjs";
 const root = document.querySelector('.organs-lesson');
 const $=(s,p=root)=>p.querySelector(s), all=(s,p=root)=>[...p.querySelectorAll(s)];
 const data=JSON.parse($('#lesson-25-data').textContent), key='bioem.lesson-2-5.v1';
+const isPersian = root.lang === 'fa';
+const tr = value => data.labels?.[value] ?? value;
+const formatter = new Intl.NumberFormat(isPersian ? 'fa-IR' : 'en', {useGrouping: false});
+const number = value => formatter.format(value);
+const countOf = (value, total) => `${number(value)} ${tr('of')} ${number(total)}`;
+const words = (...parts) => parts.filter(Boolean).join(' ');
 let state={};
 try { state=JSON.parse(localStorage.getItem(key)||'{}')||{} }catch{}
 function save(){
@@ -16,23 +22,23 @@ function exportJSON(name,obj){download(name,JSON.stringify(obj,null,2),'applicat
 all('[data-download]').forEach(b=>b.onclick=()=>download('Lesson_2_5_Lab_'+b.dataset.download+'.py',$('#code'+b.dataset.download).textContent));
 all('[data-copy]').forEach(b=>b.onclick=async()=>{
  const code=$('#code'+b.dataset.copy);
- try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
- catch{const r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected · use Copy'}
- setTimeout(()=>b.textContent='Copy code',3000)
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent=tr('Copied')}
+ catch{const r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent=tr('Selected · use Copy')}
+ setTimeout(()=>b.textContent=tr('Copy code'),3000)
 });
 function filterTerms(){
  const q=$('#glossary').value.trim().toLowerCase();let shown=0;
  for(const d of all('#definitions details')){d.hidden=!d.textContent.toLowerCase().includes(q);if(!d.hidden)shown++}
- $('#matches').textContent=shown+' of 41 biological terms'
+ $('#matches').textContent=words(countOf(shown, 41), tr('Biological terms'))
 }
 $('#glossary').oninput=filterTerms;filterTerms();
 const milestones=all('.milestone'),hw=all('.homecheck');
 function counts(){
  const count=list=>list.filter(c=>c.checked).length;
- $('#milestones').textContent=count(milestones)+' of 41 milestones';
+ $('#milestones').textContent=words(countOf(count(milestones), 41), tr('Learning milestones'));
  $('#progressBar').value=count(milestones);
  for(const group of all('.checks')){const list=all('input',group);$('h4 span',group).textContent=count(list)+'/'+list.length}
- $('#homecount').textContent='Homework completion · '+count(hw)+'/10'
+ $('#homecount').textContent=`${tr('Homework completion')} · ${number(count(hw))}/${number(10)}`
 }
 function bindChecks(list,name){
  state[name]??=[];
@@ -41,7 +47,7 @@ function bindChecks(list,name){
 bindChecks(milestones,'milestones');bindChecks(hw,'homework');counts();
 state.notes??={};
 all('[data-store]').forEach(el=>{el.value=state.notes[el.dataset.store]||'';el.oninput=()=>{state.notes[el.dataset.store]=el.value;save()}});
-$('#reset').onclick=()=>{if(confirm('Clear the 41 milestone checks? Your other work will stay saved.')){state.milestones=[];milestones.forEach(el=>el.checked=false);counts();save()}};
+$('#reset').onclick=()=>{if(confirm(tr('Clear the 41 milestone checks? Your other work will stay saved.'))){state.milestones=[];milestones.forEach(el=>el.checked=false);counts();save()}};
 $('#export').onclick=()=>exportJSON('Lesson_2.5_progress.json',{
  lesson:'2.5 · From cells to organs',saved:new Date().toISOString(),
  milestones:milestones.map(c=>({name:c.parentElement.textContent.trim(),complete:c.checked})),
@@ -55,19 +61,22 @@ function score(){return questions.filter((q,i)=>state.answers[i]===q[2]).length}
 function exam(pos=state.position,focus=false){
  state.position=pos;
  const done=state.submitted,answers=state.answers,n=Object.keys(answers).length,[q,opts,right,reason]=questions[pos];
- const caption=done?`Score ${score()}/20 · ${score()>=18?'Target reached':'Target 18/20'}`:`${n} answered`;
- quiz.innerHTML=`<div class="eyebrow" role="status">Question ${pos+1} of 20 · ${caption}</div>
- <div class="keys">${questions.map((v,i)=>`<button aria-label="Question ${i+1}${done?(answers[i]===v[2]?', correct':', review'):(i in answers?', answered':'')}" data-q="${i}" class="${done&&answers[i]!==v[2]?'miss':i in answers?'done':''}" ${pos===i?'aria-current="step"':''}>${i+1}</button>`).join('')}</div>
+ const caption = done
+   ? `${tr('Score')} ${number(score())}/${number(20)} · ${tr(score() >= 18 ? 'Target reached' : 'Target 18/20')}`
+   : words(number(n), tr('answered'));
+ const status = answerStatus => `${tr('Question')} ${countOf(pos+1, 20)} · ${answerStatus}`;
+ quiz.innerHTML=`<div class="eyebrow" role="status">${status(caption)}</div>
+ <div class="keys">${questions.map((v,i)=>`<button aria-label="${words(tr('Question'), number(i+1), done ? tr(answers[i]===v[2]?'correct':'review') : i in answers ? tr('answered') : '')}" data-q="${i}" class="${done&&answers[i]!==v[2]?'miss':i in answers?'done':''}" ${pos===i?'aria-current="step"':''}>${number(i+1)}</button>`).join('')}</div>
  <h4 id="stem" tabindex="-1">${q}</h4>
  <div role="radiogroup" aria-labelledby="stem">${opts.map((a,i)=>`<label class="option ${!done?'':i===right?'correct':answers[pos]===i?'incorrect':''}"><input type="radio" name="exam" value="${i}" ${answers[pos]===i?'checked':''} ${done?'disabled':''}>${a}</label>`).join('')}</div>
- <div class="feedback" aria-live="polite">${done?`<b>${answers[pos]===right?'Correct.':answers[pos]==null?'Unanswered.':'Review this answer.'}</b> ${answers[pos]!==right?'The answer is “'+opts[right]+'”. ':''}${reason}`:''}</div>
- <div class="actions"><button id="backq" ${!pos?'disabled':''}>Previous</button><button id="nextq" ${pos===19?'disabled':''}>Next</button><button class="primary" id="submitq">${done?'Retake examination':'Submit examination'}</button></div>`;
+ <div class="feedback" aria-live="polite">${done?`<b>${tr(answers[pos]===right?'Correct.':answers[pos]==null?'Unanswered.':'Review this answer.')}</b> ${answers[pos]!==right?`${tr('The answer is')} «${opts[right]}». `:''}${reason}`:''}</div>
+ <div class="actions"><button id="backq" ${!pos?'disabled':''}>${tr('Previous')}</button><button id="nextq" ${pos===19?'disabled':''}>${tr('Next')}</button><button class="primary" id="submitq">${tr(done?'Retake examination':'Submit examination')}</button></div>`;
  all('[data-q]',quiz).forEach(b=>b.onclick=()=>exam(+b.dataset.q,true));
- all('input',quiz).forEach(r=>r.onchange=()=>{answers[pos]=+r.value;save();$('.eyebrow',quiz).textContent=`Question ${pos+1} of 20 · ${Object.keys(answers).length} answered`;$('.keys button[aria-current]',quiz).classList.add('done')});
+ all('input',quiz).forEach(r=>r.onchange=()=>{answers[pos]=+r.value;save();$('.eyebrow',quiz).textContent=`${status(words(number(Object.keys(answers).length), tr('answered')))}`;$('.keys button[aria-current]',quiz).classList.add('done')});
  $('#backq').onclick=()=>exam(pos-1,true);$('#nextq').onclick=()=>exam(pos+1,true);
  $('#submitq').onclick=()=>{
-  if(done){if(!confirm('Start over and clear your exam answers?'))return;state.answers={};state.submitted=false;exam(0,true)}
-  else{if(n<20&&!confirm(`${20-n} unanswered. Submit and count these as incorrect?`))return;state.submitted=true;const first=questions.findIndex((v,i)=>answers[i]!==v[2]);exam(Math.max(first,0),true)}
+  if(done){if(!confirm(tr('Start over and clear your exam answers?')))return;state.answers={};state.submitted=false;exam(0,true)}
+  else{if(n<20&&!confirm(words(number(20-n), tr('unanswered. Submit and count these as incorrect?'))))return;state.submitted=true;const first=questions.findIndex((v,i)=>answers[i]!==v[2]);exam(Math.max(first,0),true)}
   quiz.scrollIntoView({block:'start'})
  };
  if(focus)$('#stem').focus({preventScroll:true});save()
@@ -77,19 +86,19 @@ exam();
 
 const teal='var(--accent)',red='var(--warm)',blue='var(--blue)',purple='var(--violet)',ink='var(--ink)',muted='var(--muted)',line='var(--line)',paper='var(--paper)',pale='var(--pale)';
 const {cos,sin,PI,exp,sqrt,abs,hypot}=Math, rad=a=>a*PI/180, round=(n,d=1)=>(Math.abs(n)<.5*10**-d?0:n).toFixed(d), seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
-const svg=(body,h=220,w=640,alt='Illustration')=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${body}</svg>`;
+const svg=(body,h=220,w=640,alt='Illustration')=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${tr(alt)}">${body}</svg>`;
 const path=(d,c=teal,t=3,fill='none',more='')=>`<path d="${d}" stroke="${c}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round" fill="${fill}" ${more}/>`;
 const seg=(x,y,X,Y,c,t,more)=>path(`M${x} ${y}L${X} ${Y}`,c,t,'none',more);
 const rect=(x,y,w,h,fill,c='none',r=6,opacity=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${c}" stroke-width="2" opacity="${opacity}"/>`;
 const dot=(x,y,r,c=teal,stroke='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="2"/>`;
-const txt=(x,y,s,c=ink,size=16,align='middle')=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="${align}" fill="${c}" font-weight="550">${s}</text>`;
+const txt=(x,y,s,c=ink,size=16,align='middle')=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="${align}" fill="${c}" font-weight="550">${tr(s)}</text>`;
 const group=(x,y,content,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})">${content}</g>`;
 function arrow(x,y,X,Y,c=teal,w=3){
  const a=Math.atan2(Y-y,X-x)*180/PI;
  if(hypot(X-x,Y-y)<.5)return dot(x,y,3,c);
  return seg(x,y,X,Y,c,w)+group(X,Y,path('M-10 -5L0 0L-10 5',c,w),a)
 }
-const legend=(...items)=>'<div class="legend">'+items.map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')+'</div>';
+const legend=(...items)=>'<div class="legend">'+items.map(([t,c])=>`<span><i style="background:${c}"></i>${tr(t)}</span>`).join('')+'</div>';
 const curve=(n,x,y,c=teal,w=3,more='')=>path(seq(n,i=>(i?'L':'M')+round(x(i),2)+' '+round(y(i),2)),c,w,'none',more);
 const dashed='stroke-dasharray="6 6"';
 const wave=t=>.14*exp(-(((t-.18)/.031)**2))-.15*exp(-(((t-.345)/.012)**2))+1.05*exp(-(((t-.37)/.011)**2))-.28*exp(-(((t-.397)/.015)**2))+.3*exp(-(((t-.65)/.059)**2));
@@ -106,7 +115,7 @@ function graph(series,options={}){
  g+=series.map(([fn,c,style,w])=>curve(steps+1,i=>X(sample(i)),i=>Y(fn(sample(i),i)),c,w||2.8,style)).join('');
  if(at!==null)g+=seg(X(at),T,X(at),B,muted,1.8,dashed)+series.map(([f,c])=>dot(X(at),Y(f(at)),5,c,paper)).join('');
  if(extra)g+=extra(X,Y,T,B);
- return svg(g,height,width,note||ylabel+' versus '+xlabel)
+ return svg(g,height,width,note || words(tr(ylabel), '·', tr(xlabel)))
 }
 function tissue(mode){
  let cells='';
@@ -161,8 +170,8 @@ all('[data-figure]').forEach(f=>f.innerHTML=figs[f.dataset.figure]());
 
 
 
-const rows=(...xs)=>'<div class="metrics">'+xs.map(([name,value])=>`<div class="metric">${name}<b>${value}</b></div>`).join('')+'</div>';
-const explain=(heading,text)=>`<div class="explain"><b>${heading}</b>${text}</div>`;
+const rows=(...xs)=>'<div class="metrics">'+xs.map(([name,value])=>`<div class="metric">${tr(name)}<b>${tr(value)}</b></div>`).join('')+'</div>';
+const explain=(heading,text)=>`<div class="explain"><b>${tr(heading)}</b>${tr(text)}</div>`;
 const polarity=v=>Math.abs(v)<1e-8?'Zero':v>0?'Positive':'Negative';
 const plot=g=>'<div class="plot">'+g+'</div>';
 function lab(n,config,draw){
@@ -170,13 +179,13 @@ function lab(n,config,draw){
  const {choices=[],initial=0,ranges=[],checks=[],actions=[],presets=[],intro='',note='',onDraw}=config;
  let mode=initial, values=ranges.map(d=>d[1]),flags=checks.map(d=>d[1]);
  const label=(d,v)=> (d[6]!=null?round(v,d[6]):v.toLocaleString('en-US'))+(d[5]||'');
- root.innerHTML=intro+(choices.length?'<div class="choices">'+choices.map((s,i)=>`<button data-choice="${i}">${s}</button>`).join('')+'</div>':'')+
+ root.innerHTML=(intro ? `<p>${tr(intro)}</p>` : '')+(choices.length?'<div class="choices">'+choices.map((s,i)=>`<button data-choice="${i}">${tr(s)}</button>`).join('')+'</div>':'')+
  '<div class="display"></div>'+
- (ranges.length?'<div class="controls">'+ranges.map(([title,v,min,max,step],i)=>`<label class="range"><div><span>${title}</span><output for="r${n}_${i}"></output></div><input id="r${n}_${i}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`).join('')+'</div>':'')+
- checks.map(([t,v])=>`<label class="tick"><input type="checkbox" ${v?'checked':''}>${t}</label>`).join('')+
- '<div class="actions">'+presets.map(([label],i)=>`<button data-preset="${i}">${label}</button>`).join('')+
- actions.map(([label],i)=>`<button data-action="${i}">${label}</button>`).join('')+
- (ranges.length||checks.length?'<button class="restore">Reset</button>':'')+'</div><div class="response" aria-live="polite"></div>'+(note?`<div class="hint">${note}</div>`:'');
+ (ranges.length?'<div class="controls">'+ranges.map(([title,v,min,max,step],i)=>`<label class="range"><div><span>${tr(title)}</span><output for="r${n}_${i}"></output></div><input id="r${n}_${i}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`).join('')+'</div>':'')+
+ checks.map(([t,v])=>`<label class="tick"><input type="checkbox" ${v?'checked':''}>${tr(t)}</label>`).join('')+
+ '<div class="actions">'+presets.map(([label],i)=>`<button data-preset="${i}">${tr(label)}</button>`).join('')+
+ actions.map(([label],i)=>`<button data-action="${i}">${tr(label)}</button>`).join('')+
+ (ranges.length||checks.length?'<button class="restore">' + tr('Reset') + '</button>':'')+'</div><div class="response" aria-live="polite"></div>'+(note?`<div class="hint">${tr(note)}</div>`:'');
  const inputs=all('[type=range]',root),outputs=all('output',root),ticks=all('[type=checkbox]',root),buttons=all('[data-choice]',root);
  function refresh(){
   inputs.forEach((v,i)=>{v.value=values[i];outputs[i].value=label(ranges[i],values[i]);v.setAttribute('aria-valuetext',outputs[i].value)});
@@ -222,7 +231,7 @@ lab(4,{choices:['Unmyelinated','Myelinated'],ranges:[['Propagation step',4,1,8,1
  const c=i===active?red:i<active&&i>=active-2?purple:teal,x=54+76*i;
  return (m&&i<7?rect(x+10,47,56,102,'#b7d4ee','#5487a6',17):'')+rect(x-(m?7:29),68,m?14:58,60,c,'none',m?3:12,.85)+txt(x,177,i+1,i===active?red:muted,18)
  })+(s<8?arrow(54+active*76,31,130+active*76,31,red):txt(320,30,'End of illustrated path',red));
- return [plot(svg(g,194,640,'Axon showing active, refractory and available regions')+legend(['Active region',red],['Refractory region',purple],['Available membrane',teal])),explain((m?'Node ':'Region ')+s+' of 8',m?'Current spreads under the insulating sheath to the next exposed node. Excitation regenerates at successive nodes.':'Excitation regenerates in successive neighboring membrane regions. Recently excited regions are temporarily refractory.')]
+ return [plot(svg(g,194,640,'Axon showing active, refractory and available regions')+legend(['Active region',red],['Refractory region',purple],['Available membrane',teal])),explain(words(tr(m ? 'Node' : 'Region'), countOf(s, 8)),m?'Current spreads under the insulating sheath to the next exposed node. Excitation regenerates at successive nodes.':'Excitation regenerates in successive neighboring membrane regions. Recently excited regions are temporarily refractory.')]
 });
 lab(5,{ranges:[['Relative membrane resistance',4,1,16,.5,'×'],['Relative axial resistance',1,.5,5,.1,'×',1],['Distance',1,0,5,.1,' mm',1]]},(_,m,a,x)=>{
  const l=.5*sqrt(m/a),v=x=>100*exp(-x/l);
@@ -244,16 +253,16 @@ lab(7,{ranges:[['Dipole angle from radial',60,0,90,1,'°']],presets:[['Radial',[
 lab(8,{ranges:[['Junctional conductance',5,0,20,.1,' nS',1],['Membrane conductance per cell',2,.1,10,.1,' nS',1]],checks:[['Reduce coupling between cells 3 and 4 by 95%',false]]},(_,g,m,weak)=>{
  const v=chain(g,m,weak);
  return [plot(svg(seq(7,i=>{const x=50+90*i;return (i<6?seg(x+34,108,x+56,108,weak&&i===2?red:muted,g===0?0:weak&&i===2?2:8):'')+
- rect(x-34,82,68,54,paper,muted,12)+rect(x-34,82,68,54,teal,'none',12,.1+.7*(v[i]+85)/65)+dot(x,110,11,purple)+txt(x,162,'Cell '+(i+1),ink,15)})+
+ rect(x-34,82,68,54,paper,muted,12)+rect(x-34,82,68,54,teal,'none',12,.1+.7*(v[i]+85)/65)+dot(x,110,11,purple)+txt(x,162,words(tr('Cell'), number(i+1)),ink,15)})+
  path('M50 24H590',line,1)+curve(7,i=>50+90*i,i=>20+(-20-v[i])*.67,red,3)+seq(7,i=>dot(50+90*i,20+(-20-v[i])*.67,4,red)+txt(50+90*i,186,round(v[i]),red,17)),205,640,'Seven coupled cells with steady membrane voltages')+legend(['Steady voltage (mV)',red],['Voltage spread',teal])),
  rows(['Cell 2 steady voltage',round(v[1],2)+' mV'],['Cell 7 steady voltage',round(v[6],2)+' mV'])]
 });
 const stages=[['SA node initiation','Pacemaker activity initiates excitation in the right atrial region.'],['Atrial activation','Excitation spreads across both atria. Atrial depolarization contributes to the P wave.'],['AV nodal delay','Slower conduction in the AV region helps coordinate atrial and ventricular activity.'],['Bundle of His','The impulse passes through the insulating atrioventricular region along the specialized bundle.'],['Bundle branches','Right and left branches carry excitation along the ventricular septum.'],['Purkinje network','Rapid distribution across ventricular regions helps coordinate myocardial activation.']];
-lab(9,{choices:['1','2','3','4','5','6'],actions:[['Previous',i=>i-1,i=>!i],['Next stage',i=>i+1,i=>i===5]]},i=>[plot(heart(i)+legend(['Current stage',red],['Earlier stages',teal])),explain('Stage '+(i+1)+' of 6 · '+stages[i][0],stages[i][1])]);
+lab(9,{choices:['1','2','3','4','5','6'],actions:[['Previous',i=>i-1,i=>!i],['Next stage',i=>i+1,i=>i===5]]},i=>[plot(heart(i)+legend(['Current stage',red],['Earlier stages',teal])),explain(words(tr('Stage'), countOf(i+1, 6), '·', tr(stages[i][0])),stages[i][1])]);
 const phases=[['Phase 4','Resting state','A stable resting potential is maintained with a strong contribution from potassium permeability.',0,.12],['Phase 0','Rapid depolarization','Rapid inward sodium current causes the steep ventricular upstroke.',.12,.14],['Phase 1','Early repolarization','Sodium current inactivates and transient outward currents produce a small fall.',.14,.20],['Phase 2','Plateau','Inward L-type calcium current and outward potassium currents contribute to a prolonged depolarized state.',.2,.59],['Phase 3','Repolarization','Outward potassium currents dominate as calcium current subsides, returning voltage toward rest.',.59,.85]];
 lab(10,{choices:phases.map(x=>x[0]),initial:3},i=>{
  const [name,title,info,l,r]=phases[i];
- return [plot(graph([[t=>action(t/350),teal]],{max:1.2,xmax:350,band:[l*350,r*350],nx:5,ny:3,xlabel:'Illustrative time (ms)',ylabel:'Relative voltage'})),explain(name+' · '+title,info)]
+ return [plot(graph([[t=>action(t/350),teal]],{max:1.2,xmax:350,band:[l*350,r*350],nx:5,ny:3,xlabel:'Illustrative time (ms)',ylabel:'Relative voltage'})),explain(words(tr(name), '·', tr(title)), info)]
 });
 lab(11,{ranges:[['Time after activation',180,0,600,5,' ms'],['Calcium-removal timescale',160,60,320,5,' ms']],note:'Reconstructed timing curves use independent exponential rises and decays. Changing calcium removal here does not change the prescribed force curve.'},(_,t,tau)=>{
  const ca=x=>(1-exp(-Math.max(0,x-18.3)/10))*exp(-Math.max(0,x-18.3)/tau);
@@ -268,7 +277,7 @@ lab(13,{ranges:[['Source orientation',45,0,360,1,'°'],['Lead orientation',0,0,3
  const projection=cos(rad(a-b));
  return [plot(svg(dot(320,101,90,'none',line)+group(320,101,arrow(-98,0,98,0,blue,3),-b)+group(320,101,arrow(0,0,0+75,0,red,4),-a)+dot(320,101,4,ink)+txt(140,106,'Source',red,18)+txt(494,106,'Lead (+)',blue,18),202,640,'Source and positive lead direction')+graph([[t=>wave(t)*projection,red]],{min:-1.2,max:1.2,height:195,xlabel:'Illustrative time (s)',ylabel:'Projected signal',nx:5})),rows(['Normalized projection',round(projection,3)],['Illustrative polarity',polarity(projection)])]
 });
-lab(14,{checks:[['ENaC sodium pathway available',true],['Basolateral Na⁺/K⁺ pump active',true],['ROMK potassium pathway available',true]]},(_,na,pump,k)=>[plot(epithelium(na,pump,k)),explain(na&&pump?'Sustained sodium absorption pathway available.':'Sustained sodium absorption pathway interrupted.',(na&&pump?'The model contains both apical sodium entry and basolateral active export.':(!na?'Apical sodium entry is unavailable. ':'')+(!pump?'Active sodium export is unavailable.':''))+' '+(k?'A potassium secretion pathway is available. Actual potassium flux depends on its electrochemical driving force.':'The illustrated apical potassium pathway is closed.'))]);
+lab(14,{checks:[['ENaC sodium pathway available',true],['Basolateral Na⁺/K⁺ pump active',true],['ROMK potassium pathway available',true]]},(_,na,pump,k)=>[plot(epithelium(na,pump,k)),explain(na&&pump?'Sustained sodium absorption pathway available.':'Sustained sodium absorption pathway interrupted.',(na&&pump?tr('The model contains both apical sodium entry and basolateral active export.'):(!na?tr('Apical sodium entry is unavailable.'):'')+(!pump?' '+tr('Active sodium export is unavailable.'):''))+' '+(k?tr('A potassium secretion pathway is available. Actual potassium flux depends on its electrochemical driving force.'):tr('The illustrated apical potassium pathway is closed.')))]);
 lab(15,{ranges:[['Active current density, lumen → interstitium',25,-60,60,1,' µA/cm²'],['Area-normalized resistance',1000,100,3000,50,' Ω·cm²'],['Tissue surface area',.5,.05,2,.05,' cm²']]},(_,j,r,a)=>{
  const active=j*a;
  const g=seg(100,50,540,50,muted,3)+seg(100,180,540,180,muted,3)+txt(320,30,'Lumen',ink,18)+txt(320,209,'Interstitium',ink,18)+seg(220,50,220,180,teal,3)+dot(220,115,38,paper,teal)+arrow(220,115-Math.sign(j)*23,220,115+Math.sign(j)*23,teal)+txt(164,120,'Active',teal,17,'end')+path('M420 50 V72 L404 81 L436 95 L404 109 L436 123 L404 137 L436 151 L420 160 V180',red,3)+arrow(475,115+Math.sign(j)*34,475,115-Math.sign(j)*34,red)+txt(495,120,'Shunt',red,17,'start');
@@ -286,9 +295,9 @@ function mapView(sources,x,y,paired){
   return dot(X,Y,12,'white','#566374')+arrow(X,Y+dy,X,Y-dy,'#11293b',2.4)
  }).join('');
  const [u,v]=loc(x,y);
- return plot(`<div class="mapbox"><canvas width="301" height="301" aria-label="Potential on the x-y plane. Blue is negative and red is positive."></canvas>${svg(seg(200,0,200,400,'#546673',.8,dashed)+seg(0,200,400,200,'#546673',.8,dashed)+marks+dot(u,v,6,'#ffe773','#142e3a')+txt(200,19,'+y','#16364c',15)+txt(378,221,'+x','#16364c',15),400,400,'Dipole arrows and observation point')}</div>`+
+ return plot(`<div class="mapbox"><canvas width="301" height="301" aria-label="${tr('Potential on the x-y plane. Blue is negative and red is positive.')}"></canvas>${svg(seg(200,0,200,400,'#546673',.8,dashed)+seg(0,200,400,200,'#546673',.8,dashed)+marks+dot(u,v,6,'#ffe773','#142e3a')+txt(200,19,'+y','#16364c',15)+txt(378,221,'+x','#16364c',15),400,400,'Dipole arrows and observation point')}</div>`+
  legend(['Negative','#295ca9'],['Positive','#bd402b'],['Observation point','#bd8600'])+
- `<div class="hint">Both axes span −80 to +80 mm. ${paired?'Color saturates at ±80 µV.':'The arrow points along the positive dipole axis.'}</div>`)
+ `<div class="hint">${words(tr('Both axes span −80 to +80 mm.'), tr(paired ? 'Color saturates at ±80 µV.' : 'The arrow points along the positive dipole axis.'))}</div>`)
 }
 function paintMap(root,sources,sigma,paired){
  const canvas=$('canvas',root),ctx=canvas.getContext('2d'),d=ctx.createImageData(301,301);
@@ -311,11 +320,11 @@ function notebook(){
  const root=$('#activity17 .mount');
  state.histology??=Object.fromEntries(tissues.map(t=>[t,{}]));
  let index=0;
- root.innerHTML='<div class="choices">'+tissues.map(t=>`<button>${t}</button>`).join('')+'</div>'+
- fields.map((f,i)=>`<label class="field">${f}${i<2?'<input type="text">':'<textarea rows="3"></textarea>'}</label>`).join('')+
- '<div class="counter" role="status"></div><div class="hint">Fill in all five fields to finish a specimen. Partial observations are saved too.</div><button class="primary">Export histology observations</button>';
+ root.innerHTML='<div class="choices">'+tissues.map(t=>`<button>${tr(t)}</button>`).join('')+'</div>'+
+ fields.map((f,i)=>`<label class="field">${tr(f)}${i<2?'<input type="text">':'<textarea rows="3"></textarea>'}</label>`).join('')+
+ '<div class="counter" role="status"></div><div class="hint">' + tr('Fill in all five fields to finish a specimen. Partial observations are saved too.') + '</div><button class="primary">' + tr('Export histology observations') + '</button>';
  const controls=all('input,textarea',root),tabs=all('.choices button',root);
- function count(){$('.counter',root).textContent=tissues.filter(t=>fields.every(f=>state.histology[t][f]?.trim())).length+' of 3 specimen observations recorded'}
+ function count(){$('.counter',root).textContent=words(number(tissues.filter(t=>fields.every(f=>state.histology[t][f]?.trim())).length), tr('of 3 specimen observations recorded'))}
  function select(i){
   index=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));controls.forEach((el,j)=>el.value=state.histology[tissues[i]][fields[j]]||'');count()
  }
@@ -330,11 +339,11 @@ function addPeak(v){
  v[0]=best/128;
  if(!peaks.includes(best)&&peaks.length<5){peaks.push(best);save()}
 }
-lab(18,{intro:'<p>Mark five consecutive R peaks. Click near a peak or place the time cursor and choose “Mark peak”. Each mark snaps to the local maximum within six samples. Check each selection against the trace.</p>',
+lab(18,{intro:'Mark five consecutive R peaks. Click near a peak or place the time cursor and choose “Mark peak”. Each mark snaps to the local maximum within six samples. Check each selection against the trace.',
  ranges:[['Time cursor',1,0,1279/128,1/128,' s',3]],
  actions:[['Mark peak',(_,v)=>{addPeak(v);return 0},()=>peaks.length===5],['Undo mark',()=>{peaks.pop();save();return 0},()=>!peaks.length],['Clear marks',()=>{peaks.length=0;save();return 0}]],
  onDraw:(root,values,refresh)=>{
-  $('.restore',root).textContent='Reset time cursor';const el=$('svg',root);el.style.cursor='crosshair';el.onclick=e=>{
+  $('.restore',root).textContent=tr('Reset time cursor');const el=$('svg',root);el.style.cursor='crosshair';el.onclick=e=>{
    const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(el.getScreenCTM().inverse());
    values[0]=Math.max(0,Math.min(1279,Math.round((point.x-62)*1280/554)))/128;
    addPeak(values);refresh()
@@ -343,7 +352,7 @@ lab(18,{intro:'<p>Mark five consecutive R peaks. Click near a peak or place the 
  note:'ECG1 · 128 samples per second. The R–R interval is the time between adjacent marked peaks. Review your selections before interpreting the intervals.'},(_,t)=>{
  const sorted=peaks.slice().sort((a,b)=>a-b);
  const vals=sorted.slice(1).map((p,i)=>(p-sorted[i])/128);
- const response=rows(['Selected peaks',peaks.length+'/5'],['Cursor value',data.ecg[Math.round(t*128)]+' counts'])+(vals.length?'<div class="scroll"><table><thead><tr><th>Pair</th><th>R–R (s)</th><th>60/T (beats/min)</th></tr></thead><tbody>'+vals.map((v,i)=>`<tr><td>${i+1} → ${i+2}</td><td>${round(v,3)}</td><td>${round(60/v)}</td></tr>`).join('')+'</tbody></table></div>':'');
+ const response=rows(['Selected peaks',peaks.length+'/5'],['Cursor value',data.ecg[Math.round(t*128)]+' '+tr('counts')])+(vals.length?'<div class="scroll"><table><thead><tr><th>' + tr('Pair') + '</th><th>' + tr('R–R (s)') + '</th><th>' + tr('60/T (beats/min)') + '</th></tr></thead><tbody>'+vals.map((v,i)=>`<tr><td>${i+1} → ${i+2}</td><td>${round(v,3)}</td><td>${round(60/v)}</td></tr>`).join('')+'</tbody></table></div>':'');
  return [plot(graph([[x=>data.ecg[Math.min(1279,Math.round(128*x))],teal,'',1.45]],{min:-200,max:700,ny:3,xmax:10,nx:5,steps:1280,at:t,xlabel:'Time (s)',ylabel:'ECG1 · digital counts',height:290,extra:(X,Y,T,B)=>sorted.map((s,i)=>seg(X(s/128),T,X(s/128),B,red,1.5,dashed)+dot(X(s/128),Y(data.ecg[s]),4,red)+txt(X(s/128),T+14,i+1,red,15)).join('')})),response]
 });
 lab(19,{choices:['Subject 1','Subject 2','Subject 3'],ranges:[['Frequency cursor',10,2.1875,35,.3125,' Hz',2]],note:'The shaded region spans 8–13 Hz. The vertical scale shows 10 log₁₀ of the power density relative to 1 µV²/Hz. Band powers below the graph use the original linear scale.'},(i,f)=>{
@@ -357,5 +366,5 @@ lab(20,{choices:['Aligned','Opposed'],ranges:[['Source separation',20,10,60,1,' 
  onDraw:(root,[d])=>paintMap(root,pair(d,+all('[data-choice]',root)[1].matches('[aria-pressed=true]')),.3,true)},(i,d,x,y)=>{
  const src=pair(d,i),mask=src.some(([cx])=>hypot(x-cx,y)<5);
  const v=mask?null:src.reduce((sum,[cx,p])=>sum+dipole(x-cx,y,p,.3),0);
- return [mapView(src,x,y,true),rows(['Net dipole moment',(i?0:40)+' nA·m'],[`Potential at (${x}, ${y}) mm`,mask?'Excluded region':round(v,3)+' µV'])]
+ return [mapView(src,x,y,true),rows(['Net dipole moment',(i?0:40)+' nA·m'],[`${tr('Potential at')} (${x}, ${y}) mm`,mask?'Excluded region':round(v,3)+' µV'])]
 });
