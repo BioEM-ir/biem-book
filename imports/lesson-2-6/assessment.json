@@ -1,0 +1,304 @@
+{
+  "questions": [
+    [
+      "Why does most ordinary biological tissue exhibit weak diamagnetism?",
+      1,
+      [
+        "It contains no electrons",
+        "Many molecular electronic contributions are paired, with a weak induced orbital response",
+        "Every molecule is a permanent magnet",
+        "Biological tissue cannot interact with magnetic fields"
+      ],
+      "Paired electronic contributions leave the weak induced orbital response prominent."
+    ],
+    [
+      "What is the sign of water's SI volume susceptibility?",
+      0,
+      [
+        "Negative",
+        "Positive",
+        "Always zero",
+        "It alternates with the field polarity"
+      ],
+      "Water develops a small magnetization opposite to the applied field."
+    ],
+    [
+      "What is a biological example of a paramagnetic molecular contribution?",
+      2,
+      [
+        "Pure water",
+        "Bound oxyhemoglobin",
+        "Deoxyhemoglobin",
+        "A net magnetosome chain"
+      ],
+      "The electronic state of deoxyheme gives a paramagnetic contribution."
+    ],
+    [
+      "Why can diamagnetic water contribute to an MR signal?",
+      1,
+      [
+        "It is ferrimagnetic",
+        "Its hydrogen nuclei have magnetic moments",
+        "It lacks nuclear spin",
+        "Its susceptibility must become positive"
+      ],
+      "Electronic susceptibility and nuclear spin polarization describe different microscopic responses."
+    ],
+    [
+      "In the weak-polarization regime, what happens to proton polarization when temperature rises at fixed B?",
+      3,
+      [
+        "It quadruples",
+        "It stays fixed",
+        "It increases linearly",
+        "It decreases"
+      ],
+      "The spin-population imbalance scales approximately as B/T."
+    ],
+    [
+      "At fixed hematocrit, how does more deoxygenation affect the modeled blood susceptibility difference?",
+      0,
+      [
+        "It increases the difference",
+        "It erases the difference",
+        "It reverses magnetic-field direction",
+        "It changes hematocrit rather than susceptibility"
+      ],
+      "The difference is proportional to the deoxygenated fraction 1 − Y."
+    ],
+    [
+      "What does hematocrit describe?",
+      2,
+      [
+        "Fraction of occupied heme sites",
+        "Proton concentration",
+        "Red cell volume fraction",
+        "Iron atom count"
+      ],
+      "Oxygen saturation describes binding-site occupancy, while hematocrit describes composition."
+    ],
+    [
+      "What does BOLD contrast depend on?",
+      1,
+      [
+        "A direct readout of action potentials",
+        "Hemodynamic changes that affect deoxyhemoglobin and local field variation",
+        "Only optical blood color",
+        "Permanent magnetization of neurons"
+      ],
+      "BOLD is sensitive to oxygenation and physiology through susceptibility effects."
+    ],
+    [
+      "What is the biological role of ferritin?",
+      3,
+      [
+        "Driving flagella",
+        "Detecting field polarity in all animals",
+        "Carrying oxygen in blood",
+        "Storing iron in a protein cage"
+      ],
+      "Ferritin regulates iron availability and provides a mineralization compartment."
+    ],
+    [
+      "A magnetosome is best described as which structure?",
+      0,
+      [
+        "A membrane-bounded mineral-containing organelle",
+        "A nuclear spin population",
+        "A soluble hemoglobin subunit",
+        "A flagellum"
+      ],
+      "The membrane surrounds a magnetic mineral crystal."
+    ],
+    [
+      "How does ideal spherical crystal moment scale with diameter?",
+      3,
+      [
+        "Linearly",
+        "As diameter squared",
+        "Independently of diameter",
+        "As diameter cubed"
+      ],
+      "Volume is proportional to d³ and the model assumes constant magnetization."
+    ],
+    [
+      "Which effect can a uniform static magnetic field exert on a misaligned permanent dipole?",
+      2,
+      [
+        "A guaranteed net translational force",
+        "Direct Faraday induction at rest",
+        "A torque",
+        "A change in its mass"
+      ],
+      "Torque changes orientation. Translational force on a dipole requires a gradient."
+    ],
+    [
+      "What can a magnetosome chain contribute to bacterial movement?",
+      1,
+      [
+        "All propulsion energy",
+        "Orientation along the field",
+        "A loss of flagellar propulsion",
+        "Instantaneous movement without drag"
+      ],
+      "The aligned chain contributes direction and the flagella can power swimming."
+    ],
+    [
+      "What does mB/kBT compare?",
+      3,
+      [
+        "Field gradient to susceptibility",
+        "Current to magnetic flux",
+        "Nuclear spins to electrons",
+        "Magnetic orientation energy to thermal energy"
+      ],
+      "This dimensionless ratio helps describe equilibrium alignment of fixed dipoles."
+    ],
+    [
+      "What happens to an ideal even-in-field response when the field vector reverses?",
+      2,
+      [
+        "It doubles",
+        "It changes sign",
+        "It stays unchanged",
+        "It always vanishes"
+      ],
+      "The same value at opposite field polarities illustrates an axis-sensitive response."
+    ],
+    [
+      "Why can spin evolution affect a radical-pair reaction yield?",
+      0,
+      [
+        "Different spin states can access different products",
+        "It supplies all the reaction's chemical energy",
+        "Pairs are permanently locked in the singlet state",
+        "A permanent magnet replaces the enzyme"
+      ],
+      "Interconversion changes the populations available to spin-dependent reaction pathways."
+    ],
+    [
+      "What does a flavin-containing cryptochrome structure establish directly?",
+      1,
+      [
+        "An animal's full compass mechanism",
+        "The geometry of a deposited protein and cofactor",
+        "The lifetime of every spin state",
+        "A measure of behavioral sensitivity"
+      ],
+      "Structure helps locate plausible electron-transfer partners. Dynamics and function require other evidence."
+    ],
+    [
+      "When is ideal motional voltage across flowing blood maximal at fixed B and speed?",
+      0,
+      [
+        "Flow is perpendicular to B",
+        "Flow is parallel to B",
+        "The fluid is at rest",
+        "The field amplitude vanishes"
+      ],
+      "The magnetic contribution is proportional to |v × B|."
+    ],
+    [
+      "For a fixed circular region and magnetic amplitude, what increases ideal induced electric-field amplitude?",
+      2,
+      [
+        "A lower temporal frequency",
+        "Setting frequency to zero",
+        "A higher temporal frequency",
+        "A constant orientation with unchanged magnetic flux"
+      ],
+      "The induced field scales with the time derivative of flux."
+    ],
+    [
+      "Which evidence most directly supports a proposed biological magnetic mechanism?",
+      3,
+      [
+        "A large count of uncontrolled observations",
+        "An appealing molecular picture",
+        "A correlation without field characterization",
+        "Controlled measurements testing a quantitative, discriminating prediction"
+      ],
+      "Controls and competing predictions help connect a measured response to a mechanism."
+    ]
+  ],
+  "guidance": [
+    "Allocate 3 marks to each form of electronic magnetism and 6 to the distinction between water's induced electronic response and the proton nuclear moments.",
+    "Identify two α and two β chains, each with a heme site. Explain the oxygen-dependent susceptibility and hemodynamic pathway to contrast. The example gives 0.42 × 0.35 × 3.4 = 0.500 ppm SI relative to fully oxygenated blood.",
+    "Use V = πd³/6 and multiply by the given Mₛ and 20 crystals. The moment is approximately 3.22 × 10⁻¹⁶ A·m², mB about 1.61 × 10⁻²⁰ J, and mB/kBT about 3.91. Connect the result to orientation and distinguish torque from propulsion.",
+    "Describe the creation of two correlated unpaired electrons, singlet–triplet mixing, and distinct reaction channels. Separate verified structural or chemical evidence from hypotheses about signaling. A weak field can alter nonequilibrium spin dynamics without supplying the reaction energy.",
+    "Distinguish v × B in blood, force on endogenous ionic currents in the vestibular hypothesis, and induced E from a time-varying magnetic field in TMS. The ideal example gives 0.4 × 2 × 0.015 V = 12 mV.",
+    "Require independent magnetic-field and temperature measurements, verified expression and localization, blinded controls and a perturbation specific to the proposed coupling. Estimate moment, force or torque and compare it with relevant thermal and channel-gating scales.",
+    "Tabulate the biological role and the relevant electronic or mineral contribution. Ferritin's iron-storage mineral, deoxyheme's paramagnetism and magnetite's ferrimagnetic ordering address different physical scales.",
+    "Use tanh(μₚB/kBT). At 310 K the values are about 4.94, 9.89 and 23.07 ppm at 1.5, 3 and 7 T respectively.",
+    "For hematocrit 0.45, the three relative susceptibility increases are 0.0306, 0.3825 and 0.765 ppm SI.",
+    "At fixed magnetization and spherical shape, the moments are approximately 6.79 × 10⁻¹⁸, 2.29 × 10⁻¹⁷ and 5.43 × 10⁻¹⁷ A·m². Sizes of 30:45:60 nm give moment ratios of 1:3.375:8 under the assumed model.",
+    "Maximum torque is mB = 2.0 × 10⁻²⁰ N·m. The energy scale is 2.0 × 10⁻²⁰ J, or approximately 4.86 kBT at 298 K.",
+    "The frequency and lifetime product is dimensionless in MHz·µs. The singlet yields are approximately 99.2%, 69.4% and 51.2% using 0.1, 1 and 5 µs.",
+    "Use 0.6 × 3 × 0.025 × |sin θ| V. The ideal voltages are 0, 22.5 and 45 mV.",
+    "Compare heme coordination, the ferritin cage and cryo-EM map, and the FAD site. Record the entry, method, resolution and limits of each structure, with a distinct observation for each of the four entries.",
+    "For a 4 × 10⁻¹⁶ A·m² dipole at 298 K, ξ is approximately 2.43, 4.86 and 6.32. Larger ξ concentrates the distribution around the field. Swimming depends on active propulsion, drag, biological regulation and time-varying motion.",
+    "For each mechanism, state the biological component, physical coupling, evidence, and main uncertainty. Distinguish structural observations, in vitro reactions, organismal responses and any causal interpretation."
+  ],
+  "cases": [
+    [
+      "A rotating bacterium follows a reversed uniform magnetic field",
+      0,
+      [
+        "Magnetic torque on an intracellular magnetic moment",
+        "Direct proton NMR excitation",
+        "Heating by optical absorption"
+      ],
+      "The field changes the preferred orientation of a magnetic dipole. Propulsion explains ongoing swimming."
+    ],
+    [
+      "Blood susceptibility changes as oxygen saturation falls",
+      1,
+      [
+        "Faraday induction in a stationary loop",
+        "An increased paramagnetic deoxyhemoglobin contribution",
+        "An increase in nuclear spin count"
+      ],
+      "Match samples by hematocrit and other conditions to isolate the oxygenation contribution."
+    ],
+    [
+      "Voltage changes with blood-flow direction in a static field",
+      2,
+      [
+        "Ferrimagnetic ordering of the whole vessel",
+        "Direct optical excitation",
+        "Motional charge separation in an ionic fluid"
+      ],
+      "The v × B term changes sign when the flow reverses."
+    ],
+    [
+      "Changing the frequency changes the electric field in a stationary ideal loop",
+      0,
+      [
+        "Faraday induction",
+        "A torque on a fixed spin",
+        "A change in hematocrit"
+      ],
+      "The flux time derivative depends on frequency."
+    ],
+    [
+      "Controlled spectroscopy detects different products from spin-correlated radicals",
+      1,
+      [
+        "A macroscopic permanent magnet within the sample",
+        "Spin-dependent reaction pathways",
+        "A change in mast-cell temperature alone"
+      ],
+      "A spin-chemical response may arise through kinetics even when the direct energy is small."
+    ],
+    [
+      "A cellular response tracks heating in both sham and field-exposed samples",
+      2,
+      [
+        "The data establish a static-field compass",
+        "The cells exhibit ferrimagnetic ordering",
+        "Temperature is a competing explanation that needs a matched control"
+      ],
+      "Test magnetic and thermal contributions independently."
+    ]
+  ]
+}

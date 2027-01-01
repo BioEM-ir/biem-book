@@ -1,0 +1,27 @@
+.magnetic-slider-value { color: var(--heading); font-variant-numeric: tabular-nums; }
+.mag-step p { margin-block: .4rem; }
+.mag-highlight { fill: var(--soft); stroke: var(--plot-brick); stroke-width: 3; }
+.mag-site { fill: var(--plot-ochre); stroke: var(--surface); stroke-width: 1.5; }
+.mag-selected { fill: var(--plot-ink); stroke: var(--surface); stroke-width: 2; }
+.membrane-graphic .mag-series-1 { stroke: var(--plot-brick); stroke-dasharray: 6 4; }
+.membrane-graphic .mag-series-2 { stroke: var(--plot-ochre); stroke-dasharray: 3 3; }
+.membrane-graphic .mag-series-3 { stroke: var(--plot-ink); stroke-dasharray: 11 4 2 4; }
+.mag-legend { display: flex; flex-wrap: wrap; gap: .55rem 1rem; font: .85rem var(--sans); }
+.mag-legend span::before { content: ""; display: inline-block; vertical-align: middle; width: 1.5rem; margin-inline-end: .4rem; border-top: 3px solid var(--plot-blue); }
+.mag-legend .mag-legend-1::before { border-top: 3px dashed var(--plot-brick); }
+.mag-legend .mag-legend-2::before { border-top: 3px dotted var(--plot-ochre); }
+.mag-legend .mag-legend-3::before, .mag-legend .mag-legend-4::before { border-top: 3px dashed var(--plot-ink); }
+.mag-legend .mag-legend-4::before { width: .5rem; border-radius: 50%; border-width: 5px; }
+.mag-structure, [data-mag-structure]:empty { aspect-ratio: 960 / 555; }
+.mag-ligand::before { content: ""; inline-size: .6rem; block-size: .6rem; border-radius: 50%; background: var(--ligand-color); }
+.magnetic-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--surface); }
+.magnetic-lesson [data-mag-homework] { font: .9rem var(--sans); margin-block: .6rem 1.15rem; }
+.magnetic-diagram {
+  display: flex; flex-wrap: wrap; gap: .55rem; padding: .8rem; margin: 0; list-style: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: .45rem;
+}
+.magnetic-diagram li {
+  flex: 1 1 8rem; display: grid; place-items: center; padding: .65rem; text-align: center;
+  border: 1px solid var(--accent); border-radius: .35rem; color: var(--heading); font: 600 .85rem/1.5 var(--sans);
+}
+.magnetic-lesson .linked-figure figcaption p { margin: .2rem 0 0; flex-basis: 100%; }

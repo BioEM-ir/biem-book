@@ -18,6 +18,7 @@ from markupsafe import Markup
 from locale_fa import FA
 from organs_lesson import ORGANS_ROUTE, install_organs_lesson
 from membranes_lesson import MEMBRANES_ROUTE, install_membranes_lesson
+from magnetic_lesson import MAGNETIC_ROUTE, install_magnetic_lesson
 from mitochondria_lesson import MITOCHONDRIA_ROUTE, install_mitochondria_lesson
 from published_lesson import (
     INTERACTIVE_LESSON_ROUTES, ROUTE as IMPORTED_LESSON_ROUTE, install_lesson, install_wave_lesson,
@@ -316,7 +317,8 @@ def build_shell(base, repository):
             if route == ORGANS_ROUTE and page["status"] == "published":
                 styles, prose = install_organs_lesson(page, ROOT, static, url)
             bilingual_importers = {MEMBRANES_ROUTE: install_membranes_lesson,
-                                   MITOCHONDRIA_ROUTE: install_mitochondria_lesson}
+                                   MITOCHONDRIA_ROUTE: install_mitochondria_lesson,
+                                   MAGNETIC_ROUTE: install_magnetic_lesson}
             if route in bilingual_importers and page["status"] == "published":
                 english = None
                 if lang == "fa":

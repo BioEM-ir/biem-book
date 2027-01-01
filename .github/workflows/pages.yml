@@ -48,6 +48,7 @@ jobs:
       - run: python tests/mitochondria_lesson.py --base-url "$BASE_URL"
       - run: python tests/membranes_lesson.py --base-url "$BASE_URL"
       - run: python tests/organs_lesson.py --base-url "$BASE_URL"
+      - run: python tests/magnetic_lesson.py --base-url "$BASE_URL"
       - uses: actions/upload-pages-artifact@v4
         if: github.repository == 'BioEM-ir/biem-book' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
