@@ -211,6 +211,10 @@ def extract_article(page, base, url, route_set, templates):
         fragment.append(item.extract())
     for item in fragment.select(".myst-backmatter-parts:empty, .myst-article-footer:empty"):
         item.decompose()
+    # MyST's link icons depend on styles from its own shell. The book uses
+    # plain text links for source citations and renders lesson media separately.
+    for icon in fragment.select('a > svg.link-icon[aria-hidden="true"]'):
+        icon.decompose()
 
     if page["kind"] == "demo":
         for anchor, name in (("try-the-model", "wave"), ("check-your-understanding", "assessment")):

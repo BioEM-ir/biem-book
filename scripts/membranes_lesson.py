@@ -21,6 +21,71 @@ def make_node(soup, tag, content=None, **attrs):
     return result
 
 
+def embed_structures(soup, reader, entries, lang):
+    """Keep the PDB evidence beside the corresponding discussion."""
+    for entry in entries:
+        pdb = entry["id"]
+        launch = reader.select_one(f'a[href^="https://www.rcsb.org/3d-view/{pdb}"]')
+        if launch is None:
+            raise ValueError(f"Missing structure placement for {pdb}")
+        paragraph = launch.find_parent("p")
+        model = make_node(soup, "figure", lang=lang, dir="rtl" if lang == "fa" else "ltr",
+                          **{"class": "membrane-embedded-structure"})
+        model.append(make_node(soup, "div", **{"data-membrane-structure": pdb}))
+        caption = make_node(soup, "figcaption")
+        title = entry["fa"] if lang == "fa" else entry["label"]
+        caption.append(make_node(soup, "strong", f"{title} · {pdb}"))
+        caption.append(make_node(soup, "span", (
+            "برای چرخاندن مدل، آن را بکشید یا از لغزنده‌ها استفاده کنید. مختصات کربن آلفا از آرشیو PDB (CC0) است."
+            if lang == "fa" else
+            "Drag to rotate, or use the angle sliders. Deposited carbon-alpha coordinates from the PDB archive (CC0)."
+        )))
+        caption.append(make_node(soup, "a", "رکورد ساختار در RCSB" if lang == "fa" else "RCSB structure record",
+                                 href=f"https://www.rcsb.org/structure/{pdb}"))
+        model.append(caption)
+        if paragraph.find("a", href=re.compile(r"https://www\.rcsb\.org/structure/")):
+            paragraph.replace_with(model)
+        else:
+            launch.replace_with(launch.get_text(strip=True))
+            paragraph.insert_after(model)
+
+
+def embed_simulations(soup, reader, lang):
+    simulations = (
+        ("membrane-transport", "Membrane Transport", "انتقال از غشا", "en", 2,
+         "https://media.hhmi.org/biointeractive/simulations/membrane-transport.html"),
+        ("neuron", "Neuron", "نورون", lang, 14,
+         "https://phet.colorado.edu/sims/html/neuron/"),
+    )
+    fa = lang == "fa"
+    for slug, en_title, fa_title, simulation_lang, lab, original in simulations:
+        launch = reader.select_one(f'a[href^="{original}"]')
+        if launch is None:
+            raise ValueError(f"Missing simulation placement for {slug}")
+        source = f"https://phet.colorado.edu/sims/html/{slug}/latest/{slug}_{simulation_lang}.html"
+        title = fa_title if fa else en_title
+        figure = make_node(soup, "figure", lang=lang, dir="rtl" if fa else "ltr",
+                           **{"class": "membrane-simulation", "data-membrane-simulation": slug})
+        screen = make_node(soup, "div", **{"class": "membrane-simulation-screen"})
+        screen.append(make_node(soup, "iframe", src=source, title=title, lang=simulation_lang,
+                                width="800", height="600", loading="lazy", allowfullscreen="",
+                                referrerpolicy="no-referrer"))
+        caption = make_node(soup, "figcaption")
+        caption.append(make_node(soup, "strong", title))
+        credit = make_node(soup, "span", lang="en", dir="ltr", **{"class": "membrane-simulation-credit"})
+        credit.append("Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under CC BY-NC 4.0 (")
+        credit.append(make_node(soup, "a", "https://phet.colorado.edu", href="https://phet.colorado.edu/"))
+        credit.append(").")
+        caption.append(credit)
+        if slug == "membrane-transport":
+            caption.append(make_node(soup, "a", "راهنمای فعالیت HHMI BioInteractive" if fa else "HHMI BioInteractive activity guide",
+                                     href="https://www.biointeractive.org/classroom-resources/membrane-transport"))
+        caption.append(make_node(soup, "a", (f"برای استفادهٔ آفلاین، آزمایشگاه {lab}" if fa else f"Offline alternative in Lab {lab}"),
+                                 href=f"#virtual-lab-{lab}"))
+        figure.extend([screen, caption])
+        launch.find_parent("p").replace_with(figure)
+
+
 def install_membranes_lesson(page, root, static, url, english_article=None):
     lang = page["lang"]
     fa = lang == "fa"
@@ -42,6 +107,9 @@ def install_membranes_lesson(page, root, static, url, english_article=None):
     guidance = json.loads(read("guidance.json"))
     data["milestones"] = states["milestones"]
     data["structures"] = json.loads(read("structures.json"))
+    captions = {line: [row["caption"], row["caption"]] for line, row in previews.items()}
+    for line, caption in data.get("imageLabelsFa", {}).items():
+        captions[line][1] = caption
     assert len(data["milestones"]) == len(data["milestonesFa"]) == 48
     assert len(data["questions"]) == 20
     assert len(data["labLabels"]) == 19
@@ -104,10 +172,24 @@ def install_membranes_lesson(page, root, static, url, english_article=None):
         if key.startswith("bioem24-preview-"):
             line = key.removeprefix("bioem24-preview-")
             attribute = previews[line]
-            figure = make_node(soup, "details", **{"data-image-line": line, "class": "source-reference"})
-            figure.append(make_node(soup, "summary", attribute["title"]))
-            figure.append(make_node(soup, "a", local("Open supplied preview", "باز کردن پیش‌نمایش"),
+            title = captions[line][int(fa)]
+            figure = make_node(soup, "figure", **{"data-image-line": line, "class": "linked-figure",
+                                                 "id": f"picture-{line}"})
+            opener = make_node(soup, "a", href=attribute["source"], target="_blank", rel="noopener noreferrer",
+                               **{"class": "preview-button", "data-image-trigger": ""})
+            image = make_node(soup, "img", src=attribute["source"], alt=title, decoding="async",
+                              loading="lazy" if found else "eager", referrerpolicy="no-referrer")
+            if not found:
+                image["fetchpriority"] = "high"
+            opener.append(image)
+            credit = make_node(soup, "details", **{"class": "source-reference"})
+            credit.append(make_node(soup, "summary", local("Source", "منبع")))
+            credit.append(make_node(soup, "strong", attribute["title"]))
+            credit.append(make_node(soup, "a", local("Original image", "تصویر اصلی"),
                                     href=attribute["source"], target="_blank", rel="noopener noreferrer"))
+            caption = make_node(soup, "figcaption")
+            caption.extend([make_node(soup, "span", title, **{"class": "preview-title"}), credit])
+            figure.extend([opener, caption])
             node.replace_with(figure)
             if fa and len(found) < 3:
                 # Surface the original cover previews before the Persian guide.
@@ -179,6 +261,17 @@ def install_membranes_lesson(page, root, static, url, english_article=None):
     assert {str(i) for i in range(1, 20)} <= set(widgets)
     assert len(lab_ids) == len(reader.select('[id^="virtual-lab-"]'))
 
+    embed_structures(soup, reader, data["structures"], lang)
+    embed_simulations(soup, reader, lang)
+    for favicon in reader.select('p > a[href^="https://www.google.com/s2/favicons?"]'):
+        paragraph = favicon.parent
+        if paragraph.get_text(strip=True) == favicon.get_text(strip=True):
+            marker = paragraph.find_next_sibling()
+            if marker and marker.name == "p" and re.fullmatch(
+                    r"(?:OpenStax|[a-z0-9.-]+\.[a-z]{2,})(?:\+\d+)?", marker.get_text(strip=True)):
+                marker.decompose()
+            paragraph.decompose()
+
     for anchor in reader.select("a[href]"):
         if anchor["href"].startswith("https://"):
             anchor.attrs.update(target="_blank", rel="noopener noreferrer")
@@ -191,10 +284,6 @@ def install_membranes_lesson(page, root, static, url, english_article=None):
     payload = make_node(soup, "script", type="application/json", id="membrane-data")
     payload.string = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
     reader.append(payload)
-    captions = {line: [row["caption"], row["caption"]] for line, row in previews.items()}
-    for line, caption in data.get("imageLabelsFa", {}).items():
-        captions[line][1] = caption
-
     css_paths = [static / name for name in ("katex/katex.min.css", "site.css", "molecular-lesson.css", "membranes-lesson.css")]
     styles = "\n".join(_inline_styles(path) for path in css_paths)
     module = read("lesson.mjs")

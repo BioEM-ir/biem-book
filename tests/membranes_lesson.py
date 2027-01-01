@@ -4,7 +4,9 @@ from pathlib import Path
 import sys
 from threading import Thread
 from urllib.parse import urlsplit
+from urllib.request import url2pathname
 
+from bs4 import BeautifulSoup
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -18,6 +20,10 @@ def exercise(page, address, lang, online):
     page.on("pageerror", lambda error: failures.append(str(error)))
     response = page.goto(address, wait_until="domcontentloaded")
     assert response is None or response.ok
+    html = response.text() if online else Path(url2pathname(urlsplit(address).path)).read_text(encoding="utf-8")
+    document = BeautifulSoup(html, "html.parser")
+    assert len(document.select(".membrane-lesson figure.linked-figure img[src]")) == 64
+    assert not document.select(".membrane-lesson svg.link-icon")
     root = page.locator(".membrane-lesson")
     expect(root.locator(".membrane-activity")).to_have_count(22)
     expect(root.locator("[data-image-line]")).to_have_count(64)
@@ -26,6 +32,18 @@ def exercise(page, address, lang, online):
     expect(root.locator("[id^='membrane-s']")).to_have_count(15)
     expect(root.locator("[data-homework] input")).to_have_count(10)
     expect(root.locator(".membrane-guidance")).to_have_count(16)
+    expect(root.locator('[data-membrane-structure]')).to_have_count(5)
+    expect(root.locator('[data-membrane-simulation] iframe')).to_have_count(2)
+    neuron = root.locator('[data-membrane-simulation="neuron"] iframe')
+    expect(neuron).to_have_attribute("src", f"https://phet.colorado.edu/sims/html/neuron/latest/neuron_{lang}.html")
+
+    model = root.locator('[data-membrane-structure="1BL8"]')
+    model.scroll_into_view_if_needed()
+    segment = model.locator(".backbone").first
+    expect(segment).to_be_attached()
+    start = segment.get_attribute("x1")
+    model.locator('input[type="range"]').first.press("ArrowRight")
+    assert segment.get_attribute("x1") != start
 
     # Check that every lab mounted actual controls or a plotted response.
     for i in range(1, 20):

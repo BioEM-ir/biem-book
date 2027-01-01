@@ -95,6 +95,14 @@ import {E_CHARGE, IONS, nernst, inwardEnergy, ghk, sphereCharge, steadyCircuit, 
   const timeMs = t("Time (ms)", "زمان (ms)");
   const conductance = t("Conductance", "رسانایی");
   const channelOpen = t("Channel is open", "کانال باز است");
+  if (document.fullscreenEnabled) {
+    for (const simulation of root.querySelectorAll("[data-membrane-simulation]")) {
+      const screen = simulation.querySelector(".membrane-simulation-screen");
+      button(simulation.querySelector("figcaption"), t("Full screen", "تمام‌صفحه"), () =>
+        screen.requestFullscreen().catch(() => {}));
+    }
+  }
+
   function svg(parent, name, height = 220) {
     const node = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     node.setAttribute("viewBox", "0 0 640 " + height);
@@ -489,24 +497,14 @@ import {E_CHARGE, IONS, nernst, inwardEnergy, ghk, sphereCharge, steadyCircuit, 
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  {
-    const host = lab(19), tools = group(host);
-    const field = select(tools, t("Experimental structure", "ساختار تجربی"), data.structures.map((entry, i) => [i,
-      (fa ? entry.fa : entry.label) + " · " + entry.id]), update);
-    const board = svg(host, t("Deposited carbon-alpha backbone", "ردّ اتم‌های آلفای کربن"), 370);
-    const info = note(host), links = actions(host);
+
+  function structureViewer(host, tools) {
+    const description = t("Deposited carbon-alpha backbone", "ردّ اتم‌های آلفای کربن");
+    const board = svg(host, description, 370);
     const azimuth = slider(tools, t("Azimuth", "زاویهٔ افقی"), 25, -180, 180, 1, "°", draw);
     const elevation = slider(tools, t("Elevation", "زاویهٔ عمودی"), 20, -90, 90, 1, "°", draw);
     const zoom = slider(tools, t("Zoom", "بزرگ‌نمایی"), 100, 50, 230, 1, "%", draw);
-    const notes = el("textarea");
-    notes.rows = 4;
-    row(host, t("Observations and BioEM interpretation", "مشاهدات و تفسیر زیست‌الکترومغناطیسی"), notes);
-    const output = results(host, [t("Structures with observations", "ساختارهای بررسی‌شده")]);
-    const observations = readSaved("structures", {});
     let trace, center, span;
-    notes.addEventListener("input", () => { observations[trace.id] = notes.value; save("structures", observations); updateCount(); });
-    button(actions(host), t("Export molecular laboratory notes", "دریافت یادداشت‌های آزمایشگاه"), () =>
-      download("lesson-2-4-structure-notes.json", observations));
     let drag;
     board.classList.add("rotatable");
     board.addEventListener("pointerdown", event => {
@@ -521,14 +519,80 @@ import {E_CHARGE, IONS, nernst, inwardEnergy, ghk, sphereCharge, steadyCircuit, 
       draw();
     });
     board.addEventListener("lostpointercapture", () => { drag = undefined; });
+
+    function draw() {
+      const s = 157 * zoom.value / 100 / span;
+      const a = azimuth.value * Math.PI / 180, p = elevation.value * Math.PI / 180;
+      const cosA = Math.cos(a), sinA = Math.sin(a), cosP = Math.cos(p), sinP = Math.sin(p);
+      const segments = [];
+      Object.values(trace.chains).forEach((chain, i) => {
+        let last, projected;
+        for (const coord of chain) {
+          const [x, y, z] = coord.map((value, axis) => value - center[axis]);
+          const u = x * cosA + z * sinA, w = z * cosA - x * sinA;
+          const next = [320 + s * u, 185 - s * (y * cosP - w * sinP), y * sinP + w * cosP];
+          if (last && Math.hypot(...coord.map((value, j) => value - last[j])) < 5) {
+            segments.push({start: projected, end: next, cls: "backbone chain-" + (i % 6)});
+          }
+          last = coord;
+          projected = next;
+        }
+      });
+      segments.sort((a, b) => a.start[2] - b.start[2]);
+      board.innerHTML = segments.map(({start, end, cls}) => line(...start.slice(0, 2), ...end.slice(0, 2), cls)).join("");
+    }
+
+    return entry => {
+      trace = entry;
+      const xyz = Object.values(trace.chains).flat();
+      center = [0, 1, 2].map(i => xyz.reduce((sum, coord) => sum + coord[i], 0) / xyz.length);
+      span = Math.max(...xyz.map(coord => Math.hypot(...coord.map((x, i) => x - center[i]))));
+      board.setAttribute("aria-label", description + " · " + trace.id);
+      draw();
+    };
+  }
+
+  // Mount the in-text 3D views as readers approach them. The coordinates and
+  // controls are part of the lesson, including in the downloadable edition.
+  const inlineStructures = root.querySelectorAll("[data-membrane-structure]");
+  function mountStructure(host) {
+    const entry = data.structures.find(model => model.id === host.dataset.membraneStructure);
+    structureViewer(host, group(host))(entry);
+  }
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) {
+          observer.unobserve(target);
+          mountStructure(target);
+        }
+      }
+    }, {rootMargin: "240px"});
+    inlineStructures.forEach(host => observer.observe(host));
+  } else {
+    inlineStructures.forEach(mountStructure);
+  }
+
+  {
+    const host = lab(19), tools = group(host);
+    const field = select(tools, t("Experimental structure", "ساختار تجربی"), data.structures.map((entry, i) => [i,
+      (fa ? entry.fa : entry.label) + " · " + entry.id]), update);
+    const display = structureViewer(host, tools);
+    const info = note(host), links = actions(host);
+    const notes = el("textarea");
+    notes.rows = 4;
+    row(host, t("Observations and BioEM interpretation", "مشاهدات و تفسیر زیست‌الکترومغناطیسی"), notes);
+    const output = results(host, [t("Structures with observations", "ساختارهای بررسی‌شده")]);
+    const observations = readSaved("structures", {});
+    let trace;
+    notes.addEventListener("input", () => { observations[trace.id] = notes.value; save("structures", observations); updateCount(); });
+    button(actions(host), t("Export molecular laboratory notes", "دریافت یادداشت‌های آزمایشگاه"), () =>
+      download("lesson-2-4-structure-notes.json", observations));
     function updateCount() {
       output(number(Object.values(observations).filter(text => text.trim()).length) + " / 5");
     }
     function update() {
       trace = data.structures[field.value];
-      const xyz = Object.values(trace.chains).flat();
-      center = [0, 1, 2].map(i => xyz.reduce((sum, coord) => sum + coord[i], 0) / xyz.length);
-      span = Math.max(...xyz.map(coord => Math.hypot(...coord.map((x, i) => x - center[i]))));
       notes.value = observations[trace.id] ?? "";
       info.textContent = [trace.id, trace.method, trace.resolution, trace.organism, fa ? trace.taskFa : trace.task].filter(Boolean).join(" · ");
       links.replaceChildren();
@@ -539,27 +603,7 @@ import {E_CHARGE, IONS, nernst, inwardEnergy, ghk, sphereCharge, steadyCircuit, 
         links.append(a);
       }
       updateCount();
-      draw();
-    }
-    function draw() {
-      const s = 157 * zoom.value / 100 / span;
-      const a = azimuth.value * Math.PI / 180, p = elevation.value * Math.PI / 180;
-      const segments = [];
-      Object.values(trace.chains).forEach((chain, i) => {
-        let last, projected;
-        for (const coord of chain) {
-          const [x, y, z] = coord.map((value, axis) => value - center[axis]);
-          const u = x * Math.cos(a) + z * Math.sin(a), w = z * Math.cos(a) - x * Math.sin(a);
-          const next = [320 + s * u, 185 - s * (y * Math.cos(p) - w * Math.sin(p)), y * Math.sin(p) + w * Math.cos(p)];
-          if (last && Math.hypot(...coord.map((value, j) => value - last[j])) < 5) {
-            segments.push({start: projected, end: next, cls: "backbone chain-" + (i % 6)});
-          }
-          last = coord;
-          projected = next;
-        }
-      });
-      segments.sort((a, b) => a.start[2] - b.start[2]);
-      board.innerHTML = segments.map(({start, end, cls}) => line(...start.slice(0, 2), ...end.slice(0, 2), cls)).join("");
+      display(trace);
     }
     update();
     note(host, t("Drag the structure or use the angle sliders. Deposited Cα coordinates from the PDB archive (CC0). Gaps mark unresolved or discontinuous portions.",

@@ -7,8 +7,8 @@ function molecularGallery(captions, root) {
   const onlineEdition = !!root.querySelector("#download-lesson");
   const media = [...root.querySelectorAll("[data-image-line]")].map((node, index) => {
     const line = node.dataset.imageLine;
-    const link = node.querySelector('a[href^="https://images.openai.com/static-rsc-4/"]');
-    const local = node.querySelector("img");
+    const link = node.querySelector('a[href^="https://images.openai.com/static-rsc-4/"]:not([data-image-trigger])');
+    const local = node.matches(".linked-figure") ? null : node.querySelector("img");
     return {node, index, line, link, local, title: captions[line][Number(fa)]};
   });
   const create = (tag, cls, text) => {
@@ -221,6 +221,24 @@ function molecularGallery(captions, root) {
   // Linked previews keep their original URLs. Never fetch them automatically from the offline book.
   const sourceText = t("Source", "منبع");
   const openText = t("Enlarge", "بزرگ‌نمایی");
+  function enhanceEmbeddedPreview(item) {
+    const opener = item.node.querySelector("[data-image-trigger]");
+    const image = opener.querySelector("img");
+    const trigger = button("", () => show(item.index, true), "preview-button");
+    trigger.setAttribute("aria-label", openText + " · " + item.title);
+    opener.replaceWith(trigger);
+    trigger.append(image);
+    item.trigger = trigger;
+    function showUnavailable() {
+      trigger.classList.add("missing");
+      const retry = t("Retry image", "تلاش دوباره برای تصویر");
+      trigger.textContent = retry;
+      trigger.setAttribute("aria-label", retry + " · " + item.title);
+    }
+    image.addEventListener("error", showUnavailable, {once: true});
+    if (image.complete && !image.naturalWidth) showUnavailable();
+  }
+
   function addPreview(item) {
     const details = item.node;
     const figure = create("figure", "linked-figure");
@@ -263,9 +281,11 @@ function molecularGallery(captions, root) {
     const figure = item.node;
     const {index, local, title} = item;
     picker.add(new Option(number(index + 1) + " · " + title, String(index)));
-    item.sourceTitle = figure.querySelector("summary")?.textContent.trim() || title;
+    const sourceLabel = figure.querySelector(".source-reference strong") ?? figure.querySelector("summary");
+    item.sourceTitle = sourceLabel?.textContent.trim() || title;
     if (item.sourceTitle.includes("reCAPTCHA")) item.sourceTitle = t("Source unidentified", "منبع نامشخص");
-    if (figure.matches("details")) addPreview(item);
+    if (figure.matches(".linked-figure")) enhanceEmbeddedPreview(item);
+    else if (figure.matches("details")) addPreview(item);
     else {
       const caption = figure.querySelector("figcaption");
       item.attribution = caption.textContent.split(item.link.textContent)[0].trim();
