@@ -7,11 +7,12 @@ import {E_CHARGE, IONS, nernst, inwardEnergy, ghk, sphereCharge, steadyCircuit, 
   const fa = document.documentElement.lang === "fa";
   const t = (en, persian) => fa ? persian : en;
   const data = JSON.parse(root.querySelector("#membrane-data").textContent);
+  const display = value => data.ui?.[String(value).trim()] ?? value;
   const number = (value, places = 2) => value.toLocaleString(fa ? "fa-IR" : "en", {maximumFractionDigits: places});
   const fixed = (value, places = 2) => value.toFixed(places).replace("-", "−");
   function el(tag, text, cls) {
     const node = document.createElement(tag);
-    if (text !== undefined) node.textContent = text;
+    if (text !== undefined) node.textContent = display(text);
     if (cls) node.className = cls;
     return node;
   }
@@ -35,7 +36,7 @@ import {E_CHARGE, IONS, nernst, inwardEnergy, ghk, sphereCharge, steadyCircuit, 
   }
   function select(parent, name, options, update) {
     const field = el("select");
-    options.forEach(([value, label]) => field.add(new Option(label, value)));
+    options.forEach(([value, label]) => field.add(new Option(display(label), value)));
     row(parent, name, field);
     field.addEventListener("change", update);
     return field;
@@ -76,7 +77,7 @@ import {E_CHARGE, IONS, nernst, inwardEnergy, ghk, sphereCharge, steadyCircuit, 
       group(bar, "membrane-result").append(el("span", label), field);
       return field;
     });
-    return (...values) => fields.forEach((field, i) => { field.textContent = values[i] ?? "—"; });
+    return (...values) => fields.forEach((field, i) => { field.textContent = display(values[i] ?? "—"); });
   }
   const lab = (index) => root.querySelector('[data-membrane-lab="' + index + '"]');
   const actions = (host) => group(host, "membrane-actions");

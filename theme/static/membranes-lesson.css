@@ -1,4 +1,5 @@
 .membrane-lesson, .membrane-lesson article { min-width: 0; }
+.membrane-lesson article[dir="rtl"] .table-scroll { position: relative; }
 .membrane-lesson .membrane-intro { margin-block: .75rem 1rem; }
 .membrane-lesson .preview-row { grid-auto-flow: row; grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr)); }
 .membrane-lesson .preview-cover { grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); }

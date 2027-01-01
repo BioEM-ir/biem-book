@@ -181,8 +181,8 @@ function mountStudy({root,data,t,lab,add,group,actions,note,button,select,result
     const menu=actions(host);
     const navigation=questions.map((_,i)=>button(menu,String(i+1),()=>{index=i;render();}));
     const view=add(host,"fieldset",undefined,"membrane-question");
-    view.lang="en";
-    view.dir="ltr";
+    view.lang=t("en","fa");
+    view.dir=t("ltr","rtl");
     const tools=actions(host);
     const previous=button(tools,t("Previous","قبلی"),()=>{index--;render();});
     const next=button(tools,t("Next","بعدی"),()=>{index++;render();});

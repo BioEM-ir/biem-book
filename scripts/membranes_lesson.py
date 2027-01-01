@@ -7,6 +7,7 @@ import shutil
 from bs4 import BeautifulSoup
 from markupsafe import Markup
 
+from persian_reading import load_persian_catalog, localize_reader, translated
 from published_lesson import WAVE_ASSET_TOKEN, _inline_styles, _offline_wave
 
 
@@ -107,7 +108,8 @@ def install_membranes_lesson(page, root, static, url, english_article=None):
     guidance = json.loads(read("guidance.json"))
     data["milestones"] = states["milestones"]
     data["structures"] = json.loads(read("structures.json"))
-    captions = {line: [row["caption"], row["caption"]] for line, row in previews.items()}
+    catalog = load_persian_catalog(source)
+    captions = {line: [row["caption"], translated(row["caption"], catalog)] for line, row in previews.items()}
     for line, caption in data.get("imageLabelsFa", {}).items():
         captions[line][1] = caption
     assert len(data["milestones"]) == len(data["milestonesFa"]) == 48
@@ -119,8 +121,7 @@ def install_membranes_lesson(page, root, static, url, english_article=None):
     reader["dir"] = local("ltr", "rtl")
     reader.append(BeautifulSoup(str(page["html"]), "html.parser"))
     if fa:
-        # Keep a single authoritative MyST source for the full reading. The
-        # Persian page adds a roadmap and uses Persian controls and feedback.
+        # Keep the MyST structure shared and localize the assembled Persian reading.
         guide_anchors = {}
         for heading in reader.find_all(["h2", "h3"], id=True):
             anchor = heading["id"]
@@ -281,6 +282,9 @@ def install_membranes_lesson(page, root, static, url, english_article=None):
             label = first.get_text(strip=True)
             first.clear()
             first.append(make_node(soup, "a", label, href="#membrane-s" + match[1]))
+    if fa:
+        localize_reader(soup, reader, page, catalog)
+        data["ui"] = json.loads(read("ui-fa.json"))
     payload = make_node(soup, "script", type="application/json", id="membrane-data")
     payload.string = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
     reader.append(payload)

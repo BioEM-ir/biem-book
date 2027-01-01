@@ -3,6 +3,7 @@ import {protonDrive, atpAccounting, steadyGradient, oxygenAccounting, fluorescen
 (() => {
   const root = document.querySelector(".mitochondria-lesson");
   const data = JSON.parse(root.querySelector("#mitochondria-data").textContent);
+  const display = value => data.ui?.[String(value).trim()] ?? value;
   const fa = document.documentElement.lang === "fa";
   const t = (en, persian) => fa ? persian : en;
   const lab = id => root.querySelector('[data-mito-lab="' + id + '"]');
@@ -27,7 +28,7 @@ import {protonDrive, atpAccounting, steadyGradient, oxygenAccounting, fluorescen
   const fmt = (n, decimals = 1) => n.toFixed(decimals).replace("-", "−");
   function add(host, tag, content, cls) {
     const node = document.createElement(tag);
-    if (content !== undefined) node.textContent = content;
+    if (content !== undefined) node.textContent = display(content);
     if (cls) node.className = cls;
     host.append(node);
     return node;
@@ -44,7 +45,7 @@ import {protonDrive, atpAccounting, steadyGradient, oxygenAccounting, fluorescen
   function select(host, label, options, change) {
     const wrap = add(host, "label", label, "membrane-input");
     const input = add(wrap, "select");
-    options.forEach((value, i) => input.add(new Option(value, i)));
+    options.forEach((value, i) => input.add(new Option(display(value), i)));
     input.addEventListener("change", change);
     return input;
   }
@@ -81,18 +82,18 @@ import {protonDrive, atpAccounting, steadyGradient, oxygenAccounting, fluorescen
       const cell = add(grid, "div", label, "membrane-result");
       return add(cell, "output");
     });
-    return (...values) => fields.forEach((field, i) => { field.textContent = values[i]; });
+    return (...values) => fields.forEach((field, i) => { field.textContent = display(values[i]); });
   }
   function graphic(host, label, height = 220) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 640 " + height);
-    svg.setAttribute("aria-label", label);
+    svg.setAttribute("aria-label", display(label));
     svg.setAttribute("role", "img");
     svg.classList.add("membrane-graphic");
     host.append(svg);
     return svg;
   }
-  const text = (x, y, label) => '<text x="' + x + '" y="' + y + '" text-anchor="middle">' + label + '</text>';
+  const text = (x, y, label) => '<text x="' + x + '" y="' + y + '" text-anchor="middle">' + String(display(label)).replaceAll("&", "&amp;").replaceAll("<", "&lt;") + '</text>';
   const path = (d, cls = "curve") => '<path d="' + d + '" class="' + cls + '"/>';
   const circle = (x, y, r, cls = "point") => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
   const rect = (x, y, w, h, cls = "protein") => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" class="' + cls + '"/>';
@@ -125,8 +126,8 @@ import {protonDrive, atpAccounting, steadyGradient, oxygenAccounting, fluorescen
     show(at);
   }
   function describe(view, label, content) {
-    view.dir = "ltr";
-    view.lang = "en";
+    view.dir = fa ? "rtl" : "ltr";
+    view.lang = fa ? "fa" : "en";
     add(view, "strong", label);
     add(view, "p", content);
   }
@@ -565,8 +566,8 @@ import {protonDrive, atpAccounting, steadyGradient, oxygenAccounting, fluorescen
     const steps = actions(host);
     const buttons = questions.map((question, i) => button(steps, String(i + 1), () => { index = i; render(); }));
     const view = add(host, "fieldset", undefined, "membrane-question");
-    view.lang = "en";
-    view.dir = "ltr";
+    view.lang = fa ? "fa" : "en";
+    view.dir = fa ? "rtl" : "ltr";
     const controls = actions(host);
     const back = button(controls, previous, () => { index--; render(); });
     const forward = button(controls, next, () => { index++; render(); });

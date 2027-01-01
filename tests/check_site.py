@@ -10,6 +10,11 @@ from bs4 import BeautifulSoup
 
 
 PUBLIC = Path(__file__).resolve().parents[1] / "_build" / "academy"
+PERSIAN_BIOLOGY = {
+    "mitochondria": ("زندگی به‌عنوان فرایندی وابسته به انرژی", 21, 95),
+    "membranes-pumps-channels": ("معماری مولکولی غشاهای زیستی", 19, 64),
+    "magnetic-field-effects": ("منشأ زیستی خواص مغناطیسی", 18, 55),
+}
 
 
 def main(base):
@@ -53,6 +58,18 @@ def main(base):
                     checks += check_link(origin, tag[name])
         for image in page.select("img"):
             assert image.has_attr("alt") and image.get("src"), file
+        if relative.startswith("fa/chapters/biology/") and file.parent.name in PERSIAN_BIOLOGY:
+            heading, labs, images = PERSIAN_BIOLOGY[file.parent.name]
+            translated = page.select_one('.membrane-lesson article[lang="fa"][dir="rtl"]')
+            assert translated and heading in translated.get_text(" ", strip=True), file
+            assert len(page.select('.membrane-lesson [id^="virtual-lab-"]')) == labs, file
+            assert len(page.select(".membrane-lesson .linked-figure img[src]")) == images, file
+            assert not page.select(".membrane-lesson svg.link-icon"), file
+            for paragraph in translated.select("p"):
+                if not paragraph.find_parent(["figure", "details"]):
+                    prose = paragraph.get_text(" ", strip=True)
+                    english_words = re.findall(r"\b[A-Za-z]{2,}\b", prose)
+                    assert re.search(r"[\u0621-\u06d3]", prose) or len(english_words) < 8, (file, prose)
         if kind == "lesson" and state == "planned":
             counts["planned"] += 1
             pending = "محتوای آن در انتظار تأیید است" if lang == "fa" else "awaiting approved content"

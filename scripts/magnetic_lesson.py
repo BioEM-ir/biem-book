@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 from markupsafe import Markup
 
 from membranes_lesson import gallery_script, make_node
+from persian_reading import load_persian_catalog, localize_reader, translated, translated_data
 from published_lesson import WAVE_ASSET_TOKEN, _inline_styles, _offline_wave
 
 
@@ -116,7 +117,9 @@ def install_magnetic_lesson(page, root, static, url, english_article=None):
     data["milestones"] = states["milestones"]
     data["structures"] = json.loads(read("structures.json"))
     media = json.loads(read("microscopy.json"))
-    captions = {line: [row["caption"]] * 2 for line, row in previews.items() if row["display"] == "inline"}
+    catalog = load_persian_catalog(source)
+    captions = {line: [row["caption"], translated(row["caption"], catalog)]
+                for line, row in previews.items() if row["display"] == "inline"}
 
     soup = BeautifulSoup('<div class="membrane-lesson molecular-lesson magnetic-lesson"></div>', "html.parser")
     reader = soup.div
@@ -215,7 +218,9 @@ def install_magnetic_lesson(page, root, static, url, english_article=None):
                                                   "dir": local("ltr", "rtl"), "lang": lang})
                 widgets.append(key)
             if key in NOTES:
-                content.append(make_node(soup, "p", NOTES[key], **{"class": "membrane-note", "lang": "en", "dir": "ltr"}))
+                note = translated(NOTES[key], catalog) if fa else NOTES[key]
+                content.append(make_node(soup, "p", note, **{"class": "membrane-note", "lang": lang,
+                                                              "dir": local("ltr", "rtl")}))
             if key == "exam":
                 content.append(make_node(soup, "p", local(
                     "The export showed question 1. Questions 2–20 were written from the lesson.",
@@ -278,6 +283,11 @@ def install_magnetic_lesson(page, root, static, url, english_article=None):
             first.clear()
             first.append(make_node(soup, "a", label, href="#magnetic-section-" + match[1]))
 
+    if fa:
+        localize_reader(soup, reader, page, catalog)
+        for field in ("questions", "cases", "milestones"):
+            data[field] = translated_data(data[field], catalog)
+        data["ui"] = json.loads(read("ui-fa.json"))
     search = " ".join(reader.stripped_strings)
     payload = make_node(soup, "script", type="application/json", id="magnetic-data")
     payload.string = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
