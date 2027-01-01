@@ -1,0 +1,222 @@
+"""Assemble the MyST lesson, bilingual study tools and downloadable reader."""
+import csv
+import json
+import re
+import shutil
+
+from bs4 import BeautifulSoup
+from markupsafe import Markup
+
+from published_lesson import WAVE_ASSET_TOKEN, _inline_styles, _offline_wave
+
+
+MEMBRANES_ROUTE = "chapters/biology/membranes-pumps-channels/"
+NAME = "lesson-2-4"
+
+
+def make_node(soup, tag, content=None, **attrs):
+    result = soup.new_tag(tag, attrs=attrs)
+    if content is not None:
+        result.string = content
+    return result
+
+
+def install_membranes_lesson(page, root, static, url, english_article=None):
+    lang = page["lang"]
+    fa = lang == "fa"
+    source = root / "imports" / NAME
+    dest = static / NAME
+    prefix = url(f"_bioem/{NAME}/")
+    dest.mkdir(exist_ok=True)
+
+    def read(name):
+        return (source / name).read_text(encoding="utf-8")
+
+    def local(en, fa_text):
+        return fa_text if fa else en
+
+    with (source / "image-inventory.csv").open(encoding="utf-8", newline="") as file:
+        previews = {row["line"]: row for row in csv.DictReader(file)}
+    states = json.loads(read("source-states.json"))
+    data = json.loads(read("activities.json"))
+    guidance = json.loads(read("guidance.json"))
+    data["milestones"] = states["milestones"]
+    data["structures"] = json.loads(read("structures.json"))
+    assert len(data["milestones"]) == len(data["milestonesFa"]) == 48
+    assert len(data["questions"]) == 20
+    assert len(data["labLabels"]) == 19
+
+    soup = BeautifulSoup('<div class="membrane-lesson molecular-lesson" dir="ltr"></div>', "html.parser")
+    reader = soup.div
+    reader["dir"] = local("ltr", "rtl")
+    reader.append(BeautifulSoup(str(page["html"]), "html.parser"))
+    if fa:
+        # Keep a single authoritative MyST source for the full reading. The
+        # Persian page adds a roadmap and uses Persian controls and feedback.
+        guide_anchors = {}
+        for heading in reader.find_all(["h2", "h3"], id=True):
+            anchor = heading["id"]
+            guide_anchors[anchor] = f"membrane-guide-{len(guide_anchors) + 1}"
+            heading["id"] = guide_anchors[anchor]
+        for link in reader.select('a[href^="#"]'):
+            anchor = link["href"][1:]
+            if anchor in guide_anchors:
+                link["href"] = "#" + guide_anchors[anchor]
+        page["outline"] = [(guide_anchors.get(anchor, anchor), label, level)
+                           for anchor, label, level in page["outline"]]
+        original = make_node(soup, "article", lang="en", dir="ltr")
+        original.append(BeautifulSoup(str(english_article["html"]), "html.parser"))
+        for duplicate in original.find_all("p", string="bioem24-reader"):
+            duplicate.decompose()
+        reader.find("p", string="bioem24-full-lesson").replace_with(original)
+        page["outline"].extend(english_article["outline"])
+
+    lab_index = {str(i + 1): labels[int(fa)] for i, labels in enumerate(data["labLabels"])}
+    lab_ids = {f"membrane-lab-{i}": f"virtual-lab-{i}" for i in lab_index}
+    for heading in reader.find_all(id=True):
+        target = lab_ids.get(heading["id"])
+        if target:
+            heading["id"] = target
+            heading["tabindex"] = "-1"
+            heading["data-lab-label"] = lab_index[target.rsplit("-", 1)[1]]
+    for anchor in reader.select('a[href^="#membrane-lab-"]'):
+        fragment = anchor["href"].removeprefix("#")
+        if fragment in lab_ids:
+            anchor["href"] = "#" + lab_ids[fragment]
+    page["outline"] = [(lab_ids.get(anchor, anchor), label, level) for anchor, label, level in page["outline"]]
+
+    hero = make_node(soup, "header", **{"class": "hero membrane-intro"})
+    tools = make_node(soup, "div", **{"class": "hero-tools"})
+    tools.append(make_node(soup, "a", local("Virtual laboratories", "آزمایشگاه‌های مجازی"), href="#virtual-lab-1"))
+    tools.append(make_node(soup, "a", local("Study progress", "پیشرفت یادگیری"), href="#membrane-progress"))
+    tools.append(make_node(soup, "a", local("Download HTML", "دریافت HTML"),
+                           href=prefix + f"{NAME}-{lang}.html", id="download-lesson",
+                           download=f"{NAME}-{lang}.html"))
+    hero.append(tools)
+    reader.find("p", string="bioem24-reader").replace_with(hero)
+
+    found = []
+    answers = 0
+    figures = []
+    widgets = []
+    for node in list(reader.find_all("p")):
+        key = node.get_text(strip=True)
+        if key.startswith("bioem24-preview-"):
+            line = key.removeprefix("bioem24-preview-")
+            attribute = previews[line]
+            figure = make_node(soup, "details", **{"data-image-line": line, "class": "source-reference"})
+            figure.append(make_node(soup, "summary", attribute["title"]))
+            figure.append(make_node(soup, "a", local("Open supplied preview", "باز کردن پیش‌نمایش"),
+                                    href=attribute["source"], target="_blank", rel="noopener noreferrer"))
+            node.replace_with(figure)
+            if fa and len(found) < 3:
+                # Surface the original cover previews before the Persian guide.
+                previous = reader.select_one(f'[data-image-line="{found[-1]}"]') if found else hero
+                previous.insert_after(figure.extract())
+            found.append(line)
+        elif key.startswith("bioem24-widget-"):
+            slot = key.removeprefix("bioem24-widget-")
+            content = make_node(soup, "div", **{"class": "membrane-activity", "data-membrane-lab": slot,
+                                               "dir": local("ltr", "rtl"), "lang": lang})
+            limit = {
+                "2": ("Ideal dilute solution at 310 K. ΔG gives direction for an open pathway, not rate.",
+                      "محلول رقیق ایده‌آل در ۳۱۰ کلوین. ΔG جهت حرکت را برای مسیر باز می‌دهد."),
+                "8": ("Relative permeabilities are dimensionless. Temperature is fixed at 310 K.",
+                      "تراوایی نسبی بی‌بعد و دما ۳۱۰ کلوین است."),
+                "16": ("Synthetic two-state Markov trace sampled every 1 ms. Noise and filtering are omitted.",
+                       "ردّ ساختگی مارکوف دوحالته با فاصلهٔ نمونه‌برداری ۱ میلی‌ثانیه. نویز و پالایش لحاظ نشده‌اند."),
+                "exam": ("The export contained the first question. Questions 2–20 were rebuilt from the lesson.",
+                         "نسخهٔ اولیه فقط پرسش نخست را داشت. پرسش‌های ۲ تا ۲۰ از محتوای درس بازسازی شده‌اند."),
+            }.get(slot)
+            if limit:
+                content.append(make_node(soup, "p", local(*limit), **{"class": "membrane-note"}))
+            snapshot = make_node(soup, "details", **{"class": "source-reference membrane-snapshot", "dir": "ltr", "lang": "en"})
+            snapshot.append(make_node(soup, "summary", local("Visible state in the supplied export", "وضعیت نمایان در متن منبع")))
+            snapshot.append(make_node(soup, "pre", states[slot]))
+            node.replace_with(snapshot)
+            if slot != "old-status":
+                snapshot.insert_before(content)
+                widgets.append(slot)
+            if slot == "18":
+                script_url = WAVE_ASSET_TOKEN + "passive_membrane.py"
+                download = make_node(soup, "p", **{"class": "membrane-actions"})
+                download.append(make_node(soup, "a", local("Download tested Python program", "دریافت برنامهٔ آزمودهٔ پایتون"),
+                                          href=script_url, download="passive_membrane.py"))
+                content.append(download)
+        elif key.startswith("bioem24-figure-"):
+            i = int(key.removeprefix("bioem24-figure-"))
+            caption = node.find_next_sibling("p")
+            if caption is None or not caption.get_text(strip=True).startswith(f"Figure 2.4.{i} "):
+                raise ValueError(f"Missing caption for Figure 2.4.{i}")
+            caption["id"] = f"membrane-figure-{i}"
+            if i in {1, 3, 6, 7, 8, 9, 11, 12}:
+                figure = make_node(soup, "figure", **{"class": "membrane-original", "id": caption["id"]})
+                del caption["id"]
+                drawing = make_node(soup, "div", **{"data-membrane-figure": str(i),
+                                                   "aria-label": f"Figure 2.4.{i}"})
+                caption.name = "figcaption"
+                figure.extend([drawing, caption.extract()])
+                node.replace_with(figure)
+                if i == 11:
+                    figure.append(make_node(soup, "p", local(
+                        "The caption describes the supplied export. The restored Python program was execution-tested.",
+                        "عنوان شکل از متن اولیه است. اجرای برنامهٔ بازسازی‌شدهٔ پایتون آزموده شد."),
+                        **{"class": "membrane-note"}))
+            else:
+                caption["class"] = ["membrane-caption"]
+                node.decompose()
+            figures.append(i)
+        elif key == "bioem24-answer":
+            answer = make_node(soup, "details", **{"class": "membrane-guidance"})
+            answer.append(make_node(soup, "summary", local("Show solution or research guidance", "نمایش راهنمای پاسخ")))
+            answer.append(make_node(soup, "p", guidance[answers], lang="en", dir="ltr"))
+            node.replace_with(answer)
+            if answers >= 6:
+                mounted = make_node(soup, "div", **{"data-homework": str(answers - 5), "lang": lang, "dir": local("ltr", "rtl")})
+                answer.insert_after(mounted)
+            answers += 1
+    assert found == list(previews) and figures == list(range(1, 13)) and answers == 16
+    assert {str(i) for i in range(1, 20)} <= set(widgets)
+    assert len(lab_ids) == len(reader.select('[id^="virtual-lab-"]'))
+
+    for anchor in reader.select("a[href]"):
+        if anchor["href"].startswith("https://"):
+            anchor.attrs.update(target="_blank", rel="noopener noreferrer")
+    for row in reader.select("tr"):
+        first = row.find("td")
+        if first and (match := re.fullmatch(r"2\.4\.(\d+)", first.get_text(strip=True))):
+            label = first.get_text(strip=True)
+            first.clear()
+            first.append(make_node(soup, "a", label, href="#membrane-s" + match[1]))
+    payload = make_node(soup, "script", type="application/json", id="membrane-data")
+    payload.string = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+    reader.append(payload)
+    captions = {line: [row["caption"], row["caption"]] for line, row in previews.items()}
+    for line, caption in data.get("imageLabelsFa", {}).items():
+        captions[line][1] = caption
+
+    css_paths = [static / name for name in ("katex/katex.min.css", "site.css", "molecular-lesson.css", "membranes-lesson.css")]
+    styles = "\n".join(_inline_styles(path) for path in css_paths)
+    module = read("lesson.mjs")
+    models = re.sub(r"\nexport \{[^}]+\};\s*$", "", read("models.mjs"))
+    script = gallery_script(static, captions)
+    if not (dest / "lesson.mjs").exists():
+        for name in ("models.mjs", "passive_membrane.py", "image-inventory.csv"):
+            shutil.copyfile(source / name, dest / name)
+        shutil.copyfile(static / "mark.svg", dest / "citation.svg")
+        (dest / "lesson.mjs").write_text(module + script, encoding="utf-8")
+    runtime = models + "\n" + re.sub(r"^import \{[^}]+\} from \"./models\.mjs\";", "", module) + script
+    search = " ".join(reader.stripped_strings)
+    offline = _offline_wave(str(reader), lang, page["title"], dest, styles,
+                            runtime.replace("</script", r"<\/script"), include_title=True)
+    (dest / f"{NAME}-{lang}.html").write_text(offline, encoding="utf-8")
+    page.update(html=Markup(str(reader).replace(WAVE_ASSET_TOKEN, prefix)),
+                asset_credit=prefix + "image-inventory.csv",
+                scripts=[(prefix + "lesson.mjs", True)])
+    return [url("_bioem/" + name) for name in ("katex/katex.min.css", "molecular-lesson.css", "membranes-lesson.css")], search
+
+
+def gallery_script(static, captions):
+    code = (static / "molecular-gallery.js").read_text(encoding="utf-8")
+    return ("\n;(" + code + ")(" + json.dumps(captions, ensure_ascii=False).replace("<", r"\u003c")
+            + ", document.querySelector('.membrane-lesson'));\n")

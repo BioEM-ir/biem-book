@@ -1,0 +1,775 @@
+{
+  "anatomy": {
+    "1": [
+      [
+        "Phospholipid bilayer",
+        "دولایهٔ فسفولیپیدی",
+        "Its hydrophobic core is the main barrier to hydrated ions.",
+        "هستهٔ آب‌گریز مانع اصلی عبور یون‌های آب‌پوشیده است."
+      ],
+      [
+        "Ion channel",
+        "کانال یونی",
+        "A hydrated pore conducts selected ions down their electrochemical gradients.",
+        "منفذ آبدار به یون‌های برگزیده امکان حرکت در جهت شیب الکتروشیمیایی را می‌دهد."
+      ],
+      [
+        "ATP-dependent pump",
+        "پمپ وابسته به ATP",
+        "Couples ATP hydrolysis to transport against an electrochemical gradient.",
+        "هیدرولیز ATP را به انتقال برخلاف شیب الکتروشیمیایی جفت می‌کند."
+      ],
+      [
+        "Cotransporter",
+        "هم‌انتقالگر",
+        "Uses downhill movement of one solute to drive movement of another.",
+        "از حرکت یک ماده در جهت شیب برای جابه‌جایی مادهٔ دیگر استفاده می‌کند."
+      ],
+      [
+        "Cholesterol",
+        "کلسترول",
+        "Changes lipid packing and membrane fluidity.",
+        "آرایش لیپیدها و سیالیت غشا را تغییر می‌دهد."
+      ]
+    ],
+    "3": [
+      [
+        "Extracellular entrance",
+        "دهانهٔ بیرونی",
+        "Connects the pore to the extracellular solution.",
+        "منفذ را به مایع برون‌سلولی متصل می‌کند."
+      ],
+      [
+        "Selectivity filter",
+        "صافی انتخاب‌پذیری",
+        "Chemical interactions in the KcsA filter favor K⁺ over Na⁺.",
+        "برهم‌کنش‌های شیمیایی در صافی KcsA عبور پتاسیم را بر سدیم ترجیح می‌دهند."
+      ],
+      [
+        "Central cavity",
+        "حفرهٔ مرکزی",
+        "The aqueous cavity can hold hydrated ions.",
+        "حفرهٔ آبدار می‌تواند یون‌های آب‌پوشیده را در خود جا دهد."
+      ],
+      [
+        "Activation gate",
+        "دریچهٔ فعال‌سازی",
+        "Closing the gate interrupts the conductive pathway.",
+        "بسته شدن دریچه مسیر رسانا را قطع می‌کند."
+      ],
+      [
+        "Membrane-spanning helices",
+        "مارپیچ‌های گذرنده از غشا",
+        "Helices anchor the pore architecture in the lipid bilayer.",
+        "مارپیچ‌ها ساختار منفذ را در دولایه نگه می‌دارند."
+      ]
+    ]
+  },
+  "pump": [
+    [
+      [
+        "Sodium binding",
+        "Three intracellular Na⁺ bind."
+      ],
+      [
+        "اتصال سدیم",
+        "سه یون سدیم درون سلول متصل می‌شوند."
+      ]
+    ],
+    [
+      [
+        "Phosphorylation",
+        "ATP transfers phosphate to the pump."
+      ],
+      [
+        "فسفریلاسیون",
+        "فسفات از ATP به پمپ منتقل می‌شود."
+      ]
+    ],
+    [
+      [
+        "Sodium release",
+        "The outward-facing pump releases three Na⁺."
+      ],
+      [
+        "آزادسازی سدیم",
+        "پمپ رو به بیرون سه یون سدیم را رها می‌کند."
+      ]
+    ],
+    [
+      [
+        "Potassium binding",
+        "Two extracellular K⁺ bind."
+      ],
+      [
+        "اتصال پتاسیم",
+        "دو یون پتاسیم بیرون سلول متصل می‌شوند."
+      ]
+    ],
+    [
+      [
+        "Dephosphorylation",
+        "Phosphate is released as the pump returns inward."
+      ],
+      [
+        "برداشت فسفات",
+        "با بازگشت پمپ به سمت داخل، فسفات آزاد می‌شود."
+      ]
+    ],
+    [
+      [
+        "Potassium release",
+        "Two K⁺ are delivered inside and one cycle is complete."
+      ],
+      [
+        "آزادسازی پتاسیم",
+        "دو یون پتاسیم به داخل می‌رسند و چرخه کامل می‌شود."
+      ]
+    ]
+  ],
+  "chargeStages": [
+    [
+      [
+        "Initial",
+        "The two bulk solutions are approximately neutral and the channel is closed."
+      ],
+      [
+        "آغاز",
+        "مایع دو طرف تقریباً خنثی و مسیر بسته است."
+      ]
+    ],
+    [
+      [
+        "Diffusion",
+        "The open K⁺ pathway allows outward diffusion."
+      ],
+      [
+        "پخش",
+        "مسیر باز، پخش پتاسیم به بیرون را ممکن می‌کند."
+      ]
+    ],
+    [
+      [
+        "Charge separation",
+        "An inside-negative voltage creates an inward electrical tendency for K⁺."
+      ],
+      [
+        "جدایی بار",
+        "ولتاژ منفی داخل، تمایل الکتریکی پتاسیم به داخل را ایجاد می‌کند."
+      ]
+    ],
+    [
+      [
+        "Equilibrium",
+        "Net K⁺ transfer stops as chemical and electrical tendencies balance."
+      ],
+      [
+        "تعادل",
+        "با تعادل اثر شیمیایی و الکتریکی، انتقال خالص پتاسیم متوقف می‌شود."
+      ]
+    ]
+  ],
+  "actionStages": [
+    [
+      [
+        "Rest",
+        "Resting conductances and pumps maintain the electrical and ionic state."
+      ],
+      [
+        "استراحت",
+        "رسانایی‌های استراحت و پمپ‌ها وضعیت الکتریکی و یونی را حفظ می‌کنند."
+      ]
+    ],
+    [
+      [
+        "Threshold",
+        "Depolarization recruits an increasing fraction of Na⁺ channels."
+      ],
+      [
+        "آستانه",
+        "دپولاریزاسیون کانال‌های سدیمی بیشتری را فعال می‌کند."
+      ]
+    ],
+    [
+      [
+        "Rising phase",
+        "Inward Na⁺ current drives rapid depolarization."
+      ],
+      [
+        "فاز صعودی",
+        "جریان سدیم به داخل دپولاریزاسیون سریع ایجاد می‌کند."
+      ]
+    ],
+    [
+      [
+        "Peak",
+        "Na⁺ channels inactivate as delayed K⁺ conductance rises."
+      ],
+      [
+        "قله",
+        "کانال‌های سدیمی غیرفعال می‌شوند و رسانایی پتاسیم افزایش می‌یابد."
+      ]
+    ],
+    [
+      [
+        "Repolarization",
+        "Outward K⁺ current restores a negative voltage."
+      ],
+      [
+        "بازقطبی‌شدن",
+        "جریان پتاسیم به بیرون ولتاژ منفی را بازمی‌گرداند."
+      ]
+    ],
+    [
+      [
+        "Undershoot",
+        "Persisting K⁺ conductance briefly pulls voltage below rest."
+      ],
+      [
+        "فراقطبی‌شدن",
+        "رسانایی پتاسیم موقتاً ولتاژ را از سطح استراحت پایین‌تر می‌برد."
+      ]
+    ],
+    [
+      [
+        "Recovery",
+        "K⁺ conductance declines and Na⁺ channels recover from inactivation."
+      ],
+      [
+        "بازیابی",
+        "رسانایی پتاسیم کم می‌شود و کانال‌های سدیمی بازیابی می‌شوند."
+      ]
+    ]
+  ],
+  "milestonesFa": [
+    "زیست‌شناسی مولکولی غشا",
+    "ساختار دولایهٔ لیپیدی را توضیح دهید",
+    "نیاز یون آب‌پوشیده به مسیر عبور مناسب را توضیح دهید",
+    "یون‌های مهم فیزیولوژیک را بشناسید",
+    "خنثایی توده‌ای را از بار سطحی تمیز دهید",
+    "کانال، پمپ و انتقالگر جفت‌شده را از هم متمایز کنید",
+    "انتخاب‌پذیری مولکولی یون‌ها را توضیح دهید",
+    "کانال‌های ولتاژی، لیگاندی و مکانیکی را شناسایی کنید",
+    "انتقال الکتروشیمیایی",
+    "نیروهای محرک شیمیایی و الکتریکی را توضیح دهید",
+    "چرخهٔ پمپ سدیم–پتاسیم را شرح دهید",
+    "جریان الکتروژنیک پمپ را محاسبه کنید",
+    "منشأ زیستی پتانسیل غشا را توضیح دهید",
+    "تعادل را از حالت پایای سلول زنده متمایز کنید",
+    "معادلهٔ نرنست را به دست آورید و به کار برید",
+    "پتانسیل غشا را با معادلهٔ GHK محاسبه کنید",
+    "خواص الکتریکی غشا",
+    "ظرفیت غشا و منشأ زیستی آن را توضیح دهید",
+    "جدایی بار غشا را محاسبه کنید",
+    "جریان خازنی را از جریان یونی متمایز کنید",
+    "جریان یک کانال را محاسبه کنید",
+    "جهت جریان و حرکت یون را تفسیر کنید",
+    "منشأ پتانسیل تعادلی یون‌ها را توضیح دهید",
+    "مدار معادل غشا را بسازید",
+    "ثابت زمانی غشای غیرفعال را به دست آورید",
+    "دریچه‌داری و فعالیت الکتریکی",
+    "منشأ مولکولی حس ولتاژ را توضیح دهید",
+    "حالت‌های بسته، باز و غیرفعال را متمایز کنید",
+    "منحنی فعال‌شدن وابسته به ولتاژ را تفسیر کنید",
+    "مراحل زیستی پتانسیل عمل را توضیح دهید",
+    "نقش الکتریکی اتصالات شکاف‌دار را شرح دهید",
+    "سازوکار سیناپس الکتریکی و شیمیایی را متمایز کنید",
+    "زیست‌الکترومغناطیس تجربی و محاسباتی",
+    "روش پچ‌کلمپ را توضیح دهید",
+    "گیرهٔ ولتاژ و گیرهٔ جریان را متمایز کنید",
+    "ردّ جریان یک کانال را تفسیر کنید",
+    "رسانایی و پتانسیل وارونگی را از دادهٔ جریان–ولتاژ بیابید",
+    "شبیه‌سازی پایتون غشا را کامل کنید",
+    "پنج ساختار مولکولی تجربی را بررسی کنید",
+    "مدل‌های مولکولی، سلولی و بافتی را متمایز کنید",
+    "تحریک فیزیولوژیک و الکتروپوریشن را متمایز کنید",
+    "ارزیابی و آمادگی پژوهشی",
+    "آزمایشگاه‌های مجازی تعیین‌شده را کامل کنید",
+    "مطالعه‌های تعیین‌شده را انجام دهید",
+    "مقاله‌های منتخب را مرور کنید",
+    "از آزمون مفهومی دست‌کم ۱۸ از ۲۰ بگیرید",
+    "آزمون تشریحی را کامل کنید",
+    "ده تمرین درس را کامل کنید"
+  ],
+  "questions": [
+    [
+      1,
+      [
+        "Why can a lipid bilayer act as a capacitive electrical boundary?",
+        "It separates ionic solutions with a relatively insulating core.",
+        "It contains metallic conductors",
+        "It separates conducting aqueous environments by a relatively insulating molecular layer",
+        "It completely eliminates electric fields",
+        "It contains no charged structures"
+      ],
+      [
+        "چرا دولایهٔ لیپیدی می‌تواند مانند یک مرز خازنی عمل کند؟",
+        "هستهٔ کم‌رسانا دو محلول یونی را جدا می‌کند.",
+        "رسانای فلزی دارد",
+        "محیط‌های آبی رسانا را با لایه‌ای نسبتاً عایق جدا می‌کند",
+        "میدان الکتریکی را کاملاً حذف می‌کند",
+        "هیچ ساختار بارداری ندارد"
+      ]
+    ],
+    [
+      1,
+      [
+        "What makes an unassisted crossing by a hydrated ion energetically unfavorable?",
+        "The central lipid region is nonpolar and poorly solvates ions.",
+        "The membrane is macroscopically thick",
+        "The lipid core is hydrophobic",
+        "Water blocks all diffusion",
+        "Ions cannot interact with water"
+      ],
+      [
+        "چه عاملی عبور مستقیم یون آب‌پوشیده را پرهزینه می‌کند؟",
+        "هستهٔ ناقطبی غشا محیط آب‌پوشی مناسبی نیست.",
+        "غشا در مقیاس ماکروسکوپی ضخیم است",
+        "هستهٔ لیپیدی آب‌گریز است",
+        "آب همهٔ پخش را متوقف می‌کند",
+        "یون با آب برهم‌کنش ندارد"
+      ]
+    ],
+    [
+      2,
+      [
+        "Which transport mechanism directly uses ATP hydrolysis?",
+        "The sodium–potassium pump couples ATP hydrolysis with uphill transport.",
+        "Simple diffusion",
+        "K⁺ leakage",
+        "Na⁺/K⁺-ATPase",
+        "A mechanically gated pore"
+      ],
+      [
+        "کدام سازوکار مستقیماً از هیدرولیز ATP استفاده می‌کند؟",
+        "پمپ سدیم–پتاسیم هیدرولیز ATP را با انتقال برخلاف شیب جفت می‌کند.",
+        "پخش ساده",
+        "نشت پتاسیم",
+        "پمپ Na⁺/K⁺-ATPase",
+        "منفذ حساس به نیرو"
+      ]
+    ],
+    [
+      0,
+      [
+        "Which quantity determines electrochemical equilibrium for one ion?",
+        "At Vₘ = Eᵢ, its chemical and electrical driving forces balance.",
+        "Its Nernst potential",
+        "The cell radius alone",
+        "The total ion count alone",
+        "The membrane area alone"
+      ],
+      [
+        "تعادل الکتروشیمیایی یک یون را چه مقداری تعیین می‌کند؟",
+        "در Vₘ = Eᵢ دو نیروی محرک متعادل‌اند.",
+        "پتانسیل نرنست یون",
+        "تنها شعاع سلول",
+        "تنها تعداد یون‌ها",
+        "تنها سطح غشا"
+      ]
+    ],
+    [
+      3,
+      [
+        "What happens to Eₖ when extracellular K⁺ rises with all else fixed?",
+        "For a cation, increasing outside/inside increases the logarithm.",
+        "It cannot change",
+        "It becomes more negative",
+        "It always becomes zero",
+        "It becomes more positive"
+      ],
+      [
+        "با افزایش پتاسیم بیرون سلول و ثابت بودن بقیهٔ شرایط، Eₖ چه تغییری می‌کند؟",
+        "با افزایش نسبت خارج به داخل برای کاتیون، لگاریتم افزایش می‌یابد.",
+        "تغییر نمی‌کند",
+        "منفی‌تر می‌شود",
+        "همیشه صفر می‌شود",
+        "مثبت‌تر می‌شود"
+      ]
+    ],
+    [
+      0,
+      [
+        "Why are chloride concentrations reversed in the GHK expression?",
+        "Its negative charge reverses the concentration contribution.",
+        "Cl⁻ is an anion",
+        "Cl⁻ has no permeability",
+        "Cl⁻ is uncharged",
+        "Cl⁻ is an ATPase"
+      ],
+      [
+        "چرا غلظت‌های کلرید در معادلهٔ GHK معکوس‌اند؟",
+        "بار منفی سهم نسبت غلظت را وارونه می‌کند.",
+        "کلرید آنیون است",
+        "کلرید تراوا نیست",
+        "کلرید بی‌بار است",
+        "کلرید ATPase است"
+      ]
+    ],
+    [
+      2,
+      [
+        "What does zero net membrane current imply in the steady circuit?",
+        "Balanced branch currents can be individually nonzero.",
+        "Every ion is at equilibrium",
+        "All channels are closed",
+        "The inward and outward currents sum to zero",
+        "The pump is inactive"
+      ],
+      [
+        "جریان خالص صفر در مدار پایا چه مفهومی دارد؟",
+        "جریان شاخه‌ها می‌توانند جداگانه غیرصفر باشند.",
+        "همهٔ یون‌ها در تعادل‌اند",
+        "همهٔ کانال‌ها بسته‌اند",
+        "جریان‌های ورودی و خروجی همدیگر را خنثی می‌کنند",
+        "پمپ خاموش است"
+      ]
+    ],
+    [
+      1,
+      [
+        "How much net positive charge does each completed Na⁺/K⁺ pump cycle move outward?",
+        "Three cations leave and two enter.",
+        "Zero",
+        "One elementary charge",
+        "Two elementary charges",
+        "Five elementary charges"
+      ],
+      [
+        "در هر چرخهٔ پمپ سدیم–پتاسیم چه بار خالصی خارج می‌شود؟",
+        "سه کاتیون خارج و دو کاتیون وارد می‌شوند.",
+        "صفر",
+        "یک بار بنیادی",
+        "دو بار بنیادی",
+        "پنج بار بنیادی"
+      ]
+    ],
+    [
+      0,
+      [
+        "What is the direction of conventional current for chloride entering a cell?",
+        "Negative charge moving inward corresponds to outward conventional current.",
+        "Outward",
+        "Inward",
+        "Zero for all voltages",
+        "Direction depends on channel count"
+      ],
+      [
+        "ورود کلرید معادل کدام جهت جریان قراردادی است؟",
+        "حرکت بار منفی به داخل معادل جریان به خارج است.",
+        "به خارج",
+        "به داخل",
+        "همیشه صفر",
+        "بسته به تعداد کانال‌ها"
+      ]
+    ],
+    [
+      2,
+      [
+        "What happens to the capacitance of a smooth spherical cell if its radius doubles at fixed specific capacitance?",
+        "Membrane area scales as radius squared.",
+        "It halves",
+        "It doubles",
+        "It quadruples",
+        "It increases eightfold"
+      ],
+      [
+        "با دو برابر شدن شعاع سلول کروی و ثابت ماندن ظرفیت ویژه، ظرفیت کل چه می‌شود؟",
+        "مساحت با مربع شعاع تغییر می‌کند.",
+        "نصف می‌شود",
+        "دو برابر می‌شود",
+        "چهار برابر می‌شود",
+        "هشت برابر می‌شود"
+      ]
+    ],
+    [
+      3,
+      [
+        "How does doubling membrane capacitance at constant conductance affect τ?",
+        "τ = Cₘ/gₘ.",
+        "It halves τ",
+        "It leaves τ unchanged",
+        "It quadruples τ",
+        "It doubles τ"
+      ],
+      [
+        "دو برابر شدن ظرفیت در رسانایی ثابت چه اثری بر ثابت زمانی دارد؟",
+        "τ = Cₘ/gₘ.",
+        "نصف می‌شود",
+        "ثابت می‌ماند",
+        "چهار برابر می‌شود",
+        "دو برابر می‌شود"
+      ]
+    ],
+    [
+      0,
+      [
+        "Why can bulk solutions remain approximately electroneutral despite Vₘ ≠ 0?",
+        "A tiny interfacial fraction of the available ions can account for the capacitive charge.",
+        "Charge separation is concentrated at the membrane interfaces",
+        "All intracellular ions are negative",
+        "The membrane potential is a measurement artifact",
+        "The inside has no ions"
+      ],
+      [
+        "چرا با وجود ولتاژ غشا، تودهٔ محلول‌ها تقریباً خنثی است؟",
+        "بخش کوچکی از یون‌ها برای بار خازنی کافی‌اند.",
+        "جدایی بار نزدیک سطح غشا رخ می‌دهد",
+        "تمام یون‌های داخل منفی‌اند",
+        "ولتاژ خطای اندازه‌گیری است",
+        "داخل یون ندارد"
+      ]
+    ],
+    [
+      1,
+      [
+        "What is the expected activation probability at the half-activation voltage in the model?",
+        "At the midpoint the exponential argument is zero.",
+        "0%",
+        "50%",
+        "75%",
+        "100%"
+      ],
+      [
+        "در ولتاژ نیمه‌فعال‌سازی احتمال فعال‌شدن چقدر است؟",
+        "مقدار نمایی در میانه برابر یک است.",
+        "۰٪",
+        "۵۰٪",
+        "۷۵٪",
+        "۱۰۰٪"
+      ]
+    ],
+    [
+      2,
+      [
+        "What distinguishes an inactivated channel from an available closed channel?",
+        "Recovery is needed before an inactivated channel can open again.",
+        "It always conducts",
+        "It has lost all molecular structure",
+        "It is temporarily unavailable to open",
+        "It actively pumps its permeant ion"
+      ],
+      [
+        "حالت غیرفعال با حالت بسته و آماده چه فرقی دارد؟",
+        "کانال غیرفعال ابتدا باید بازیابی شود.",
+        "همیشه جریان عبور می‌دهد",
+        "ساختار مولکولی ندارد",
+        "موقتاً توان بازشدن ندارد",
+        "یون را پمپ می‌کند"
+      ]
+    ],
+    [
+      3,
+      [
+        "What can drive depolarization in the rising phase of the illustrative neuronal action potential?",
+        "Inward Na⁺ current can bring the inside voltage upward.",
+        "Outward Na⁺ current",
+        "Cl⁻ extrusion in every neuron",
+        "Capacitive charge separation without ionic current",
+        "Inward Na⁺ current through voltage-gated channels"
+      ],
+      [
+        "محرک مرحلهٔ صعودی پتانسیل عمل نورونی نمونه چیست؟",
+        "جریان ورود سدیم ولتاژ درون سلول را افزایش می‌دهد.",
+        "جریان خروج سدیم",
+        "خروج کلرید در هر نورون",
+        "جدایی بار بدون جریان یونی",
+        "ورود سدیم از کانال وابسته به ولتاژ"
+      ]
+    ],
+    [
+      1,
+      [
+        "What variable is controlled directly in a voltage-clamp experiment?",
+        "The amplifier adjusts current to hold the specified voltage.",
+        "Membrane conductance",
+        "Membrane voltage",
+        "The number of channels",
+        "The reversal potential"
+      ],
+      [
+        "در گیرهٔ ولتاژ چه متغیری مستقیماً کنترل می‌شود؟",
+        "تقویت‌کننده با تنظیم جریان ولتاژ را ثابت نگه می‌دارد.",
+        "رسانایی غشا",
+        "ولتاژ غشا",
+        "تعداد کانال",
+        "پتانسیل وارونگی"
+      ]
+    ],
+    [
+      0,
+      [
+        "What does the slope of an ohmic single-channel I–V curve estimate?",
+        "Conductance is current change divided by voltage change.",
+        "Unitary conductance",
+        "Open probability",
+        "Temperature",
+        "Pump turnover"
+      ],
+      [
+        "شیب منحنی اهمی جریان–ولتاژ چه چیزی را برآورد می‌کند؟",
+        "رسانایی برابر تغییر جریان تقسیم بر تغییر ولتاژ است.",
+        "رسانایی تک‌کانال",
+        "احتمال باز بودن",
+        "دما",
+        "نرخ کار پمپ"
+      ]
+    ],
+    [
+      2,
+      [
+        "What does changing open probability do in the two-state model at fixed Vₘ and conductance?",
+        "It changes occupancy rather than the amplitude of the open state.",
+        "It always changes the reversal potential",
+        "It changes only the step amplitude",
+        "It changes the fraction of time spent open",
+        "It changes the ion valence"
+      ],
+      [
+        "در مدل دوحالته با ولتاژ و رسانایی ثابت، تغییر احتمال باز بودن چه اثری دارد؟",
+        "اشغال حالت‌ها تغییر می‌کند و دامنهٔ جریان حالت باز ثابت است.",
+        "همیشه پتانسیل وارونگی را تغییر می‌دهد",
+        "تنها دامنهٔ گام را تغییر می‌دهد",
+        "کسر زمان باز بودن را تغییر می‌دهد",
+        "ظرفیت یونی را تغییر می‌دهد"
+      ]
+    ],
+    [
+      3,
+      [
+        "What does a zero junctional conductance imply in the two-cell model?",
+        "With no junctional current, cell 2 stays at its own resting voltage.",
+        "Both cells have identical voltage",
+        "Cell 2 is forced to −20 mV",
+        "Cell 1 must depolarize",
+        "Cell 2 relaxes to its uncoupled resting voltage"
+      ],
+      [
+        "رسانایی اتصال صفر برای مدل دو سلولی چه معنایی دارد؟",
+        "بدون جریان اتصال، سلول دوم در ولتاژ استراحت خود می‌ماند.",
+        "ولتاژ دو سلول برابر است",
+        "سلول دوم به ۲۰− میلی‌ولت می‌رسد",
+        "سلول اول حتماً دپولاریزه می‌شود",
+        "سلول دوم به ولتاژ استراحت مستقل خود می‌رسد"
+      ]
+    ],
+    [
+      1,
+      [
+        "What can a deposited static channel structure establish directly?",
+        "It provides structural evidence. Kinetics require additional experiments.",
+        "The complete time course of channel gating",
+        "Observed arrangement of the resolved components",
+        "A specific tissue stimulation threshold",
+        "Single-channel conductance under every condition"
+      ],
+      [
+        "ساختار ایستای ثبت‌شدهٔ کانال مستقیماً چه چیزی را نشان می‌دهد؟",
+        "ساختار شاهد فضایی است. تعیین سینتیک به آزمایش‌های دیگر نیاز دارد.",
+        "تمام زمان‌بندی دریچه‌داری",
+        "آرایش مشاهده‌شدهٔ اجزای حل‌شده",
+        "آستانهٔ تحریک بافت",
+        "رسانایی در تمام شرایط"
+      ]
+    ]
+  ],
+  "labLabels": [
+    [
+      "Membrane anatomy",
+      "کالبدشناسی غشا"
+    ],
+    [
+      "Electrochemical transport",
+      "انتقال الکتروشیمیایی"
+    ],
+    [
+      "Potassium pore anatomy",
+      "منفذ کانال پتاسیم"
+    ],
+    [
+      "Sodium–potassium pump cycle",
+      "چرخهٔ پمپ سدیم–پتاسیم"
+    ],
+    [
+      "Electrogenic pump current",
+      "جریان الکتروژنیک پمپ"
+    ],
+    [
+      "Emergence of membrane voltage",
+      "شکل‌گیری ولتاژ غشا"
+    ],
+    [
+      "Nernst potential",
+      "پتانسیل نرنست"
+    ],
+    [
+      "Multi-ion GHK voltage",
+      "ولتاژ چندیونی GHK"
+    ],
+    [
+      "Membrane capacitance and charge",
+      "ظرفیت و بار غشا"
+    ],
+    [
+      "Single-channel I–V curve",
+      "منحنی جریان–ولتاژ یک کانال"
+    ],
+    [
+      "Steady membrane circuit",
+      "مدار پایای غشا"
+    ],
+    [
+      "Passive membrane dynamics",
+      "پویایی غشای غیرفعال"
+    ],
+    [
+      "Voltage-dependent activation",
+      "فعال‌سازی وابسته به ولتاژ"
+    ],
+    [
+      "Action-potential phases",
+      "مراحل پتانسیل عمل"
+    ],
+    [
+      "Electrical coupling",
+      "جفت‌شدگی الکتریکی"
+    ],
+    [
+      "Synthetic channel recording",
+      "ثبت ساختگی کانال"
+    ],
+    [
+      "Estimate conductance and reversal",
+      "برآورد رسانایی و پتانسیل وارونگی"
+    ],
+    [
+      "Python membrane simulation",
+      "شبیه‌سازی غشا با پایتون"
+    ],
+    [
+      "Experimental structure notebook",
+      "دفترچهٔ ساختارهای تجربی"
+    ]
+  ],
+  "imageLabelsFa": {
+    "9": "انتقال فعال و غیرفعال از غشا",
+    "11": "ساختار کانال یونی · دانشگاه کیئو",
+    "13": "الکتروفیزیولوژی پچ‌کلمپ",
+    "120": "نمای مولکولی غشای زیستی",
+    "126": "ریزنگارهٔ شکست انجمادی · مقیاس ۰٫۲۵ میکرومتر",
+    "400": "شبیه‌سازی انتقال غشایی",
+    "426": "ساختار کانال پتاسیم KcsA",
+    "428": "منفذ و رسانایی KcsA",
+    "532": "کانال پتاسیمی KcsA · PDB 1BL8",
+    "542": "کانال پتاسیمی وابسته به ولتاژ · PDB 2R9R",
+    "552": "کانال سدیمی Naᵥ1.4 انسان · PDB 6AGF",
+    "562": "کانال مکانیکی Piezo1 · PDB 6B3R",
+    "624": "پمپ سدیم–پتاسیم گاوی · PDB 4XE5",
+    "1605": "شبیه‌سازی نورون · PhET",
+    "1747": "ثبت تاریخی جریان تک‌کانال",
+    "1753": "تاریخچهٔ روش پچ‌کلمپ",
+    "2774": "مغز و فعالیت عصبی",
+    "2780": "پتانسیل عمل قلب",
+    "2786": "فیزیولوژی کلیه"
+  }
+}

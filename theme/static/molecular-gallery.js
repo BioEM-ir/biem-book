@@ -1,6 +1,6 @@
-function molecularGallery(captions) {
+function molecularGallery(captions, root) {
   "use strict";
-  const root = document.querySelector(".molecular-lesson");
+  root ??= document.querySelector(".molecular-lesson");
   const fa = document.documentElement.lang === "fa";
   const t = (en, persian) => fa ? persian : en;
   const number = value => value.toLocaleString(fa ? "fa-IR" : "en");
@@ -33,10 +33,12 @@ function molecularGallery(captions) {
   const labMenu = create("select", "lab-menu");
   const labLink = tools.querySelector('a[href="#virtual-lab-1"]');
   labMenu.setAttribute("aria-label", t("Go to a virtual laboratory", "رفتن به آزمایشگاه مجازی"));
-  labMenu.add(new Option(t("Virtual laboratories", "آزمایشگاه‌های مجازی") + " · " + number(11), ""));
-  for (const heading of root.querySelectorAll('[id^="virtual-lab-"]')) {
-    const topic = heading.textContent.split("—").pop().trim();
-    labMenu.add(new Option(number(labMenu.length) + " · " + topic, heading.id));
+  const headings = [...root.querySelectorAll('[id^="virtual-lab-"]')];
+  labMenu.add(new Option(t("Virtual laboratories", "آزمایشگاه‌های مجازی") + " · " + number(headings.length), ""));
+  for (const heading of headings) {
+    const topic = heading.dataset.labLabel || heading.textContent.split("—").pop().trim();
+    const index = heading.id.slice("virtual-lab-".length);
+    labMenu.add(new Option(number(Number(index)) + " · " + topic, heading.id));
   }
   labMenu.addEventListener("change", () => {
     if (!labMenu.value) return;
@@ -48,8 +50,11 @@ function molecularGallery(captions) {
   });
   labLink.replaceWith(labMenu);
   // Keep the source preface and equation index close at hand without pushing the cover down.
-  intro.append(root.querySelector(".equation-index"), root.querySelector(".preface"));
-  root.querySelector(".meta").after(intro);
+  const meta = root.querySelector(".meta");
+  if (meta) {
+    intro.append(...root.querySelectorAll(".equation-index, .preface"));
+    if (intro.childNodes.length) meta.after(intro);
+  }
 
   const modal = create("dialog", "molecular-viewer");
   modal.setAttribute("aria-label", t("Lesson image gallery", "نگارخانهٔ درس"));
@@ -284,7 +289,7 @@ function molecularGallery(captions) {
   // Keep consecutive comparisons together. Preserve full attribution and the unaltered lesson sequence.
   for (const item of media) {
     const node = item.node;
-    if (!node.parentElement.matches("article") || !node.matches(".linked-figure,.extended-figure") ||
+    if (!node.parentElement.matches("article, .membrane-lesson, [data-gallery-group]") || !node.matches(".linked-figure,.extended-figure") ||
         node.querySelector("video")) continue;
     const peers = [node];
     let sibling = node.nextElementSibling;

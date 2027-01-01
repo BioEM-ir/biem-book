@@ -1,0 +1,60 @@
+.membrane-lesson, .membrane-lesson article { min-width: 0; }
+.membrane-lesson .membrane-intro { margin-block: .75rem 1rem; }
+.membrane-lesson .preview-row { grid-auto-flow: row; grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr)); }
+.membrane-lesson .preview-cover { grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); }
+.membrane-lesson .preview-cover .preview-button:not(.missing) { height: clamp(8rem,22vw,14rem); }
+.membrane-lesson .preview-cover figure:first-child .preview-button:not(.missing) { height: clamp(16rem,42vw,30rem); }
+.membrane-lesson .preview-cover figure:first-child { align-self: stretch; }
+.membrane-lesson .viewer-head select { padding: .3rem .6rem; }
+.membrane-lesson :is(button,select,input,textarea) { font: .9rem var(--sans); }
+.membrane-lesson button { min-block-size: 2.45rem; color: var(--heading); background: var(--canvas); border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .65rem; cursor: pointer; }
+.membrane-lesson button:is(:hover,[aria-pressed=true]) { border-color: var(--accent); background: var(--soft); }
+.membrane-lesson button:disabled { opacity: .48; cursor: default; }
+.membrane-lesson .preview-button { padding: 0; }
+.membrane-lesson .membrane-activity { border: 1px solid var(--line); border-inline-start: .22rem solid var(--accent); background: var(--canvas); padding: clamp(.55rem,2cqi,1.25rem); margin-block: 1.15rem .65rem; border-radius: .5rem; container-type: inline-size; }
+.membrane-lesson .membrane-activity progress { width: 100%; accent-color: var(--accent); }
+.membrane-lesson .membrane-controls, .membrane-lesson .membrane-results {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(11rem,100%),1fr)); gap: .6rem; margin-block: .65rem;
+}
+.membrane-lesson .membrane-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .65rem; font: .9rem/1.5 var(--sans); }
+.membrane-input { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .55rem; min-width: 0; font: 600 .9rem/1.4 var(--sans); }
+.membrane-input :is(select,input:not([type=checkbox]),textarea) { inline-size: 100%; min-width: 0; max-width: 100%; }
+.membrane-input input[type="range"] { margin: .2rem 0; min-height: 1.45rem; accent-color: var(--accent); }
+.membrane-input :is(select,input[type="number"],textarea) { border: 1px solid var(--line); border-radius: .35rem; padding: .4rem; color: var(--ink); background: var(--surface); }
+.membrane-toggle { display: flex; flex-direction: row-reverse; justify-content: start; align-items: center; gap: .5rem; margin-block: .35rem; }
+.membrane-activity :is(input[type="checkbox"],input[type="radio"]) { accent-color: var(--accent); }
+.membrane-activity .membrane-note { font: .86rem/1.6 var(--sans); color: var(--muted); text-align: start; }
+.membrane-activity fieldset { border: 1px solid var(--line); border-radius: .4rem; min-inline-size: 0; margin: .65rem 0; }
+.membrane-activity legend { font-weight: 650; color: var(--heading); }
+.membrane-question .membrane-choice { display: flex; align-items: baseline; gap: .4rem; padding: .3rem 0; }
+.membrane-activity .answered { box-shadow: inset 0 -.19rem var(--accent); }
+.membrane-result { padding: .55rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); font: .86rem/1.5 var(--sans); overflow-wrap: anywhere; }
+.membrane-result output { display: block; color: var(--heading); font-size: 1.05rem; font-weight: 720; font-variant-numeric: tabular-nums; unicode-bidi: plaintext; }
+.membrane-original figcaption, .membrane-caption { color: var(--muted); font: .87rem/1.5 var(--sans); padding-top: .5rem; }
+.membrane-graphic { display: block; width: 100%; height: auto; margin-block: .6rem; background: var(--surface); border: 1px solid var(--line); border-radius: .45rem; }
+.membrane-graphic text { font: 650 16px var(--sans); fill: var(--ink); }
+.membrane-graphic .curve { fill: none; stroke: var(--plot-blue); stroke-width: 2.8; }
+.membrane-graphic .second, .membrane-graphic .guide { stroke: var(--plot-brick); stroke-width: 2; stroke-dasharray: 6 4; }
+.membrane-graphic .axis, .membrane-graphic .tail { fill: none; stroke: var(--plot-axis); stroke-width: 1.5; }
+.membrane-graphic .grid { stroke: var(--plot-grid); }
+.membrane-graphic .protein { fill: var(--soft); stroke: var(--plot-blue); stroke-width: 2; }
+.membrane-graphic .core { fill: var(--soft); }
+.membrane-graphic .head, .membrane-graphic .point { fill: var(--plot-blue); }
+.membrane-graphic .gate { fill: var(--plot-brick); }
+.membrane-graphic .target { fill: none; stroke: var(--plot-brick); stroke-width: 3; }
+.membrane-graphic.rotatable { touch-action: none; cursor: grab; }
+.membrane-graphic.rotatable:active { cursor: grabbing; }
+.membrane-graphic .backbone { stroke: var(--plot-blue); stroke-width: 1.6; stroke-linecap: round; }
+.membrane-graphic .chain-1 { stroke: var(--plot-brick); }
+.membrane-graphic .chain-2 { stroke: var(--plot-ochre); }
+.membrane-graphic .chain-3 { stroke: var(--teal); }
+.membrane-graphic .chain-4 { stroke: var(--plot-ink); }
+.membrane-snapshot { margin: .5rem 0 1.05rem; }
+.membrane-snapshot pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.membrane-guidance { margin-block: .6rem; }
+@media (max-width: 660px) {
+  .membrane-lesson .preview-cover { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .membrane-lesson .preview-cover figure:first-child { grid-column: span 2; }
+  .membrane-lesson .preview-cover figure:first-child .preview-button:not(.missing) { height: min(58vw,24rem); }
+  .membrane-lesson .preview-cover .preview-button:not(.missing) { height: min(45vw,12rem); }
+}

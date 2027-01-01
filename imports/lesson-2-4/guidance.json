@@ -1,0 +1,18 @@
+[
+  "Label both aqueous compartments and the membrane. Explain the energetic cost of moving a hydrated ion into the lipid core, the passive selectivity of channels, and ATP coupling in a pump. Locate the excess charge near the interface and distinguish it from the bulk ion populations.",
+  "Describe hydration and coordination by the selectivity filter, rather than a bare-radius sieve. Track binding of three intracellular Na⁺, phosphorylation, release outside, binding of two K⁺, dephosphorylation and release inside. Distinguish the net outward current from maintenance of the ion gradients.",
+  "Set the molar electrochemical potentials equal for the permeant ion, cancel the standard terms and solve for inside minus outside. At 310 K the potassium potentials are −89.02 mV at 5 mM outside and −59.67 mV at 15 mM outside. Higher extracellular K⁺ makes Eₖ less negative.",
+  "Area is 4π(8 µm)² = 804.25 µm². The capacitance is approximately 8.04 pF and the charge magnitude is 0.603 pC, or about 3.76 million elementary charges. This small excess occurs near the interface and does not imply a strongly charged bulk cytoplasm.",
+  "The weighted steady voltage is (4×−90 + 1×60)/5 = −60 mV. Input resistance is 200 MΩ and τ = 30 pF / 5 nS = 6 ms. Additional sodium conductance moves the voltage toward +60 mV.",
+  "Voltage clamp controls voltage and measures compensating current. Current clamp controls injected current and measures voltage. At fixed holding voltage and ionic conditions, compare the open-step amplitude and separately measure the time spent open. A different amplitude suggests changed unitary conductance, while a changed open fraction may arise from gating.",
+  "Draw the bilayer with hydrophilic heads facing the fluids and tails facing inward. Show K⁺ enriched inside and Na⁺ outside. Give the selective K⁺ pathway and the pump distinct symbols. Explain charge separation and the ATP-dependent maintenance of the gradients.",
+  "Use Eᵢ = RT/(zF) ln(cₒ/cᵢ) with the signed charge number. Approximate results are Na⁺ +66.6 mV, Cl⁻ −72.3 mV and Ca²⁺ +128.4 mV.",
+  "Use the concentration-weighted numerator 5 + 0.03×145 + 0.4×10 = 13.35 and denominator 140 + 0.03×12 + 0.4×110 = 184.36. At 310 K this gives about −70.13 mV.",
+  "In order, currents are −0.60, 0, +0.60 and +3.00 pA. K⁺ moves inward, has zero net movement, moves outward and moves outward, respectively.",
+  "From the 5 µm cell to the 20 µm cell, area, capacitance and charge increase by 16, and volume increases by 64.",
+  "Turnover is 10⁷ completed cycles per second. The current is about 1.602 pA outward and ATP usage is 10⁷ molecules/s.",
+  "At 2 nS the time constants are 5, 10 and 20 ms. All three approach the same sustained-current voltage because I/g is unchanged. For a finite pulse, larger capacitance approaches that voltage more slowly.",
+  "Substitute into 1/[1+exp(−(V−V½)/s)]. Values are about 11.9%, 50% and 88.1%. Shifting V½ moves the voltage range over which recruitment occurs.",
+  "Use the deposited backbone and full RCSB views. Compare the pore architecture, putative voltage sensor, curved Piezo1 assembly and large ATPase cytoplasmic region. Support functional statements with experimental sources in addition to the static models.",
+  "Use a concrete example for both scales. Explain when bulk dielectric parameters capture the required response, and when ion selectivity, pumps, gating or time dependence are essential. State assumptions and name at least one experiment that could distinguish between the models."
+]
