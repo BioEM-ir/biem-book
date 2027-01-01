@@ -45,6 +45,7 @@ jobs:
       - run: python tests/extended_lessons.py --base-url "$BASE_URL"
       - run: python tests/cell_lesson.py --base-url "$BASE_URL"
       - run: python tests/molecular_lesson.py --base-url "$BASE_URL"
+      - run: python tests/mitochondria_lesson.py --base-url "$BASE_URL"
       - run: python tests/membranes_lesson.py --base-url "$BASE_URL"
       - run: python tests/organs_lesson.py --base-url "$BASE_URL"
       - uses: actions/upload-pages-artifact@v4

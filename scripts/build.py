@@ -18,6 +18,7 @@ from markupsafe import Markup
 from locale_fa import FA
 from organs_lesson import ORGANS_ROUTE, install_organs_lesson
 from membranes_lesson import MEMBRANES_ROUTE, install_membranes_lesson
+from mitochondria_lesson import MITOCHONDRIA_ROUTE, install_mitochondria_lesson
 from published_lesson import (
     INTERACTIVE_LESSON_ROUTES, ROUTE as IMPORTED_LESSON_ROUTE, install_lesson, install_wave_lesson,
 )
@@ -314,13 +315,15 @@ def build_shell(base, repository):
             styles, prose = extract_article(page, base, url, route_set, templates)
             if route == ORGANS_ROUTE and page["status"] == "published":
                 styles, prose = install_organs_lesson(page, ROOT, static, url)
-            if route == MEMBRANES_ROUTE and page["status"] == "published":
+            bilingual_importers = {MEMBRANES_ROUTE: install_membranes_lesson,
+                                   MITOCHONDRIA_ROUTE: install_mitochondria_lesson}
+            if route in bilingual_importers and page["status"] == "published":
                 english = None
                 if lang == "fa":
                     english = next(dict(source) for source in pages
                                    if source["relative"] == route and source["lang"] == "en")
                     extract_article(english, base, url, route_set, templates)
-                styles, prose = install_membranes_lesson(page, ROOT, static, url, english)
+                styles, prose = bilingual_importers[route](page, ROOT, static, url, english)
         template = templates.get_template("home.html" if page["kind"] == "home" else "page.html")
         content = template.render(
             page=page, chapters=chapters[lang], url=url, styles=styles, repository=repository,

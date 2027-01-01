@@ -1,0 +1,37 @@
+.mitochondria-lesson .mito-slider-value { color: var(--heading); font-variant-numeric: tabular-nums; }
+.mito-step p { margin-block: .35rem; }
+.mito-active { fill: var(--soft); stroke: var(--plot-brick); stroke-width: 3; }
+.mito-matrix { fill: var(--surface); stroke: var(--plot-blue); stroke-width: 2; }
+.membrane-graphic .mito-leak { stroke: var(--plot-ochre); stroke-dasharray: 2 5; }
+.mito-structure-canvas { aspect-ratio: 960 / 555; }
+[data-mito-structure]:empty { aspect-ratio: 960 / 555; }
+.mito-video .membrane-simulation-screen :is(video, iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--surface); }
+.mito-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: .55rem;
+  padding: .8rem;
+  margin: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.mito-diagram li {
+  flex: 1 1 7rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: .65rem;
+  border: 1px solid var(--accent);
+  border-radius: .35rem;
+  color: var(--heading);
+  font: 600 .85rem/1.5 var(--sans);
+}
+.mito-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; font: .85rem var(--sans); }
+.mito-legend span::before { content: ""; display: inline-block; vertical-align: middle; width: 1.65rem; margin-inline-end: .4rem; border-top: 3px solid var(--plot-blue); }
+.mito-legend .series-1::before { border-top: 3px dashed var(--plot-brick); }
+.mito-legend .series-2::before { border-top: 3px dotted var(--plot-ochre); }
+[data-mito-homework] { font: .9rem var(--sans); margin-block: .6rem 1.15rem; }
