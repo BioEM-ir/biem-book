@@ -6,6 +6,8 @@
 .mito-structure-canvas { aspect-ratio: 960 / 555; }
 [data-mito-structure]:empty { aspect-ratio: 960 / 555; }
 .mito-video .membrane-simulation-screen :is(video, iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--surface); }
+.mito-video iframe[hidden] { display: none; }
+.mito-video .mito-load-video, .mito-video [role="status"] { margin: .6rem; }
 .mito-diagram {
   display: flex;
   flex-wrap: wrap;

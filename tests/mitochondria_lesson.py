@@ -30,6 +30,11 @@ def exercise(page, address, lang, online):
 
     reader = page.locator(".mitochondria-lesson")
     expect(reader.locator(".gallery-open")).to_be_visible()
+    if not online:
+        expect(reader.locator(".mito-video iframe[src]")).to_have_count(0)
+        animation = reader.locator(".mito-video").filter(has=page.locator(".mito-load-video")).first
+        animation.locator("button").click()
+        expect(animation.locator('[role="status"]')).to_be_visible()
     expect(reader.locator(".lab-menu option")).to_have_count(22)
     expect(reader.locator(".katex-display")).to_have_count(26)
     expect(reader.locator(".membrane-guidance")).to_have_count(18)

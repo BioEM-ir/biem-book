@@ -275,7 +275,18 @@ def install_mitochondria_lesson(page, root, static, url, english_article=None):
     models = re.sub(r"\nexport \{[^}]+\};\s*$", "", read("models.mjs"))
     runtime = models + "\n" + re.sub(r"^import \{[^}]+\} from \"./models\.mjs\";", "", module) + gallery
     styles = "\n".join(_inline_styles(static / name) for name in ("site.css", *STYLES))
-    offline = _offline_wave(str(reader), lang, page["title"], dest, styles,
+    offline_reader = BeautifulSoup(str(reader), "html.parser")
+    for frame in offline_reader.select(".mito-video iframe[src]"):
+        frame["data-mito-video"] = frame["src"]
+        del frame["src"]
+        frame["hidden"] = ""
+        play = make_node(offline_reader, "button", local("Load embedded animation", "بارگذاری پویانمایی"),
+                         type="button", **{"class": "mito-load-video"})
+        frame.insert_before(play)
+        frame.insert_before(make_node(offline_reader, "p", local(
+            "The animation requires an internet connection.", "پویانمایی به اتصال اینترنت نیاز دارد."),
+            **{"class": "membrane-note", "role": "status", "hidden": ""}))
+    offline = _offline_wave(str(offline_reader), lang, page["title"], dest, styles,
                             runtime.replace("</script", r"<\/script"), include_title=True)
     (dest / f"{NAME}-{lang}.html").write_text(offline, encoding="utf-8")
     page.update(html=Markup(str(reader).replace(WAVE_ASSET_TOKEN, prefix)),

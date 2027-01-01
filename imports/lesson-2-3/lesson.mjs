@@ -9,6 +9,21 @@ import {protonDrive, atpAccounting, steadyGradient, oxygenAccounting, fluorescen
   const previous = t("Previous", "قبلی");
   const next = t("Next", "بعدی");
   const reset = t("Reset", "بازنشانی");
+  root.querySelectorAll(".mito-load-video").forEach(button => {
+    button.addEventListener("click", () => {
+      const notice = button.nextElementSibling;
+      if (!navigator.onLine) {
+        notice.hidden = false;
+        return;
+      }
+      const frame = notice.nextElementSibling;
+      frame.src = frame.dataset.mitoVideo;
+      frame.hidden = false;
+      button.hidden = true;
+      notice.hidden = true;
+      frame.focus();
+    });
+  });
   const fmt = (n, decimals = 1) => n.toFixed(decimals).replace("-", "−");
   function add(host, tag, content, cls) {
     const node = document.createElement(tag);
